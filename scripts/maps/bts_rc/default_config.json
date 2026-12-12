@@ -2350,7 +2350,6 @@
             "$i_puddleskin": "2",
             "bloodcolor": "-1",
             "classify": "8",
-            "classname": "monster_headcrab",
             "displayname": "Parasite",
             "health": "30",
             "model": "models/bts_rc/monsters/parasite.mdl",
@@ -2367,7 +2366,6 @@
             "$i_puddleskin": "2",
             "bloodcolor": "-1",
             "classify": "7",
-            "classname": "monster_zombie",
             "displayname": "Parasite Zombie",
             "health": "120",
             "model": "models/bts_rc/monsters/zombie_parasite.mdl"
