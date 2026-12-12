@@ -2347,7 +2347,6 @@
             "$i_bloodcolor": "144",
             "$i_cloud_particles": "4",
             "$i_cloud_radius": "32.0",
-            "$i_parasite": "1",
             "$i_puddleskin": "2",
             "bloodcolor": "-1",
             "classify": "8",
@@ -2371,8 +2370,7 @@
             "classname": "monster_zombie",
             "displayname": "Parasite Zombie",
             "health": "120",
-            "model": "models/bts_rc/monsters/zombie_parasite.mdl",
-            "soundlist": "../bts_rc/parasite.txt"
+            "model": "models/bts_rc/monsters/zombie_parasite.mdl"
         }
     },
     "robo_grunt": {
