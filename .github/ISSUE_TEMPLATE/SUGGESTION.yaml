@@ -19,7 +19,7 @@ body:
         - "Map Design / Geometry"
         - "AngelScript / Logic"
         - "Documentation / Web"
-        - "CI-CD / Tooling"
+        - "Config / JSON"
         - "Other / General"
     validations:
       required: true
@@ -39,8 +39,6 @@ body:
       label: "Rationale"
       description: "Why do you think this change should be implemented? What value does it add?"
       placeholder: "This would encourage players to share and manage flashlight items, enhancing teamwork on harder difficulties..."
-    validations:
-      required: false
 
   - type: textarea
     id: alternatives

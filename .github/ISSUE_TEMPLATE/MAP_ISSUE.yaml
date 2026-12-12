@@ -26,8 +26,6 @@ body:
       label: "Map Name or Specific Location"
       description: "Which map/area did this happen in? Include coordinates (getpos in console) if possible."
       placeholder: "e.g. bts_rc_warehouses (coordinates: 1200 450 -120)"
-    validations:
-      required: false
 
   - type: textarea
     id: steps
@@ -38,8 +36,6 @@ body:
         1. Start the map.
         2. Walk to the warehouse loading dock.
         3. Try to press the yellow button...
-    validations:
-      required: false
 
   - type: textarea
     id: logs
@@ -60,8 +56,6 @@ body:
       label: "Sven Co-op Build Version"
       description: "The exact Sven Co-op build used during testing."
       placeholder: "e.g. 5.26"
-    validations:
-      required: true
 
   - type: input
     id: scripts-version
@@ -69,15 +63,13 @@ body:
       label: "Map Scripts Version"
       description: "Display the scripts version shown in chat or in g_ScriptsVersion."
       placeholder: "e.g. 4.11.1"
-    validations:
-      required: true
 
   - type: input
     id: branch
     attributes:
       label: "Branch name"
-      description: "Include the branch name that produced the issue or empty if main branch."
-      placeholder: "feature-map-layout"
+      description: "Include the branch name that produced the issue."
+      value: "main"
 
   - type: dropdown
     id: build-mode
@@ -97,8 +89,6 @@ body:
       options:
         - "Listen server"
         - "Dedicated server"
-    validations:
-      required: true
 
   - type: dropdown
     id: map-difficulty
@@ -111,8 +101,6 @@ body:
         - Punished (3)
         - TorturedStandard (4)
         - TorturedLegacy (5)
-    validations:
-      required: true
 
   - type: input
     id: map-settings
@@ -120,8 +108,6 @@ body:
       label: "Map settings and state"
       description: "Specify the map settings."
       placeholder: "e.g. Hellbound enabled, Blackout happened."
-    validations:
-      required: true
 
   - type: input
     id: players-bots
@@ -144,5 +130,3 @@ body:
       placeholder: |
         Expected:
         Observed:
-    validations:
-      required: true

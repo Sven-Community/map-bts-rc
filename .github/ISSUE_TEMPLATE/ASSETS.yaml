@@ -37,6 +37,8 @@ body:
         - "Model file"
         - "Sprite file"
         - "Sound file"
+        - "Config file"
+        - "Other"
     validations:
       required: true
 

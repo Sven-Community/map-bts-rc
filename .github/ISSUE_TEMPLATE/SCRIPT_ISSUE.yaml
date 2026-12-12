@@ -34,8 +34,6 @@ body:
       description: "Paste the exact error logs printed in the server console (e.g. compile errors or runtime script exceptions)."
       placeholder: "e.g. [Angelscript] ERROR: No class called 'weapon_bts_beretta'..."
       render: text
-    validations:
-      required: false
 
   - type: textarea
     id: steps
@@ -46,8 +44,6 @@ body:
         1. Connect to the server.
         2. Collect an item inventory.
         3. Press USE + RELOAD to open the MOTD list...
-    validations:
-      required: false
 
   - type: input
     id: sven-coop-version
@@ -55,8 +51,6 @@ body:
       label: "Sven Co-op Build Version"
       description: "The exact Sven Co-op build used during testing."
       placeholder: "e.g. 5.26"
-    validations:
-      required: true
 
   - type: input
     id: scripts-version
@@ -71,8 +65,8 @@ body:
     id: branch
     attributes:
       label: "Branch name"
-      description: "Include the branch name that produced the issue or empty if main branch."
-      placeholder: "feature-map-layout"
+      description: "Include the branch name that produced the issue."
+      placeholder: "main"
 
   - type: dropdown
     id: build-mode
@@ -92,8 +86,6 @@ body:
       options:
         - "Listen server"
         - "Dedicated server"
-    validations:
-      required: true
 
   - type: dropdown
     id: map-difficulty
@@ -106,8 +98,6 @@ body:
         - Punished (3)
         - TorturedStandard (4)
         - TorturedLegacy (5)
-    validations:
-      required: true
 
   - type: input
     id: map-settings
@@ -115,8 +105,6 @@ body:
       label: "Map settings and state"
       description: "Specify the map settings."
       placeholder: "e.g. Hellbound enabled, Blackout happened."
-    validations:
-      required: true
 
   - type: input
     id: players-bots
@@ -139,5 +127,3 @@ body:
       placeholder: |
         Expected:
         Observed:
-    validations:
-      required: true
