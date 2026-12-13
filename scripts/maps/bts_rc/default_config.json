@@ -2339,6 +2339,41 @@
         "struggle_grin": 8,
         "struggle_max": 100
     },
+    "monster_snapbug": {
+        "ae_jumpattack": 2,
+        "arrs_immune": [
+            "bts_barney",
+            "bts_barney2",
+            "bts_cleansuit",
+            "bts_construction",
+            "bts_construction3",
+            "bts_helmet",
+            "bts_op",
+            "bts_op2",
+            "bts_op_back",
+            "bts_op_free",
+            "bts_op_hgrunt",
+            "bts_op_otis",
+            "bts_op_otis2",
+            "bts_op_vet",
+            "bts_otis",
+            "bts_otis2",
+            "bts_otis_blk",
+            "bts_vet"
+        ],
+        "arrs_larger_body": [
+            "bts_gus",
+            "bts_op_gus"
+        ],
+        "damage_bite": 10.0,
+        "damage_poison": 1.0,
+        "damage_time_fast": 1.0,
+        "damage_time_faster": 0.4,
+        "damage_time_normal": 2.0,
+        "hud_snapbug_x": 0.002,
+        "hud_snapbug_y": 0.88,
+        "health": 20.0
+    },
     "parasite": {
         "monster_headcrab": {
             "$f_cloud_damage": "10.0",
@@ -2441,6 +2476,12 @@
         ],
         "shock_damage": 20,
         "shock_radius": 256
+    },
+    "scientists": {
+        "corpse_snap_distance": 16.0,
+        "monster_think_rate": 0.1,
+        "player_think_rate": 0.1,
+        "revive_distance": 128.0
     },
     "wall_recharger": {
         "juice": 30,
