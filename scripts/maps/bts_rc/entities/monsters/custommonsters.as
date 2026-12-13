@@ -25,44 +25,11 @@
 
 namespace btscm
 {
-
-CScheduledFunction@ g_monsterThink = null;
-
 void CustomMonsterMapInit()
 {
-    //ScientistMapInit();
-
     monster_zombie_grenadier::Register();
     monster_zombie_gunner::Register();
-
-    //handles snapbugs attached to players
-    g_Hooks.RegisterHook( Hooks::Player::PlayerTakeDamage, @PlayerTakeDamage);
-
-    //handles effects and attacks
-    if( g_monsterThink !is null )
-        g_Scheduler.RemoveTimer( g_monsterThink );
-
-    @g_monsterThink = g_Scheduler.SetInterval( "MonsterThink", THINKRATE_MAIN );
 }
-
-void MonsterThink()
-{
-    //ScientistThink();
-    //HWRGThink();
-}
-
-HookReturnCode PlayerTakeDamage( DamageInfo@ pDamageInfo )
-{
-    CBasePlayer@ pPlayer = cast<CBasePlayer@>( pDamageInfo.pVictim );
-
-    if( pPlayer.m_LastHitGroup != HITGROUP_CHEST or pPlayer.FInViewCone(pDamageInfo.pAttacker) )
-        return HOOK_CONTINUE;
-
-    RemoveSnapbug( pPlayer, pDamageInfo.flDamage );
-
-    return HOOK_CONTINUE;
-}
-
 
 void SpawnExplosion( Vector center, float randomRange, float time, int magnitude )
 {

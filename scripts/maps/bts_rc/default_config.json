@@ -2340,7 +2340,6 @@
         "struggle_max": 100
     },
     "monster_snapbug": {
-        "ae_jumpattack": 2,
         "arrs_immune": [
             "bts_barney",
             "bts_barney2",

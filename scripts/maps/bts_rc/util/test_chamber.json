@@ -2,6 +2,10 @@
     "spawn_menu":
     [
         {
+            "name": "Snapbug",
+            "classname": "monster_snapbug"
+        },
+        {
             "name": "Zombie Parasite",
             "$i_parasite": "1",
             "classname": "monster_zombie"

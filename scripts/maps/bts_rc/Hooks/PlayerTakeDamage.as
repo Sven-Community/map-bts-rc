@@ -40,6 +40,12 @@ namespace Hooks
 
         EntityOverriden::CallDealsDamage( info );
 
+        if( info.flDamage > 0 )
+        {
+            if( player.m_LastHitGroup == HITGROUP_CHEST && !player.FInViewCone( info.pAttacker ) )
+                gpSnapbug.RemoveSnapbug( player, info.flDamage );
+        }
+
         return HOOK_CONTINUE;
     }
 }

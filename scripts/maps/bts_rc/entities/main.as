@@ -28,6 +28,7 @@
 #include "monsters/panthereye"
 #include "monsters/robogrunt_boss"
 #include "monsters/robogrunt"
+#include "monsters/snapbug"
 #include "monsters/zombie_engineer"
 #include "monsters/zombie_uncrab"
 

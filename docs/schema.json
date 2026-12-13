@@ -12168,6 +12168,71 @@
 "title": "Parasited NPC",
 "description": "Controls the parasited npc templates."
 },
+"monster_snapbug": {
+"type": "object",
+"unevaluatedProperties": false,
+"title": "Monster snapbug",
+"description": "Controls snapbug settings.",
+"properties": {
+"health": {
+"type": "number",
+"minimum": 1,
+"description": "Monster health."
+},
+"damage_bite": {
+"type": "number",
+"minimum": 0,
+"description": "Damage dealt by the initial leap bite."
+},
+"damage_poison": {
+"type": "number",
+"minimum": 0,
+"description": "Damage dealt every interval while attached to a player."
+},
+"damage_time_normal": {
+"type": "number",
+"minimum": 0,
+"description": "Seconds between damage ticks during the first 100 seconds."
+},
+"damage_time_fast": {
+"type": "number",
+"minimum": 0,
+"description": "Seconds between damage ticks after 100 seconds attached."
+},
+"damage_time_faster": {
+"type": "number",
+"minimum": 0,
+"description": "Seconds between damage ticks after 240 seconds attached."
+},
+"arrs_larger_body": {
+"type": "array",
+"items": {
+"type": "string"
+},
+"description": "Player models that use the larger attached snapbug body."
+},
+"arrs_immune": {
+"type": "array",
+"items": {
+"type": "string"
+},
+"description": "Player models that snapbugs cannot attach to."
+},
+"hud_snapbug_x": {
+"type": "number",
+"description": "Horizontal position of the attached snapbug sprite."
+},
+"hud_snapbug_y": {
+"type": "number",
+"description": "Vertical position of the attached snapbug sprite."
+},
+"active": {
+"type": "boolean",
+"default": true,
+"description": "Should this context be active?"
+}
+}
+},
 "map_config": {
 "type": "object",
 "unevaluatedProperties": false,
