@@ -149,11 +149,15 @@ class ReleaseCheck( IBuilder ):
             # Trim changelog till find the date of the changelog base release
             dateReleased = datetime.fromisoformat( changelogBaseRelease[ "published_at" ].replace( 'Z', '' ) );
 
-            matches = re.finditer( r'#\s+(\d{1,2})/(\d{1,2})/(\d{4})', changelog );
+            matches = re.finditer( r'#\s+(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})', changelog );
 
             for match in matches:
 
-                dateFound = datetime( int( match.group(3) ), int( match.group(2) ), int( match.group(1) ) );
+                year = int( match.group(3) );
+                if year < 100:
+                    year += 2000;
+
+                dateFound = datetime( year, int( match.group(2) ), int( match.group(1) ) );
 
                 if dateFound <= dateReleased:
                     end = match.start();
