@@ -516,8 +516,10 @@ class monster_panthereye : ScriptBaseMonsterEntity
                     else if( height > 120 )
                         height = 120;
 
-                    float speed = sqrt( 2 * 800 * height ); // 800 sv_gravity
-                    float time = speed / 800;
+                    float gravity = g_MapConfig.Gravity;
+
+                    float speed = sqrt( 2 * gravity * height );
+                    float time = speed / gravity;
 
                     vecJumpDir = vecEnemyPos - self.pev.origin;
                     vecJumpDir = vecJumpDir / time;

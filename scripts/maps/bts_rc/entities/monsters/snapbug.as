@@ -313,11 +313,6 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
     int Classify()
     {
-        if( self.IsPlayerAlly() )
-        {
-            return CLASS_PLAYER_ALLY;
-        }
-
         return CLASS_ALIEN_PREY;
     }
 
@@ -388,7 +383,7 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
             if( enemy !is null )
             {
-                float gravity = g_EngineFuncs.CVarGetFloat( "sv_gravity" );
+                float gravity = g_MapConfig.Gravity;
 
                 if( gravity <= 1 )
                 {

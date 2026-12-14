@@ -128,9 +128,18 @@ interface IConfigurable
     bool Register( meta_api::json::v2::json@ config );
 }
 
+namespace cvars
+{
+    const Cvar@ gravity = g_EngineFuncs.CVarGetPointer( "sv_gravity" );
+}
+
 final class ASMapConfig : IConfigurable
 {
     weakref<Logger> m_Logger = Logger::Shared( "map_config" );
+
+    const float get_Gravity() const property {
+        return cvars::gravity.value;
+    }
 
     const string& GetName() const override
     {
