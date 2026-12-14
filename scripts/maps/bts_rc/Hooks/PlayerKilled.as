@@ -49,6 +49,10 @@ namespace Hooks
                 voices.killed.PlaySound( player );
         }
 
+        dictionary@ data = player.GetUserData();
+
+        data.delete( "antidote" );
+
         return HOOK_CONTINUE;
     }
 }

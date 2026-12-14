@@ -205,6 +205,13 @@ namespace Hooks
                 player.pev.impulse = 0;
         }
 
+        float antidoteTime;
+        if( data.get( "antidote", antidoteTime ) && g_Engine.time > antidoteTime )
+        {
+            data.delete( "antidote" );
+            g_PlayerFuncs.HudToggleElement( player, 1, false );
+        }
+
         if( gpItemsConfig.item_tracking )
             item_tracker::Think( player );
 

@@ -18,11 +18,11 @@
 enum Difficulty
 {
     Storymode = 0,
-    Relaxed,
-    Medium,
-    Punished,
-    TorturedStandard,
-    TorturedLegacy,
+    Relaxed = 1,
+    Medium = 2,
+    Punished = 3,
+    TorturedStandard = 4,
+    TorturedLegacy = 5,
     // Size reference
     __Size__
 }
