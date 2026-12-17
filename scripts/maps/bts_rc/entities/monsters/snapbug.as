@@ -52,38 +52,36 @@ final class ASSnapbug : IConfigurable
                     "minimum": 0,
                     "description": "Damage dealt by the initial leap bite."
                 },
-                "damage_poison":
+                "damage_attached":
                 {
                     "type": "number",
                     "minimum": 0,
                     "description": "Damage dealt every interval while attached to a player."
                 },
-                "damage_time_normal":
-                {
-                    "type": "number",
-                    "minimum": 0,
-                    "description": "Seconds between damage ticks during the first 100 seconds."
-                },
-                "damage_time_fast":
-                {
-                    "type": "number",
-                    "minimum": 0,
-                    "description": "Seconds between damage ticks after 100 seconds attached."
-                },
-                "damage_time_faster":
-                {
-                    "type": "number",
-                    "minimum": 0,
-                    "description": "Seconds between damage ticks after 240 seconds attached."
-                },
-                "arrs_larger_body":
+                "damage_time":
                 {
                     "type": "array",
                     "items":
                     {
-                        "type": "string"
+                        "type": "number",
+                        "minimum": 0.1
                     },
-                    "description": "Player models that use the larger attached snapbug body."
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "Seconds between damage while attached to a player (random min/max)."
+                },
+                "hud_color":
+                {
+                    "type": "array",
+                    "items":
+                    {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 255
+                    },
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "description": "Fade screen HUD colour."
                 },
                 "arrs_immune":
                 {
@@ -94,56 +92,31 @@ final class ASSnapbug : IConfigurable
                     },
                     "description": "Player models that snapbugs cannot attach to."
                 },
-                "hud_snapbug_x":
+                "hud_icon":
                 {
-                    "type": "number",
-                    "description": "Horizontal position of the attached snapbug sprite."
-                },
-                "hud_snapbug_y":
-                {
-                    "type": "number",
-                    "description": "Vertical position of the attached snapbug sprite."
+                    "type": "array",
+                    "items":
+                    {
+                        "type": "number",
+                        "minimum": 0.0,
+                        "maximum": 1.0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "Horizontal and Vertical position of the attached snapbug sprite."
                 }
             }
         }""";
     }
 
+    uint8[] hud_color(4);
     float health;
     float damage_bite;
-    float damage_poison;
-    float damage_time_normal;
-    float damage_time_fast;
-    float damage_time_faster;
-    float hud_snapbug_x;
-    float hud_snapbug_y;
+    float damage_attached;
+    float[] damage_time(2);
+    float[] hud_icon(2);
 
-    array<string> arrs_larger_body =
-    {
-        "bts_gus",
-        "bts_op_gus"
-    };
-
-    array<string> arrs_immune =
-    {
-        "bts_barney",
-        "bts_barney2",
-        "bts_cleansuit",
-        "bts_construction",
-        "bts_construction3",
-        "bts_helmet",
-        "bts_op",
-        "bts_op2",
-        "bts_op_back",
-        "bts_op_free",
-        "bts_op_hgrunt",
-        "bts_op_otis",
-        "bts_op_otis2",
-        "bts_op_vet",
-        "bts_otis",
-        "bts_otis2",
-        "bts_otis_blk",
-        "bts_vet"
-    };
+    array<string> arrs_immune;
 
     array<ScriptSchedule@> m_Schedules =
     {
@@ -155,25 +128,18 @@ final class ASSnapbug : IConfigurable
     {
         this.health = float( config[ "health" ] );
         this.damage_bite = float( config[ "damage_bite" ] );
-        this.damage_poison = float( config[ "damage_poison" ] );
-        this.damage_time_normal = float( config[ "damage_time_normal" ] );
-        this.damage_time_fast = float( config[ "damage_time_fast" ] );
-        this.damage_time_faster = float( config[ "damage_time_faster" ] );
-        this.hud_snapbug_x = float( config[ "hud_snapbug_x" ] );
-        this.hud_snapbug_y = float( config[ "hud_snapbug_y" ] );
-
-        meta_api::json::v2::json@ jLargerBody = config[ "arrs_larger_body" ];
-
-        if( jLargerBody !is null )
-        {
-            this.arrs_larger_body.resize( 0 );
-            uint length = jLargerBody.Length();
-
-            for( uint ui = 0; ui < length; ui++ )
-            {
-                this.arrs_larger_body.insertLast( string( jLargerBody[ ui ] ) );
-            }
-        }
+        this.damage_attached = float( config[ "damage_attached" ] );
+        meta_api::json::v2::json@ damageTimes = config[ "damage_time" ];
+        this.damage_time[0] = float( damageTimes[0] );
+        this.damage_time[1] = float( damageTimes[1] );
+        meta_api::json::v2::json@ hudColor = config[ "hud_color" ];
+        this.hud_color[0] = int( hudColor[0] );
+        this.hud_color[1] = int( hudColor[1] );
+        this.hud_color[2] = int( hudColor[2] );
+        this.hud_color[3] = int( hudColor[3] );
+        meta_api::json::v2::json@ hudPos = config[ "hud_icon" ];
+        this.hud_icon[0] = float( hudPos[0] );
+        this.hud_icon[1] = float( hudPos[1] );
 
         meta_api::json::v2::json@ jImmune = config[ "arrs_immune" ];
 
@@ -219,31 +185,9 @@ final class ASSnapbug : IConfigurable
             g_SoundSystem.PrecacheSound( "bts_rc/snapbug/sb_die2.wav" );
 
             g_CustomEntityFuncs.RegisterCustomEntity( "monster_snapbug", "monster_snapbug" );
-            g_CustomEntityFuncs.RegisterCustomEntity( "snapbug_attached", "snapbug" );
         }
 
         return true;
-    }
-
-    void RemoveSnapbug( CBasePlayer@ player, float damage = 0 )
-    {
-        dictionary@ data = player.GetUserData();
-
-        Entity@ handle;
-
-        if( !data.get( "snapbugged", @handle ) )
-            return;
-
-        if( handle.Valid )
-        {
-            g_SoundSystem.EmitSound( handle.toEdict, CHAN_VOICE, ( RandomUint(1, player) == 1 ? "bts_rc/snapbug/sb_die1.wav" : "bts_rc/snapbug/sb_die2.wav" ), VOL_NORM, ATTN_IDLE );
-            g_WeaponFuncs.SpawnBlood( handle.toEntvars.origin, BLOOD_COLOR_GREEN, damage );
-            handle.Remove();
-        }
-
-        g_PlayerFuncs.HudToggleElement( player, 1, false );
-
-        data.delete( "snapbugged" );
     }
 }
 
@@ -252,20 +196,91 @@ ASSnapbug gpSnapbug;
 // From Half-Life headcrab.cpp
 class monster_snapbug : ScriptBaseMonsterEntity
 {
+    // Reset snapbug state as detached monster.
+    void Detach( bool bReinit = true )
+    {
+        CBaseEntity@ owner;
+        CBasePlayer@ player;
+
+        if( self.pev.movetype == MOVETYPE::MOVETYPE_FOLLOW || self.pev.owner !is null || self.pev.aiment !is null )
+        {
+            if( self.pev.owner !is null
+            && ( @owner = g_EntityFuncs.Instance( self.pev.owner ) ) !is null
+            && ( @player = cast<CBasePlayer@>( owner ) ) !is null )
+            {
+                // Trace to avoid relocating inside a wall.
+                Math.MakeVectors( player.pev.angles );
+                Vector vecStart = player.Center() + Vector( 0, 0, 16 );
+                Vector vecEnd = vecStart + g_Engine.v_forward * -96.0;
+                TraceResult tr;
+                g_Utility.TraceHull( vecStart, vecEnd, dont_ignore_monsters, head_hull, owner.edict(), tr );
+
+                Vector vecOrigin = vecEnd;
+
+                if( tr.fAllSolid != 0 || tr.fStartSolid != 0 )
+                {
+                    vecOrigin = vecStart;
+                }
+                else if( tr.flFraction < 1.0f )
+                {
+                    vecOrigin = tr.vecEndPos + tr.vecPlaneNormal * 8.0;
+                }
+
+                g_EntityFuncs.SetOrigin( self, vecOrigin );
+
+                player.GetUserData().delete( "snapbugged" );
+                g_PlayerFuncs.HudToggleElement( player, 2, false );
+            }
+
+            @self.pev.owner = null;
+            @self.pev.aiment = null;
+            self.pev.movetype = MOVETYPE::MOVETYPE_STEP;
+        }
+
+        SetTouch( null );
+        SetThink( null );
+
+        this.ReassignModel( "models/bts_rc/monsters/snapbug.mdl" );
+
+        self.pev.scale = 1.0;
+        self.pev.flags &= ~FL_ONGROUND;
+
+        if( bReinit && self.IsAlive() )
+        {
+            self.m_MonsterState = MONSTERSTATE_NONE;
+            self.pev.nextthink = 0.0f;
+            self.MonsterInit();
+        }
+    }
+
+    // Reset animation before swapping models to avoid carrying an out-of-range sequence index that causes a crash in the client.
+    private void ReassignModel( const string& in szModel )
+    {
+        self.pev.sequence = 0;
+        self.pev.gaitsequence = 0;
+        self.pev.frame = 0;
+        self.ResetSequenceInfo();
+        g_EntityFuncs.SetModel( self, szModel );
+        self.pev.sequence = 0;
+        self.pev.gaitsequence = 0;
+        self.pev.frame = 0;
+        self.ResetSequenceInfo();
+    }
+
     void Spawn()
     {
-        g_EntityFuncs.SetModel( self, "models/bts_rc/monsters/snapbug.mdl" );
+        this.Detach();
+
         g_EntityFuncs.SetSize( self.pev, Vector( -12, -12, 0 ), Vector( 12, 12, 24 ) );
 
-        pev.solid = SOLID_SLIDEBOX;
-        pev.movetype = MOVETYPE_STEP;
+        if( self.pev.health <= 0 )
+            self.pev.health = gpSnapbug.health;
+
+        self.pev.solid = SOLID_SLIDEBOX;
         self.m_bloodColor = BLOOD_COLOR_GREEN;
-        pev.effects = 0;
-        pev.health = gpSnapbug.health;
-        pev.view_ofs = Vector( 0, 0, 20 );
-        pev.yaw_speed = 5;
+        self.pev.view_ofs = Vector( 0, 0, 20 );
+        self.pev.yaw_speed = 5;
         self.m_flFieldOfView = 0.5;
-        self.m_MonsterState = MONSTERSTATE_NONE;
         self.m_FormattedName = "Snapbug";
 
         @this.m_Schedules = @gpSnapbug.m_Schedules;
@@ -275,7 +290,7 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
     void SetYawSpeed() // disable-line W119
     {
-        pev.yaw_speed = 240;
+        self.pev.yaw_speed = 240;
     }
 
     void RunTask( Task@ pTask )
@@ -318,50 +333,17 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
     void PainSound()
     {
-        string sound;
-
-        if( Math.RandomLong( 0, 2 ) == 1 )
-        {
-            sound = "bts_rc/snapbug/sb_pain2.wav";
-        }
-        else
-        {
-            sound = "bts_rc/snapbug/sb_pain1.wav";
-        }
-
-        g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, sound, VOL_NORM, ATTN_IDLE );
+        g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, ( RandomUint( 1, self ) == 1 ? "bts_rc/snapbug/sb_pain2.wav" : "bts_rc/snapbug/sb_pain1.wav" ), VOL_NORM, ATTN_IDLE );
     }
 
     void DeathSound() // disable-line W119
     {
-        string sound;
-
-        if( Math.RandomLong( 0, 1 ) == 0 )
-        {
-            sound = "bts_rc/snapbug/sb_die1.wav";
-        }
-        else
-        {
-            sound = "bts_rc/snapbug/sb_die2.wav";
-        }
-
-        g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, sound, VOL_NORM, ATTN_IDLE );
+        g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, ( RandomUint( 1, self ) == 1 ? "bts_rc/snapbug/sb_die1.wav" : "bts_rc/snapbug/sb_die2.wav" ), VOL_NORM, ATTN_IDLE );
     }
 
     void IdleSound()
     {
-        string sound;
-
-        if( Math.RandomLong( 0, 2 ) == 1 )
-        {
-            sound = "bts_rc/snapbug/sb_idle2.wav";
-        }
-        else
-        {
-            sound = "bts_rc/snapbug/sb_idle1.wav";
-        }
-
-        g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, sound, VOL_NORM, ATTN_IDLE );
+        g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, ( RandomUint( 1, self ) == 1 ? "bts_rc/snapbug/sb_idle2.wav" : "bts_rc/snapbug/sb_idle1.wav" ), VOL_NORM, ATTN_IDLE );
     }
 
     void AlertSound() // disable-line W119
@@ -373,10 +355,10 @@ class monster_snapbug : ScriptBaseMonsterEntity
     {
         if( pEvent.event == 2 )
         {
-            pev.flags &= ~FL_ONGROUND;
+            self.pev.flags &= ~FL_ONGROUND;
 
-            g_EntityFuncs.SetOrigin( self, pev.origin + Vector( 0, 0, 1 ) ); // take him off ground so engine doesn't instantly reset onground
-            Math.MakeVectors( pev.angles );
+            g_EntityFuncs.SetOrigin( self, self.pev.origin + Vector( 0, 0, 1 ) ); // take him off ground so engine doesn't instantly reset onground
+            Math.MakeVectors( self.pev.angles );
 
             Vector vecJumpDir;
             CBaseEntity@ enemy = self.m_hEnemy.GetEntity();
@@ -391,7 +373,7 @@ class monster_snapbug : ScriptBaseMonsterEntity
                 }
 
                 // How fast does the snapbug need to travel to reach that height given gravity?
-                float height = enemy.pev.origin.z + enemy.pev.view_ofs.z - pev.origin.z;
+                float height = enemy.pev.origin.z + enemy.pev.view_ofs.z - self.pev.origin.z;
 
                 if( height < 16 )
                 {
@@ -402,7 +384,7 @@ class monster_snapbug : ScriptBaseMonsterEntity
                 float time = speed / gravity;
 
                 // Scale the sideways velocity to get there at the right time
-                vecJumpDir = ( enemy.pev.origin + enemy.pev.view_ofs - pev.origin ) * ( 1.0 / time );
+                vecJumpDir = ( enemy.pev.origin + enemy.pev.view_ofs - self.pev.origin ) * ( 1.0 / time );
 
                 // Speed to offset gravity at the desired height
                 vecJumpDir.z = speed;
@@ -421,18 +403,14 @@ class monster_snapbug : ScriptBaseMonsterEntity
                 vecJumpDir = Vector( g_Engine.v_forward.x, g_Engine.v_forward.y, g_Engine.v_up.z ) * 350;
             }
 
-            int iSound = Math.RandomLong( 0, 2 );
+            int sound = RandomUint( 2, self );
 
-            if( iSound == 1 )
+            if( sound != 0 )
             {
-                g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, "bts_rc/snapbug/sb_attack2.wav", VOL_NORM, ATTN_IDLE );
-            }
-            else if( iSound == 2 )
-            {
-                g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, "bts_rc/snapbug/sb_attack1.wav", VOL_NORM, ATTN_IDLE );
+                g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, ( sound == 1 ? "bts_rc/snapbug/sb_attack2.wav" : "bts_rc/snapbug/sb_attack1.wav" ), VOL_NORM, ATTN_IDLE );
             }
 
-            pev.velocity = vecJumpDir;
+            self.pev.velocity = vecJumpDir;
             self.m_flNextAttack = g_Engine.time + 6.0;
         }
         else
@@ -443,7 +421,7 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
     bool CheckRangeAttack1( float flDot, float flDist ) // disable-line W119
     {
-        return pev.FlagBitSet( FL_ONGROUND ) && flDist <= 256.0 && flDot >= 0.65;
+        return self.pev.FlagBitSet( FL_ONGROUND ) && flDist <= 256.0 && flDot >= 0.65;
     }
 
     Schedule@ GetScheduleOfType( int iType )
@@ -458,13 +436,21 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
     void LeapTouch( CBaseEntity@ other )
     {
+        if( self.pev.movetype == MOVETYPE::MOVETYPE_FOLLOW || self.pev.owner !is null || self.pev.aiment !is null )
+        {
+            SetTouch( null );
+            return;
+        }
+
         if( other is null
-        // Don't hit if back on ground
-        || ( self.pev.flags & EdictFlags::FL_ONGROUND ) == 0
         || other.pev.takedamage == DAMAGE::DAMAGE_NO
         || !other.IsMonster()
         || self.IRelationship( other ) == R_AL )
+        {
             return;
+        }
+
+        SetTouch( null );
 
         g_SoundSystem.EmitSound( self.edict(), CHAN_WEAPON, "headcrab/hc_headbite.wav", VOL_NORM, ATTN_IDLE );
 
@@ -472,118 +458,158 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
         CBasePlayer@ player;
 
-        if( !other.IsPlayer() || ( @player = cast<CBasePlayer@>( other ) ) is null )
+        if( !other.IsPlayer() || !other.IsAlive() || ( @player = cast<CBasePlayer@>( other ) ) is null )
+        {
             return;
+        }
+
+        Player::ScreenFade::Create()
+            .SetPlayer( player )
+            .SetColor( gpSnapbug.hud_color[0], gpSnapbug.hud_color[1], gpSnapbug.hud_color[2], gpSnapbug.hud_color[3] )
+            .SetDuration( 1.0f, 0.5f )
+            .SetFlag( FFADE::FFADE_MODULATE )
+            .SetFlag( FFADE::FFADE_IN )
+        .Send();
 
         dictionary@ data = player.GetUserData();
 
-        Entity@ handle;
-
-        if( data.get( "snapbugged", @handle ) && handle.Valid && handle.toEntity !is null )
+        if( data.exists( "antidote" ) )
             return;
 
-        KeyValueBuffer@ kvb = g_EngineFuncs.GetInfoKeyBuffer( player.edict() );
+        Entity@ oldSnapbug;
+
+        if( data.get( "snapbugged", @oldSnapbug ) )
+        {
+            if( oldSnapbug !is null && oldSnapbug.Valid )
+                return;
+
+            data.delete( "snapbugged" );
+        }
+
+        edict_t@ edict = player.edict();
+
+        KeyValueBuffer@ kvb = g_EngineFuncs.GetInfoKeyBuffer( edict );
         string model = kvb.GetValue( "model" );
 
         if( gpSnapbug.arrs_immune.find( model ) >= 0 )
+        {
             return;
+        }
 
-        CBaseEntity@ snapbug = g_EntityFuncs.Create( "snapbug", player.pev.origin, g_vecZero, false, player.edict() );
+        @data[ "snapbugged" ] = Entity( self );
 
-        if( snapbug is null )
-            return;
+        self.Stop();
 
-        @snapbug.pev.aiment = player.edict();
-        snapbug.pev.movetype = MOVETYPE_FOLLOW;
+        @self.pev.owner = edict;
+
+        this.ReassignModel( "models/bts_rc/monsters/snapbugattach.mdl" );
+        self.pev.scale = 0.3;
+        m_flAttachTime = g_Engine.time;
+        m_flDealDamage = g_Engine.time + Math.RandomFloat( gpSnapbug.damage_time[0], gpSnapbug.damage_time[1] );
+
+        SetThink( ThinkFunction( this.AttachedThink ) );
+        self.pev.nextthink = g_Engine.time;
+
+        @self.pev.aiment = edict;
+        self.pev.movetype = MOVETYPE::MOVETYPE_FOLLOW;
 
         HUDSpriteParams hudParamsSnapbug;
         hudParamsSnapbug.fadeinTime = 0.0;
         hudParamsSnapbug.fadeoutTime = 0.0;
         hudParamsSnapbug.holdTime = 99999;
         hudParamsSnapbug.effect = 0;
-        hudParamsSnapbug.channel = 1;
+        hudParamsSnapbug.channel = 2;
         hudParamsSnapbug.spritename = "bts_rc/bts_rc_snapbug.spr";
-        hudParamsSnapbug.x = gpSnapbug.hud_snapbug_x;
-        hudParamsSnapbug.y = gpSnapbug.hud_snapbug_y;
+        hudParamsSnapbug.x = gpSnapbug.hud_icon[0];
+        hudParamsSnapbug.y = gpSnapbug.hud_icon[1];
         hudParamsSnapbug.color1 = RGBA_WHITE;
-
         hudParamsSnapbug.frame = 0;
+
         g_PlayerFuncs.HudCustomSprite( player, hudParamsSnapbug );
-
-        @data[ "snapbugged" ] = Entity( snapbug );
-
-        self.pev.flags |= FL_KILLME;
-
-        SetTouch( null );
     }
-}
 
-class snapbug_attached : ScriptBaseEntity
-{
+    void Killed( entvars_t@ attacker, int gib )
+    {
+        g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, ( RandomUint( 1, self ) == 1 ? "bts_rc/snapbug/sb_die1.wav" : "bts_rc/snapbug/sb_die2.wav" ), VOL_NORM, ATTN_IDLE );
+        this.Detach( false );
+        BaseClass.Killed( attacker, gib );
+    }
+
+    // Dis stupid ass game.
+    // WARNING: Angelscript: CASBaseCallable::Execute: maximum recursion count '16' reached!
+    // ERROR: Angelscript: CASBaseCallable::Call: Execution of function '::TraceAttack' failed!
+    private bool m_locktrace;
+    void TraceAttack( entvars_t@ attacker, float damage, const Vector&in dir, TraceResult&in tr, int bits )
+    {
+        if( this.m_locktrace )
+            return;
+
+        this.m_locktrace = true;
+        BaseClass.TraceAttack( attacker, damage, dir, tr, bits );
+        this.m_locktrace = false;
+
+        const bool wasAttached = ( self.pev.movetype == MOVETYPE::MOVETYPE_FOLLOW || self.pev.owner !is null || self.pev.aiment !is null );
+
+        if( wasAttached && attacker !is null && ( attacker.flags & FL_CLIENT ) != 0 )
+        {
+            this.Detach( false );
+        }
+    }
+
+    int TakeDamage( entvars_t@ inflictor, entvars_t@ attacker, float damage, int bits )
+    {
+        const bool wasAttached = ( self.pev.movetype == MOVETYPE::MOVETYPE_FOLLOW || self.pev.owner !is null || self.pev.aiment !is null );
+
+        if( wasAttached )
+        {
+            this.Detach( false );
+        }
+
+        int result = BaseClass.TakeDamage( inflictor, attacker, damage, bits );
+
+        // If it survived being knocked off, reinitialize AI.
+        if( wasAttached && self.IsAlive() )
+        {
+            self.MonsterInit();
+        }
+
+        return result;
+    }
+
     private float m_flDealDamage;
     private float m_flAttachTime;
 
-    void Spawn()
-    {
-        g_EntityFuncs.SetModel( self, "models/bts_rc/monsters/snapbugattach.mdl" );
-        g_EntityFuncs.SetSize( self.pev, g_vecZero, g_vecZero );
-
-        pev.scale = 0.3;
-        m_flAttachTime = g_Engine.time;
-        m_flDealDamage = g_Engine.time + gpSnapbug.damage_time_normal;
-
-        SetThink( ThinkFunction( this.AttachedThink ) );
-        pev.nextthink = g_Engine.time;
-    }
-
     void AttachedThink()
     {
-        CBasePlayer@ owner = cast<CBasePlayer@>( g_EntityFuncs.Instance( pev.owner ) );
-
-        if( owner is null || !owner.IsConnected() )
+        if( self.pev.movetype != MOVETYPE::MOVETYPE_FOLLOW || self.pev.aiment is null )
         {
-            string sound;
-
-            if( Math.RandomLong( 0, 1 ) == 0 )
-            {
-                sound = "bts_rc/snapbug/sb_die1.wav";
-            }
-            else
-            {
-                sound = "bts_rc/snapbug/sb_die2.wav";
-            }
-
-            g_SoundSystem.EmitSound( self.edict(), CHAN_VOICE, sound, VOL_NORM, ATTN_IDLE );
-            g_EntityFuncs.Remove( self );
+            this.Detach();
             return;
         }
 
-        if( !owner.IsAlive() )
+        CBaseEntity@ owner;
+        CBasePlayer@ player;
+        dictionary@ data;
+
+        if( self.pev.owner is null
+        || ( @owner = g_EntityFuncs.Instance( self.pev.owner ) ) is null
+        || ( @player = cast<CBasePlayer@>( owner ) ) is null
+        || !player.IsConnected()
+        || !player.IsAlive()
+        || ( @data = player.GetUserData() ) is null
+        || data.exists( "antidote" ) )
         {
-            gpSnapbug.RemoveSnapbug( owner );
+            this.Detach();
             return;
         }
 
-        if( m_flDealDamage > 0 && m_flDealDamage < g_Engine.time )
+        if( m_flDealDamage < g_Engine.time )
         {
             g_SoundSystem.EmitSoundDyn( owner.edict(), CHAN_WEAPON, "headcrab/hc_headbite.wav", VOL_NORM, ATTN_IDLE, 0, PITCH_HIGH );
-
-            string idleSound;
-
-            if( Math.RandomLong( 0, 2 ) == 1 )
-            {
-                idleSound = "bts_rc/snapbug/sb_idle2.wav";
-            }
-            else
-            {
-                idleSound = "bts_rc/snapbug/sb_idle1.wav";
-            }
-
-            g_SoundSystem.EmitSound( owner.edict(), CHAN_VOICE, idleSound, VOL_NORM, ATTN_IDLE );
+            g_SoundSystem.EmitSound( owner.edict(), CHAN_VOICE, ( RandomUint( 1, self ) == 1 ? "bts_rc/snapbug/sb_idle2.wav" : "bts_rc/snapbug/sb_idle1.wav" ), VOL_NORM, ATTN_IDLE );
 
             owner.pev.punchangle.x = -2;
 
-            // This is all so the damage indicator shows damage from behind and the player doesn't get poisoned (damage over time) but still flashes the poisoned icon
             TraceResult tr;
             Math.MakeVectors( owner.pev.angles );
 
@@ -591,60 +617,37 @@ class snapbug_attached : ScriptBaseEntity
             Vector vecBehindPlayer = vecTraceEnd + g_Engine.v_forward * -128.0;
             g_Utility.TraceLine( vecBehindPlayer, vecBehindPlayer + g_Engine.v_forward * 120.0, dont_ignore_monsters, self.edict(), tr );
 
-            g_WeaponFuncs.SpawnBlood( vecTraceEnd + g_Engine.v_forward * -8.0, BLOOD_COLOR_RED, gpSnapbug.damage_poison );
-            owner.TraceBleed( gpSnapbug.damage_poison, ( tr.vecEndPos - vecBehindPlayer ).Normalize(), tr, DMG_POISON );
+            g_WeaponFuncs.SpawnBlood( vecTraceEnd + g_Engine.v_forward * -8.0, BLOOD_COLOR_RED, gpSnapbug.damage_attached );
+            owner.TraceBleed( gpSnapbug.damage_attached, ( tr.vecEndPos - vecBehindPlayer ).Normalize(), tr, DMG_POISON );
 
             NetworkMessage m1( MSG_ONE, NetworkMessages::Damage, owner.edict() );
-            m1.WriteByte( int( gpSnapbug.damage_poison ) ); // pev->dmg_save
-            m1.WriteByte( int( gpSnapbug.damage_poison ) ); // pev->dmg_take
-            m1.WriteLong( DMG_POISON );   // visibleDamageBits
-            m1.WriteCoord( vecBehindPlayer.x );
-            m1.WriteCoord( vecBehindPlayer.y );
-            m1.WriteCoord( vecBehindPlayer.z );
+                m1.WriteByte( int( gpSnapbug.damage_attached ) ); // pev->dmg_save
+                m1.WriteByte( int( gpSnapbug.damage_attached ) ); // pev->dmg_take
+                m1.WriteLong( DMG_POISON );   // visibleDamageBits
+                m1.WriteCoord( vecBehindPlayer.x );
+                m1.WriteCoord( vecBehindPlayer.y );
+                m1.WriteCoord( vecBehindPlayer.z );
             m1.End();
 
-            // this deals the actual damage
-            owner.pev.health -= gpSnapbug.damage_poison;
+            player.TakeDamage( self.pev, self.pev, gpSnapbug.damage_attached, DMG_GENERIC );
 
-            if( owner.pev.health <= 0 )
+            Player::ScreenFade::Create()
+                .SetPlayer( player )
+                .SetColor( gpSnapbug.hud_color[0], gpSnapbug.hud_color[1], gpSnapbug.hud_color[2], gpSnapbug.hud_color[3] )
+                .SetDuration( 1.0f, 0.5f )
+                .SetFlag( FFADE::FFADE_MODULATE )
+                .SetFlag( FFADE::FFADE_IN )
+            .Send();
+
+            if( !player.IsAlive() )
             {
-                owner.Killed( self.pev, GIB_NEVER );
+                this.Detach();
+                return;
             }
 
-            float flElapsed = g_Engine.time - m_flAttachTime;
-            float flInterval;
-
-            if( flElapsed >= 240.0 )
-            {
-                flInterval = gpSnapbug.damage_time_faster;
-            }
-            else if( flElapsed >= 100.0 )
-            {
-                flInterval = gpSnapbug.damage_time_fast;
-            }
-            else
-            {
-                flInterval = gpSnapbug.damage_time_normal;
-            }
-
-            m_flDealDamage = g_Engine.time + flInterval;
+            m_flDealDamage = g_Engine.time + Math.RandomFloat( gpSnapbug.damage_time[0], gpSnapbug.damage_time[1] );
         }
 
-        pev.nextthink = g_Engine.time + 0.1;
-    }
-}
-
-namespace monster_snapbug
-{
-    void Antidote( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE useType, float value ) // disable-line W118
-    {
-        CBasePlayer@ player;
-        CItemInventory@ itemInventory;
-
-        if( activator !is null && caller !is null && ( @player = cast<CBasePlayer@>( activator )) !is null && ( @itemInventory = cast<CItemInventory@>( caller ) ) !is null )
-        {
-            gpSnapbug.RemoveSnapbug( player );
-            itemInventory.Destroy();
-        }
+        self.pev.nextthink = g_Engine.time + 0.1;
     }
 }

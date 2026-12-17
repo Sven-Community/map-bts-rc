@@ -2360,17 +2360,22 @@
             "bts_otis_blk",
             "bts_vet"
         ],
-        "arrs_larger_body": [
-            "bts_gus",
-            "bts_op_gus"
-        ],
         "damage_bite": 10.0,
-        "damage_poison": 1.0,
-        "damage_time_fast": 1.0,
-        "damage_time_faster": 0.4,
-        "damage_time_normal": 2.0,
-        "hud_snapbug_x": 0.002,
-        "hud_snapbug_y": 0.88,
+        "damage_attached": 1.0,
+        "damage_time": [
+            0.8,
+            2.5
+        ],
+        "hud_color": [
+            40,
+            255,
+            40,
+            255
+        ],
+        "hud_icon": [
+            0.002,
+            0.88
+        ],
         "health": 20.0
     },
     "parasite": {

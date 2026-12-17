@@ -42,8 +42,24 @@ namespace Hooks
 
         if( info.flDamage > 0 )
         {
-            if( player.m_LastHitGroup == HITGROUP_CHEST && !player.FInViewCone( info.pAttacker ) )
-                gpSnapbug.RemoveSnapbug( player, info.flDamage );
+
+            // CBasePlayer::m_LastHitGroup is always zero in dis stupid game.
+            // if( player.m_LastHitGroup == HITGROUP_CHEST && !player.FInViewCone( info.pAttacker ) )
+
+            dictionary@ data = player.GetUserData();
+
+            if( info.flDamage > 0 && info.pAttacker !is null )
+            {
+                Entity@ snapbug;
+                if( data.get( "snapbugged", @snapbug ) && snapbug !is null && snapbug.Valid )
+                {
+                    if( !Player::IsFacing( player, info.pAttacker, 0.5 ) )
+                    {
+                        TraceResult tr = g_Utility.GetGlobalTrace();
+                        snapbug.toEntity.TraceAttack( info.pAttacker.pev, info.flDamage, g_vecZero, tr, info.bitsDamageType );
+                    }
+                }
+            }
         }
 
         return HOOK_CONTINUE;
