@@ -46,7 +46,7 @@ class PlayerEntityList
 
         Entity@ entity = this.m_Entities[ index ];
 
-        if( entity is null && this.m_CreateCallback !is null )
+        if( ( entity is null || !entity.Valid ) && this.m_CreateCallback !is null )
         {
             @this.m_Entities[ index ] = Entity( this.m_CreateCallback( player ) );
         }
