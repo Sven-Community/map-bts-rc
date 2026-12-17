@@ -45,7 +45,7 @@ final class env_flame : ScriptBaseEntity
 
         g_EntityFuncs.SetOrigin( self, self.pev.origin );
 
-        CSprite@ sprite = g_EntityFuncs.CreateSprite( "sprites/bts_rc/fthrow.spr", g_vecZero, true );
+        CSprite@ sprite = g_EntityFuncs.CreateSprite( "sprites/bts_rc/fthrow.spr", self.pev.origin, true );
         sprite.SetTransparency( RenderModes::kRenderTransAdd, 255, 255, 255, 100, RenderFX::kRenderFxNone );
         g_EntityFuncs.DispatchKeyValue( sprite.edict(), "vp_type", 1 );
 
@@ -273,7 +273,7 @@ namespace env_flame
 
     env_flame@ Factory( CBaseEntity@ owner )
     {
-        CBaseEntity@ entity = g_EntityFuncs.Create( "env_flame", g_vecZero, g_vecZero, false, owner.edict() );
+        CBaseEntity@ entity = g_EntityFuncs.Create( "env_flame", owner.pev.origin, g_vecZero, false, owner.edict() );
 
         auto flame = cast<env_flame@>( CastToScriptClass( entity ) );
 
