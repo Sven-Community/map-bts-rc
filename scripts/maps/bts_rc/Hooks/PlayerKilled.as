@@ -22,12 +22,10 @@ namespace Hooks
         if( player is null )
             return HOOK_CONTINUE;
 
-        CBaseEntity@ laserSpot = LaserSpot::Entity( player );
+        Entity@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( laserSpot !is null )
-        {
-            laserSpot.pev.effects |= EF_NODRAW;
-        }
+        if( handle !is null && handle.Valid )
+            handle.toEntvars.effects |= EF_NODRAW;
 
         CBaseEntity@ flashlightSpot = Flashlight::Entity( player );
 

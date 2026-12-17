@@ -40,44 +40,30 @@ bool ASWeaponLaserConfigSchema = g_MapConfig.RegisterSchemaDefinition( "ASWeapon
     }
 }""" );
 
-// Retains one reusable laser spot entity for each player slot.
-array<EHandle> gpLaserSpots( g_Engine.maxClients );
-
-// Retains one reusable laser spot entity for each player slot.
-namespace LaserSpot
-{
-    // Get a valid laser entity (info_target) for the given player
-    CBaseEntity@ Entity( CBasePlayer@ player )
+PlayerEntityList gpPlayerEntityListLaserSpots(
+    @PlayerEntityList_NewEntityCallback( function( CBasePlayer@ player )
     {
-        if( player is null )
-            return null;
+        CBaseEntity@ entity = g_EntityFuncs.CreateEntity( "info_target", null, false );
 
-        int index = player.entindex() - 1;
-        EHandle laserHandle = gpLaserSpots[ index ];
-        CBaseEntity@ laserEntity = null;
+        entity.pev.movetype = MOVETYPE_NONE;
+        entity.pev.solid = SOLID_NOT;
+        entity.pev.rendermode = kRenderGlow;
+        entity.pev.renderfx = kRenderFxNoDissipation;
+        entity.pev.effects |= EF_NODRAW;
 
-        if( !laserHandle.IsValid() || ( @laserEntity = laserHandle.GetEntity() ) is null )
-        {
-            @laserEntity = g_EntityFuncs.CreateEntity( "info_target", null, false );
+        g_EntityFuncs.DispatchSpawn( entity.edict() );
 
-            laserEntity.pev.movetype = MOVETYPE_NONE;
-            laserEntity.pev.solid = SOLID_NOT;
-            laserEntity.pev.rendermode = kRenderGlow;
-            laserEntity.pev.renderfx = kRenderFxNoDissipation;
-            laserEntity.pev.effects |= EF_NODRAW;
-
-            g_EntityFuncs.DispatchSpawn( laserEntity.edict() );
-
-            laserHandle.opAssign( laserEntity );
-            gpLaserSpots[ index ] = laserHandle;
-        }
-
-        return laserHandle.GetEntity();
-    }
-}
+        return entity;
+    } )
+);
 
 abstract class ASWeaponLaserConfig : ASWeaponConfig
 {
+    PlayerEntityList@ get_LaserSpots() const property
+    {
+        return @gpPlayerEntityListLaserSpots;
+    }
+
     float laser_accuracy;
     float laser_cooldown;
     float laser_size;
@@ -147,12 +133,13 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
     void ForceLaserOff( CBasePlayer@ player, CBasePlayerWeapon@ weapon )
     {
         weapon.pev.iuser1 = 0;
-        CBaseEntity@ laser = LaserSpot::Entity( player );
 
-        if( laser !is null && ( laser.pev.effects & EF_NODRAW ) == 0 )
+        Entity@ handle = gpPlayerEntityListLaserSpots[ player ];
+
+        if( handle !is null && handle.Valid && ( handle.toEntvars.effects & EF_NODRAW ) == 0 )
         {
-            laser.pev.effects |= EF_NODRAW;
-            laser.pev.renderamt = 0;
+            handle.toEntvars.effects |= EF_NODRAW;
+            handle.toEntvars.renderamt = 0;
             LaserUpdate( false, player, weapon );
         }
     }
@@ -175,14 +162,14 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
         if( weapon.pev.iuser1 != 1 )
             return;
 
-        CBaseEntity@ laser = LaserSpot::Entity( player );
+        Entity@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( laser is null )
+        if( handle is null || !handle.Valid )
             return;
 
-        if( ( laser.pev.effects & EF_NODRAW ) == 0 )
+        if( ( handle.toEntvars.effects & EF_NODRAW ) == 0 )
         {
-            laser.pev.effects |= EF_NODRAW;
+            handle.toEntvars.effects |= EF_NODRAW;
             LaserUpdate( false, player, weapon );
         }
     }
@@ -198,21 +185,21 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
     {
         ASWeaponConfig::PlayerThink( player, weapon, character );
 
-        CBaseEntity@ laser = LaserSpot::Entity( player );
+        Entity@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( laser is null )
+        if( handle is null || !handle.Valid )
             return;
 
-        if( laser.pev.model != this.laserdot )
-            g_EntityFuncs.SetModel( laser, this.laserdot );
+        if( handle.toEntvars.model != this.laserdot )
+            g_EntityFuncs.SetModel( handle.toEntity, this.laserdot );
 
         if( weapon.pev.iuser1 == 1 )
         {
             if( weapon.m_fInReload )
             {
-                if( ( laser.pev.effects & EF_NODRAW ) == 0 )
+                if( ( handle.toEntvars.effects & EF_NODRAW ) == 0 )
                 {
-                    laser.pev.effects |= EF_NODRAW;
+                    handle.toEntvars.effects |= EF_NODRAW;
                     LaserUpdate( false, player, weapon );
                 }
                 return;
@@ -221,18 +208,18 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
             if( g_Engine.time < weapon.pev.fuser1 )
                 return;
 
-            if( ( laser.pev.effects & EF_NODRAW ) != 0 )
+            if( ( handle.toEntvars.effects & EF_NODRAW ) != 0 )
             {
-                laser.pev.effects &= ~EF_NODRAW;
-                laser.pev.renderamt = 0;
+                handle.toEntvars.effects &= ~EF_NODRAW;
+                handle.toEntvars.renderamt = 0;
                 LaserUpdate( true, player, weapon );
             }
 
             // Gradual turn on
-            if( laser.pev.renderamt < 255 )
-                laser.pev.renderamt += 5;
+            if( handle.toEntvars.renderamt < 255 )
+                handle.toEntvars.renderamt += 5;
 
-            laser.pev.scale = this.laser_size;
+            handle.toEntvars.scale = this.laser_size;
 
             Math.MakeVectors( player.pev.v_angle );
             Vector vecSrc = player.GetGunPosition();
@@ -240,13 +227,13 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
 
             TraceResult tr;
             g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
-            g_EntityFuncs.SetOrigin( laser, tr.vecEndPos );
+            g_EntityFuncs.SetOrigin( handle.toEntity, tr.vecEndPos );
             return;
         }
 
-        if( ( laser.pev.effects & EF_NODRAW ) == 0 )
+        if( ( handle.toEntvars.effects & EF_NODRAW ) == 0 )
         {
-            laser.pev.effects |= EF_NODRAW;
+            handle.toEntvars.effects |= EF_NODRAW;
             LaserUpdate( false, player, weapon );
         }
     }
