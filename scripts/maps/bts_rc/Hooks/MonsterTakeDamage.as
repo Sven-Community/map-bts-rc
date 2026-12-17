@@ -21,7 +21,7 @@ namespace Hooks
     {
         util::Trace::Fix();
 
-        if( info.pVictim is null )
+        if( info.pVictim is null || info.pVictim.IsPlayer() )
             return HOOK_CONTINUE;
 
         CBaseMonster@ victim = cast<CBaseMonster@>( info.pVictim );
