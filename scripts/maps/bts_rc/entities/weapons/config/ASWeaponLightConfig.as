@@ -15,6 +15,27 @@
 *   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
 **/
 
+PlayerEntityList gpPlayerEntityListFlashlightSpots(
+    @PlayerEntityList_NewEntityCallback( function( CBasePlayer@ player )
+    {
+        CBaseEntity@ entity = g_EntityFuncs.CreateEntity( "info_target", null, false );
+
+        g_EntityFuncs.SetModel( entity, "sprites/glow01.spr" );
+
+        entity.pev.movetype = MOVETYPE_NONE;
+        entity.pev.solid = SOLID_NOT;
+        entity.pev.scale = 2.5;
+        entity.pev.rendermode = kRenderGlow;
+        entity.pev.renderamt = 0;
+        entity.pev.renderfx = kRenderFxNoDissipation;
+        entity.pev.effects |= EF_NODRAW;
+
+        g_EntityFuncs.DispatchSpawn( entity.edict() );
+
+        return entity;
+    } )
+);
+
 // Retains one reusable flashlight spot entity for each player slot.
 namespace Flashlight
 {
@@ -43,9 +64,6 @@ namespace Flashlight
     }
 }""" );
 
-    // Retains one reusable flashlight spot entity for each player slot.
-    array<EHandle> gpFlashlightSpots( g_Engine.maxClients );
-
     const string __AmmoName__ = "bts_battery";
 
     const string& GetAmmoName()
@@ -73,38 +91,6 @@ namespace Flashlight
         Deactivate
     };
 
-    // Get a valid spot entity (info_target) for the given player
-    CBaseEntity@ Entity( CBasePlayer@ player )
-    {
-        if( player is null )
-            return null;
-
-        int index = player.entindex() - 1;
-        EHandle flashlightHandle = gpFlashlightSpots[ index ];
-        CBaseEntity@ flashlightEntity = null;
-
-        if( !flashlightHandle.IsValid() || ( @flashlightEntity = flashlightHandle.GetEntity() ) is null )
-        {
-            @flashlightEntity = g_EntityFuncs.CreateEntity( "info_target", null, false );
-
-            g_EntityFuncs.SetModel( flashlightEntity, "sprites/glow01.spr" );
-
-            flashlightEntity.pev.movetype = MOVETYPE_NONE;
-            flashlightEntity.pev.solid = SOLID_NOT;
-            flashlightEntity.pev.scale = 2.5;
-            flashlightEntity.pev.rendermode = kRenderGlow;
-            flashlightEntity.pev.renderfx = kRenderFxNoDissipation;
-            flashlightEntity.pev.effects |= EF_NODRAW;
-
-            g_EntityFuncs.DispatchSpawn( flashlightEntity.edict() );
-
-            flashlightHandle.opAssign( flashlightEntity );
-            gpFlashlightSpots[ index ] = flashlightHandle;
-        }
-
-        return flashlightHandle.GetEntity();
-    }
-
     void TurnOff( CBasePlayer@ player, CBasePlayerWeapon@ weapon, ASWeaponConfig@ config )
     {
         // Cancel any reload
@@ -129,12 +115,12 @@ namespace Flashlight
         if( player.m_hActiveItem.IsValid() && player.m_hActiveItem.GetEntity() is weapon )
             player.pev.weaponmodel = config.player_model;
 
-        CBaseEntity@ spot = Flashlight::Entity( player );
+        Entity@ spot = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( ( spot.pev.effects & EF_NODRAW ) == 0 )
+        if( spot !is null && spot.Valid && ( spot.toEntvars.effects & EF_NODRAW ) == 0 )
         {
-            spot.pev.effects |= EF_NODRAW;
-            spot.pev.renderamt = 0;
+            spot.toEntvars.effects |= EF_NODRAW;
+            spot.toEntvars.renderamt = 0;
         }
 
         weapon.pev.iuser1 = Flashlight::State::Inactive;
@@ -149,12 +135,12 @@ namespace Flashlight
 
         player.pev.weaponmodel = config.player_model_flashlight;
 
-        CBaseEntity@ spot = Flashlight::Entity( player );
+        Entity@ spot = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( ( spot.pev.effects & EF_NODRAW ) != 0 )
+        if( spot !is null && spot.Valid && ( spot.toEntvars.effects & EF_NODRAW ) != 0 )
         {
-            spot.pev.effects &= ~EF_NODRAW;
-            spot.pev.renderamt = 0;
+            spot.toEntvars.effects &= ~EF_NODRAW;
+            spot.toEntvars.renderamt = 0;
         }
 
         weapon.pev.iuser1 = Flashlight::State::Active;
@@ -417,11 +403,16 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
                     }
                 }
 
-                CBaseEntity@ spot = Flashlight::Entity( player );
+                Entity@ spot = gpPlayerEntityListFlashlightSpots[ player ];
 
-                // Gradual turn on
-                if( spot.pev.renderamt < 100 )
-                    spot.pev.renderamt += 5;
+                if( spot !is null && spot.Valid )
+                {
+                    // Gradual turn on
+                    if( spot.toEntvars.renderamt < 100 )
+                    {
+                        spot.toEntvars.renderamt += 5;
+                    }
+                }
 
                 Math.MakeVectors( player.pev.v_angle );
                 Vector vecSrc = player.GetGunPosition();
