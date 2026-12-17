@@ -67,8 +67,11 @@ final class ASParasite : IConfigurable, EntityOverriden
             string key = keys[ui];
             dictionary@ obj = {};
             meta_api::json::v2::fmt::ToStringDictionary( config[key], obj, false, false );
+            obj[ "classname" ] = key;
             @this.templates[ key ] = obj;
-            Entity::Precache( obj );
+
+            if( !Entity::Precache( obj ) && g_Logger.get() !is null && g_Logger.get().error.active )
+                g_Logger.get().error( "Could not precache parasite object at {} with classname {}", { ui, string( obj[ "classname" ] ) } );
         }
 
         return true;
@@ -138,8 +141,12 @@ final class ASParasite : IConfigurable, EntityOverriden
             if( victim.IsPlayer() && ( @player = cast<CBasePlayer@>( victim ) ) !is null )
             {
                 info.bitsDamageType |= DMG::DMG_DROWN;
-                player.m_iDrownDmg = damage;
-                player.m_iDrownRestored = 0;
+
+                if( damage > player.m_iDrownDmg )
+                {
+                    player.m_iDrownDmg = damage;
+                    player.m_iDrownRestored = 0;
+                }
             }
         }
 
@@ -148,7 +155,7 @@ final class ASParasite : IConfigurable, EntityOverriden
 
     void PoisonCloud( Vector&in position, Entity&in handle, float expire )
     {
-        if( g_Engine.time > expire || !handle.Valid )
+        if( g_Engine.time >= expire || !handle.Valid )
         {
             return;
         }
