@@ -47,6 +47,8 @@ namespace weapons
 
         g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
 
+        util::Trace::Prepare( player, vecSrc );
+
         if( tr.flFraction >= 1.0f )
         {
             g_Utility.TraceHull( vecSrc, vecEnd, dont_ignore_monsters, head_hull, player.edict(), tr );
@@ -99,6 +101,8 @@ namespace weapons
                 case AttackType::Secondary: damage = config.secondary_damage; break;
                 case AttackType::Tertiary: damage = config.tertiary_damage; break;
             }
+
+            util::Trace::Prepare( player, vecSrc );
 
             hit.TraceAttack( player.pev, damage, g_Engine.v_forward, tr, ( DMG_SLASH | DMG_CLUB | DMG_BTS_WEAPON ) );
 
