@@ -44,6 +44,7 @@
 #include "Difficulty"
 #include "CommandContext"
 #include "EntityOverriden"
+#include "PlayerEntityList"
 #include "Logger"
 #include "models"
 #include "PlayerClass"
