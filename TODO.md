@@ -7,7 +7,7 @@ This file contains the list of to-do in the project.
 <!-- Python will insert the completion bar by finding the next comments.-->
 ## Completion Progress
 <!--CompletionBar-start-->
-> ![](https://geps.dev/progress/82.66666666666667?barColor=53da0b)
+> ![](https://geps.dev/progress/84.66666666666667?barColor=4ada0b)
 <!--CompletionBar-end-->
 
 ---
@@ -51,8 +51,6 @@ This file contains the list of to-do in the project.
 - [ ] Remove custom weapon hand grenades, override vanilla grenades.
 - [ ] if python tests local run and fails instead of enter to exit do enter to retry, maybe don't clean up last DS messages if the build fails
 - [ ] Use item display name instead of item name for item_tracker collection chat message.
-- [x] Replace the `DMG_DROWN` alias used as `DMG_BTS_WEAPON` with a verified, non-conflicting damage marker.
-    > `entities/monsters/monster_parasite.as` also uses `DMG_DROWN` for actual drowning damage.
 - [ ] Move player targeting and enemy-information display settings from `Hooks/PlayerThink.as` into an `IConfigurable` context.
 - [ ] Make monsters face the sentry location before entering the sentry-spawn animation.
     > `entities/monsters/engineer_sentry.as`
@@ -62,15 +60,17 @@ This file contains the list of to-do in the project.
     > `entities/weapons/base/shared/bullet.as`
 - [ ] Move the default weapon flags into the weapons configuration context instead of keeping them as a global default.
     > `entities/weapons/base/BTS_Weapon.as`
-- [x] Revisit the Sven Co-op 5.27 compatibility work: remove the ammo drop-type macro when the engine fix is available and pass the checkpoint entity to `Revive` if the API supports it.
-    > `gamemodes/dynamic_equipment.as`, `entities/point_checkpoint.as`
-- [x] Verify the panthereye's maximum leap-distance behavior and remove the stray duplicate semicolon after issueing it.
-    > `entities/monsters/panthereye.as`
 ---
 
 # Completed
 <!-- Python will move the completed goals from above to here.--->
 <!--CompletedGoals-start-->
+- [x] Replace the `DMG_DROWN` alias used as `DMG_BTS_WEAPON` with a verified, non-conflicting damage marker.
+    > `entities/monsters/monster_parasite.as` also uses `DMG_DROWN` for actual drowning damage.
+- [x] Revisit the Sven Co-op 5.27 compatibility work: remove the ammo drop-type macro when the engine fix is available and pass the checkpoint entity to `Revive` if the API supports it.
+    > `gamemodes/dynamic_equipment.as`, `entities/point_checkpoint.as`
+- [x] Verify the panthereye's maximum leap-distance behavior and remove the stray duplicate semicolon after issueing it.
+    > `entities/monsters/panthereye.as`
 - [x] Pulish engineer sentry spawner which at the moment is a rare spawn.
 - [x] Check attacker relationship at env_flame ignite.
 - [x] have a json editor and schema validator at website to generate a config file without default values (and a option to have them all for raptor setup)

@@ -1,13 +1,5 @@
 {
 	"$schema": "../../../docs/schema.json",
-	"blackops_flashbang": {
-		"active": true,
-		"detonate_time": 3,
-		"fadehold": 2,
-		"fadeout": 6,
-		"interval": 0.5,
-		"throw_flash_cooldown": 3
-	},
 	"aiming_lasers": {
 		"active": true,
 		"alpha": 80,
@@ -15,6 +7,14 @@
 		"green": 0,
 		"interval": 0.1,
 		"red": 255
+	},
+	"blackops_flashbang": {
+		"active": true,
+		"detonate_time": 3,
+		"fadehold": 2,
+		"fadeout": 6,
+		"interval": 0.5,
+		"throw_flash_cooldown": 3
 	},
 	"bloodpuddle": {
 		"active": true,

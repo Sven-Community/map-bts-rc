@@ -1,0 +1,8 @@
+[UpdateContributors] Updated and sorted docs/assets/credits.json
+[UpdatePrecaches] Removed 3 duplicate precaches and sorted scripts/maps/bts_rc/assets.json alphabetically
+[CheckJSONValidation] Sorted & formated scripts/maps/bts_rc/default_config.json
+- Completed: 7
+- Skiped: 6
+- Total: 13
+- Completion: 100%
+- Failed: 0
