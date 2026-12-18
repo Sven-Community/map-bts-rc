@@ -2,6 +2,7 @@
 __pycache__/
 GITHUB_OUTPUT
 release_notes.md
+check_output.txt
 
 # Node, Website
 node_modules/
