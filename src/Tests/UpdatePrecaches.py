@@ -20,11 +20,13 @@ class UpdatePrecaches( IBuilder ):
     m_PrecachesSorted: dict[str,list[str]];
     m_SortedContent: str = None;
     m_Duplicates: int = 0;
+    m_DuplicateAssets: int = 0;
     m_DuplicateLocations: list[tuple[object,int,int,str]] = [];
 
     def __init__( self ) -> None:
         super().__init__();
         self.m_Duplicates = 0;
+        self.m_DuplicateAssets = 0;
         self.m_DuplicateLocations = [];
 
     def ShouldBuild( self ) -> bool:
@@ -34,9 +36,11 @@ class UpdatePrecaches( IBuilder ):
             content = fStream.read();
             self.m_PrecachesSorted = json.loads( content );
 
-        self.m_PrecachesSorted[ "PrecacheModel" ].sort();
-        self.m_PrecachesSorted[ "PrecacheSound" ].sort();
-        self.m_PrecachesSorted[ "PrecacheGeneric" ].sort();
+        for listName, assets in self.m_PrecachesSorted.items():
+            if isinstance( assets, list ):
+                uniqueAssets: list[str] = sorted( set( assets ) );
+                self.m_DuplicateAssets += len( assets ) - len( uniqueAssets );
+                self.m_PrecachesSorted[ listName ] = uniqueAssets;
 
         match Builder.Type():
             case BuildType.Release:
@@ -124,7 +128,14 @@ class UpdatePrecaches( IBuilder ):
 
                     with open( self.m_PrecachesPath, "w" ) as fStream:
                         fStream.write( self.m_SortedContent );
-                        self.Log( "Sorted {} alphabetically", self.m_PrecachesPath.relative_to( Builder.Workspace() ) )
+                        if self.m_DuplicateAssets != 0:
+                            self.Log(
+                                "Removed {} duplicate precaches and sorted {} alphabetically",
+                                self.m_DuplicateAssets,
+                                self.m_PrecachesPath.relative_to( Builder.Workspace() )
+                            )
+                        else:
+                            self.Log( "Sorted {} alphabetically", self.m_PrecachesPath.relative_to( Builder.Workspace() ) )
 
             case BuildType.Check:
                 self.Log( "scripts/maps/bts_rc/assets.json were modified but never commited checks!" );
