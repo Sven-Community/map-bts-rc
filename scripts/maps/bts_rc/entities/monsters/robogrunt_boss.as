@@ -344,118 +344,206 @@ final class ASRoboGruntBoss : ASRoboGrunt
         }
         else if( data.get( "nextstomp", attackTime ) && attackTime <= g_Engine.time )
         {
-            if( monster.pev.sequence == this.m_iAnimShieldStomp )
-            {
-                float flAdjustedDamage;
-                float flDist;
-                RGBA beamColor = this.GetShieldBlastColor( monster, nearbyEnemiesCount );
+            int stompState = 0;
+            data.get( "stompstate", stompState );
 
-                // Houndeye rings
-                {
-                    NetworkMessage m( MSG_PAS, NetworkMessages::SVC_TEMPENTITY, monster.pev.origin );
-                        m.WriteByte( TE_BEAMCYLINDER );
-                        m.WriteCoord( monster.pev.origin.x );
-                        m.WriteCoord( monster.pev.origin.y );
-                        m.WriteCoord( monster.pev.origin.z + 16 );
-                        m.WriteCoord( monster.pev.origin.x );
-                        m.WriteCoord( monster.pev.origin.y );
-                        m.WriteCoord( monster.pev.origin.z + 16 + this.shield_blast_radius / 0.2 ); // reach damage radius over .3 seconds
-                        m.WriteShort( this.shockwave );
-                        m.WriteByte( 0 ); // startframe
-                        m.WriteByte( 0 ); // framerate
-                        m.WriteByte( 2 ); // life
-                        m.WriteByte( 16 ); // width
-                        m.WriteByte( 0 ); // noise
-                        m.WriteByte( beamColor.r ); // r, g, b
-                        m.WriteByte( beamColor.g ); // r, g, b
-                        m.WriteByte( beamColor.b ); // r, g, b
-                        m.WriteByte( beamColor.a ); // brightness
-                        m.WriteByte( 0 ); // speed
-                    m.End();
-                }
-
-                {
-                    NetworkMessage m( MSG_PAS, NetworkMessages::SVC_TEMPENTITY, monster.pev.origin );
-                        m.WriteByte( TE_BEAMCYLINDER );
-                        m.WriteCoord( monster.pev.origin.x );
-                        m.WriteCoord( monster.pev.origin.y );
-                        m.WriteCoord( monster.pev.origin.z + 16 );
-                        m.WriteCoord( monster.pev.origin.x );
-                        m.WriteCoord( monster.pev.origin.y );
-                        m.WriteCoord( monster.pev.origin.z + 16 + ( this.shield_blast_radius / 2 ) / 0.2 ); // reach damage radius over .3 seconds
-                        m.WriteShort( this.shockwave );
-                        m.WriteByte( 0 ); // startframe
-                        m.WriteByte( 0 ); // framerate
-                        m.WriteByte( 2 ); // life
-                        m.WriteByte( 16 ); // width
-                        m.WriteByte( 0 ); // noise
-                        m.WriteByte( beamColor.r ); // r, g, b
-                        m.WriteByte( beamColor.g ); // r, g, b
-                        m.WriteByte( beamColor.b ); // r, g, b
-                        m.WriteByte( beamColor.a ); // brightness
-                        m.WriteByte( 0 ); // speed
-                    m.End();
-                }
-
-                // Reuse the cached EHandle list instead of doing another FindEntityInSphere pass over every entity in the map.
-                for( uint ui = 0; ui < nearbyEnemies.length(); ui++ )
-                {
-                    EHandle handle = nearbyEnemies[ui];
-                    CBaseEntity@ pEntity = null;
-
-                    if( !handle.IsValid() || ( @pEntity = handle.GetEntity() ) is null )
-                        continue;
-
-                    if( ( pEntity.pev.origin - monster.pev.origin ).Length() > this.shield_blast_radius )
-                        continue;
-
-                    if( pEntity is monster )
-                        continue;
-
-                    if( nearbyEnemiesCount > 1 )
-                        flAdjustedDamage = this.shield_blast_damage + this.shield_blast_damage * ( this.shield_blast_bonus * ( nearbyEnemiesCount - 1 ) );
-                    else
-                        flAdjustedDamage = this.shield_blast_damage;
-
-                    flDist = ( pEntity.Center() - monster.pev.origin ).Length();
-
-                    flAdjustedDamage -= ( flDist / this.shield_blast_radius ) * flAdjustedDamage;
-
-                    Vector vecAttacker = monster.pev.origin;
-                    Vector vecVictim = pEntity.pev.origin;
-                    Vector vecVicCurVel;
-
-                    vecAttacker.z = vecVictim.z = 0.0;
-                    vecVictim = vecVictim - vecAttacker;
-
-                    float flDistance = vecVictim.Length();
-                    if( flDistance <= 0.0f )
-                        continue;
-
-                    vecVictim = vecVictim * ( 1.0f / flDistance );
-
-                    vecVicCurVel = pEntity.pev.velocity;
-                    vecVictim = vecVictim * this.shield_blast_push;
-                    vecVictim.z = vecVictim.Length() * 0.15f;
-
-                    if( !monster.pev.FlagBitSet( FL_ONGROUND ) )
-                    {
-                        vecVictim = vecVictim * 1.2f;
-                        vecVictim.z *= 0.4f;
-                    }
-
-                    if( vecVictim.Length() > vecVicCurVel.Length() )
-                        pEntity.pev.velocity = vecVictim;
-                    if( flAdjustedDamage > 0 )
-                        pEntity.TakeDamage( monster.pev, monster.pev, flAdjustedDamage, DMG_SONIC | DMG_ALWAYSGIB );
-                }
-                data.delete( "nextstomp" );
-            }
-            else
+            if( stompState == 0 )
             {
                 monster.ChangeSchedule( monster.GetScheduleOfType( SCHED_COWER ) );
-                data[ "nextstomp" ] = g_Engine.time + 0.57;
+
+                if( this.m_iAnimShieldStomp >= 0 && monster.pev.sequence != this.m_iAnimShieldStomp )
+                {
+                    monster.pev.sequence = this.m_iAnimShieldStomp;
+                    monster.pev.frame = 0.0f;
+                    monster.ResetSequenceInfo();
+                    monster.m_fSequenceFinished = false;
+                }
+
+                data[ "stompstate" ] = 1;
+                data[ "stompstarted" ] = g_Engine.time;
+                data[ "nextstomp" ] = g_Engine.time + 0.05f;
+                return ASRoboGrunt::EntityThink( index, entity, monster );
             }
+
+            float stompStarted = 0.0f;
+            data.get( "stompstarted", stompStarted );
+            const float elapsed = stompStarted > 0.0f ? ( g_Engine.time - stompStarted ) : 999.0f;
+            const bool isStompAnim = ( this.m_iAnimShieldStomp >= 0 && monster.pev.sequence == this.m_iAnimShieldStomp );
+
+            if( elapsed > 1.5f )
+            {
+                data.delete( "nextstomp" );
+                data.delete( "stompstate" );
+                data.delete( "stompstarted" );
+                data.delete( "stompimpact" );
+                return ASRoboGrunt::EntityThink( index, entity, monster );
+            }
+
+            if( !isStompAnim )
+            {
+                // Give the schedule/AI a short window to enter the stomp anim; re-force once per tick during that window.
+                if( elapsed < 0.35f )
+                {
+                    if( this.m_iAnimShieldStomp >= 0 && monster.IsAlive() )
+                    {
+                        monster.pev.sequence = this.m_iAnimShieldStomp;
+                        monster.pev.frame = 0.0f;
+                        monster.ResetSequenceInfo();
+                        monster.m_fSequenceFinished = false;
+                    }
+
+                    data[ "nextstomp" ] = g_Engine.time + 0.05f;
+                    return ASRoboGrunt::EntityThink( index, entity, monster );
+                }
+
+                data.delete( "nextstomp" );
+                data.delete( "stompstate" );
+                data.delete( "stompstarted" );
+                data.delete( "stompimpact" );
+
+                return ASRoboGrunt::EntityThink( index, entity, monster );
+            }
+
+            float impactTime = 0.0f;
+
+            if( !data.get( "stompimpact", impactTime ) )
+            {
+                // Start impact timer only when the stomp animation is actually playing.
+                impactTime = g_Engine.time + 0.57f;
+                data[ "stompimpact" ] = impactTime;
+            }
+
+            if( g_Engine.time < impactTime )
+            {
+                data[ "nextstomp" ] = g_Engine.time + 0.05f;
+                return ASRoboGrunt::EntityThink( index, entity, monster );
+            }
+
+            float flAdjustedDamage;
+            float flDist;
+            RGBA beamColor = this.GetShieldBlastColor( monster, nearbyEnemiesCount );
+
+            // Houndeye rings
+            {
+                NetworkMessage m( MSG_PAS, NetworkMessages::SVC_TEMPENTITY, monster.pev.origin );
+                    m.WriteByte( TE_BEAMCYLINDER );
+                    m.WriteCoord( monster.pev.origin.x );
+                    m.WriteCoord( monster.pev.origin.y );
+                    m.WriteCoord( monster.pev.origin.z + 16 );
+                    m.WriteCoord( monster.pev.origin.x );
+                    m.WriteCoord( monster.pev.origin.y );
+                    m.WriteCoord( monster.pev.origin.z + 16 + this.shield_blast_radius / 0.2 ); // reach damage radius over .3 seconds
+                    m.WriteShort( this.shockwave );
+                    m.WriteByte( 0 ); // startframe
+                    m.WriteByte( 0 ); // framerate
+                    m.WriteByte( 2 ); // life
+                    m.WriteByte( 16 ); // width
+                    m.WriteByte( 0 ); // noise
+                    m.WriteByte( beamColor.r ); // r, g, b
+                    m.WriteByte( beamColor.g ); // r, g, b
+                    m.WriteByte( beamColor.b ); // r, g, b
+                    m.WriteByte( beamColor.a ); // brightness
+                    m.WriteByte( 0 ); // speed
+                m.End();
+            }
+
+            {
+                NetworkMessage m( MSG_PAS, NetworkMessages::SVC_TEMPENTITY, monster.pev.origin );
+                    m.WriteByte( TE_BEAMCYLINDER );
+                    m.WriteCoord( monster.pev.origin.x );
+                    m.WriteCoord( monster.pev.origin.y );
+                    m.WriteCoord( monster.pev.origin.z + 16 );
+                    m.WriteCoord( monster.pev.origin.x );
+                    m.WriteCoord( monster.pev.origin.y );
+                    m.WriteCoord( monster.pev.origin.z + 16 + ( this.shield_blast_radius / 2 ) / 0.2 ); // reach damage radius over .3 seconds
+                    m.WriteShort( this.shockwave );
+                    m.WriteByte( 0 ); // startframe
+                    m.WriteByte( 0 ); // framerate
+                    m.WriteByte( 2 ); // life
+                    m.WriteByte( 16 ); // width
+                    m.WriteByte( 0 ); // noise
+                    m.WriteByte( beamColor.r ); // r, g, b
+                    m.WriteByte( beamColor.g ); // r, g, b
+                    m.WriteByte( beamColor.b ); // r, g, b
+                    m.WriteByte( beamColor.a ); // brightness
+                    m.WriteByte( 0 ); // speed
+                m.End();
+            }
+
+            // Reuse the cached EHandle list instead of doing another FindEntityInSphere pass over every entity in the map.
+            for( uint ui = 0; ui < nearbyEnemies.length(); ui++ )
+            {
+                EHandle handle = nearbyEnemies[ui];
+                CBaseEntity@ pEntity = null;
+
+                if( !handle.IsValid() || ( @pEntity = handle.GetEntity() ) is null )
+                {
+                    continue;
+                }
+
+                if( ( pEntity.pev.origin - monster.pev.origin ).Length() > this.shield_blast_radius )
+                {
+                    continue;
+                }
+
+                if( pEntity is monster )
+                {
+                    continue;
+                }
+
+                if( nearbyEnemiesCount > 1 )
+                {
+                    flAdjustedDamage = this.shield_blast_damage + this.shield_blast_damage * ( this.shield_blast_bonus * ( nearbyEnemiesCount - 1 ) );
+                }
+                else
+                {
+                    flAdjustedDamage = this.shield_blast_damage;
+                }
+
+                flDist = ( pEntity.Center() - monster.pev.origin ).Length();
+
+                flAdjustedDamage -= ( flDist / this.shield_blast_radius ) * flAdjustedDamage;
+
+                Vector vecAttacker = monster.pev.origin;
+                Vector vecVictim = pEntity.pev.origin;
+                Vector vecVicCurVel;
+
+                vecAttacker.z = vecVictim.z = 0.0;
+                vecVictim = vecVictim - vecAttacker;
+
+                float flDistance = vecVictim.Length();
+                if( flDistance <= 0.0f )
+                {
+                    continue;
+                }
+
+                vecVictim = vecVictim * ( 1.0f / flDistance );
+
+                vecVicCurVel = pEntity.pev.velocity;
+                vecVictim = vecVictim * this.shield_blast_push;
+                vecVictim.z = vecVictim.Length() * 0.15f;
+
+                if( !monster.pev.FlagBitSet( FL_ONGROUND ) )
+                {
+                    vecVictim = vecVictim * 1.2f;
+                    vecVictim.z *= 0.4f;
+                }
+
+                if( vecVictim.Length() > vecVicCurVel.Length() )
+                {
+                    pEntity.pev.velocity = vecVictim;
+                }
+
+                if( flAdjustedDamage > 0 )
+                {
+                    pEntity.TakeDamage( monster.pev, monster.pev, flAdjustedDamage, DMG_SONIC | DMG_ALWAYSGIB );
+                }
+            }
+
+            data.delete( "nextstomp" );
+            data.delete( "stompstate" );
+            data.delete( "stompstarted" );
+            data.delete( "stompimpact" );
         }
         else if( data.get( "nextstompcheck", attackTime ) && attackTime <= g_Engine.time )
         {
@@ -474,10 +562,7 @@ final class ASRoboGruntBoss : ASRoboGrunt
             &&  monster.pev.sequence != this.m_iAnimShieldStomp
             &&  nearbyEnemiesCount >= 1 )
             {
-                // Give melee priority.
-                // The blast is reserved for crowds.
-                // For small/low targets inside melee range that the melee hull cannot reach (headcrabs)
-                // Or as the occasional alternative to a normal melee.
+                // The blast is reserved for crowds, unreachable close targets, or an occasional alternative to a normal melee.
                 const bool meleeReachable = this.HasMeleeTarget( monster );
                 const bool crowded = nearbyEnemiesCount >= this.shield_blast_crowd;
                 const bool unreachableMeleeTarget = meleeEnemiesCount > 0 && !meleeReachable;
@@ -487,12 +572,13 @@ final class ASRoboGruntBoss : ASRoboGrunt
                     // The nextstomp handles the animation and the blast.
                     data[ "nextstomp" ] = g_Engine.time;
                 }
-                else if( monster.pev.sequence == this.m_iAnimAttack || monster.pev.sequence == this.m_iAnimSpindown )
+                else if( meleeReachable )
                 {
                     // Use the engine's melee schedules so the boss really plays melee_attack / melee_attack2 to the end.
                     const bool bKick = RandomUint( 1, monster ) == 0;
 
                     monster.ChangeSchedule( monster.GetScheduleOfType( bKick ? SCHED_MELEE_ATTACK1 : SCHED_MELEE_ATTACK2 ) );
+                    data[ "meleestarted" ] = g_Engine.time;
 
                     if( bKick )
                     {
