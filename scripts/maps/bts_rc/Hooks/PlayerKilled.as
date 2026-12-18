@@ -22,15 +22,29 @@ namespace Hooks
         if( player is null )
             return HOOK_CONTINUE;
 
-        Entity@ handle;
+        Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( ( @handle = gpPlayerEntityListLaserSpots[ player ] ) !is null && handle.Valid )
-            handle.toEntvars.effects |= EF_NODRAW;
+        if( handle !is null )
+        {
+            CBaseEntity@ handleEntity = handle.toEntity;
+
+            if( handleEntity !is null )
+            {
+                handleEntity.pev.effects |= EF_NODRAW;
+            }
+        }
 
         @handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( ( @handle = gpPlayerEntityListFlashlightSpots[ player ] ) !is null && handle.Valid )
-            handle.toEntvars.effects |= EF_NODRAW;
+        if( handle !is null )
+        {
+            CBaseEntity@ handleEntity = handle.toEntity;
+
+            if( handleEntity !is null )
+            {
+                handleEntity.pev.effects |= EF_NODRAW;
+            }
+        }
 
         auto character = GetCharacter(player);
 

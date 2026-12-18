@@ -50,13 +50,16 @@ namespace Hooks
 
             if( info.flDamage > 0 && info.pAttacker !is null )
             {
-                Entity@ snapbug;
-                if( data.get( "snapbugged", @snapbug ) && snapbug !is null && snapbug.Valid )
+                Handle::ScriptEntity@ snapbug;
+
+                if( data.get( "snapbugged", @snapbug ) && snapbug !is null )
                 {
-                    if( !Player::IsFacing( player, info.pAttacker, 0.5 ) )
+                    CBaseEntity@ snapbugEntity = snapbug.toEntity;
+
+                    if( snapbugEntity !is null && !Player::IsFacing( player, info.pAttacker, 0.5 ) )
                     {
                         TraceResult tr = g_Utility.GetGlobalTrace();
-                        snapbug.toEntity.TraceAttack( info.pAttacker.pev, info.flDamage, g_vecZero, tr, info.bitsDamageType );
+                        snapbugEntity.TraceAttack( info.pAttacker.pev, info.flDamage, g_vecZero, tr, info.bitsDamageType );
                     }
                 }
             }

@@ -24,15 +24,29 @@ namespace Hooks
 
         g_DataTracker.Delete( player );
 
-        Entity@ handle;
+        Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( ( @handle = gpPlayerEntityListLaserSpots[ player ] ) !is null && handle.Valid )
-            handle.toEntvars.effects |= EF_NODRAW;
+        if( handle !is null )
+        {
+            CBaseEntity@ handleEntity = handle.toEntity;
+
+            if( handleEntity !is null )
+            {
+                handleEntity.pev.effects |= EF_NODRAW;
+            }
+        }
 
         @handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( ( @handle = gpPlayerEntityListFlashlightSpots[ player ] ) !is null && handle.Valid )
-            handle.toEntvars.effects |= EF_NODRAW;
+        if( handle !is null )
+        {
+            CBaseEntity@ handleEntity = handle.toEntity;
+
+            if( handleEntity !is null )
+            {
+                handleEntity.pev.effects |= EF_NODRAW;
+            }
+        }
 
         if( gpItemsConfig.item_tracking )
             item_tracker::OnPlayerDisconnect( player );

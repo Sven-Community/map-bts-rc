@@ -22,15 +22,15 @@ interface IPickable
     // Return true if the given entity can be picked up by this implementation.
     bool PickableIsValid( CBasePlayer@ player, CBaseEntity@ pickable );
     // Called when the player drop/throw this item.
-    void PickableDrop( CBasePlayer@ player, Entity@ pickable );
+    void PickableDrop( CBasePlayer@ player, Handle@ pickable );
     // Called when the item is pick up.
     void PickablePickup( CBasePlayer@ player, CBaseEntity@ pickable );
     // Called on player think while holding a item. can update angles or do special handling after the set origin.
-    void PickableHold( CBasePlayer@ player, Entity@ pickable );
+    void PickableHold( CBasePlayer@ player, Handle@ pickable );
     // Whatever player can throw the item with primary attack.
-    bool PickableCanThrow( CBasePlayer@ player, Entity@ pickable );
+    bool PickableCanThrow( CBasePlayer@ player, Handle@ pickable );
     // Force at whim the pickable is thrown. you can pre-set gravity and friction here.
-    float PickableThrowForce( CBasePlayer@ player, Entity@ pickable );
+    float PickableThrowForce( CBasePlayer@ player, Handle@ pickable );
 }
 
 namespace Pickable
@@ -49,7 +49,7 @@ namespace Pickable
             return false;
         }
 
-        void PickableDrop( CBasePlayer@ player, Entity@ pickable ) override
+        void PickableDrop( CBasePlayer@ player, Handle@ pickable ) override
         {
         }
 
@@ -63,27 +63,29 @@ namespace Pickable
             }
         }
 
-        void PickableHold( CBasePlayer@ player, Entity@ pickable ) override
+        void PickableHold( CBasePlayer@ player, Handle@ pickable ) override
         {
-            if( pickable.Valid )
+            CBaseEntity@ pickupEntity = pickable.toEntity;
+
+            if( pickupEntity !is null )
             {
-                string classname = pickable.toEntity.GetClassname();
+                string classname = pickupEntity.GetClassname();
 
                 if( classname == "grenade" )
                 {
-                    pickable.toEntvars.angles.x = 0;
-                    pickable.toEntvars.angles.y = 0;
-                    pickable.toEntvars.angles.z = 90;
+                    pickupEntity.pev.angles.x = 0;
+                    pickupEntity.pev.angles.y = 0;
+                    pickupEntity.pev.angles.z = 90;
                 }
             }
         }
 
-        bool PickableCanThrow( CBasePlayer@ player, Entity@ pickable ) override
+        bool PickableCanThrow( CBasePlayer@ player, Handle@ pickable ) override
         {
             return true;
         }
 
-        float PickableThrowForce( CBasePlayer@ player, Entity@ pickable ) override
+        float PickableThrowForce( CBasePlayer@ player, Handle@ pickable ) override
         {
             return 300;
         }
@@ -100,17 +102,24 @@ namespace Pickable
     // Return whatever the given entity is being held pickup by the given player.
     bool IsBeingHeld( CBasePlayer@ player, CBaseEntity@ pickup )
     {
-        Entity@ handle;
+        Handle@ handle;
         dictionary@ data = pickup.GetUserData();
-        return ( data.get( "pickable_owner", @handle ) && handle !is null && handle.Valid && handle.toEntity !is null && player is handle.toEntity );
+
+        if( !data.get( "pickable_owner", @handle ) || handle is null )
+        {
+            return false;
+        }
+
+        CBaseEntity@ ownerEntity = handle.toEntity;
+        return ( ownerEntity !is null && player is ownerEntity );
     }
 
-    void __PickableRelease__( CBasePlayer@ player, IPickable@ ctx, Entity@ pickable )
+    void __PickableRelease__( CBasePlayer@ player, IPickable@ ctx, Handle@ pickable )
     {
-        if( pickable !is null && pickable.Valid )
-        {
-            CBaseEntity@ pickup = pickable.toEntity;
+        CBaseEntity@ pickup = null;
 
+        if( pickable !is null && ( @pickup = pickable.toEntity ) !is null )
+        {
             dictionary@ pickupData = pickup.GetUserData();
 
             pickup.pev.movetype = int( pickupData[ "pickable_movetype" ] );
@@ -164,9 +173,10 @@ namespace Pickable
         // Already holding something.
         if( data.get( "pickable_context", @ctx ) && ctx !is null )
         {
-            Entity@ handle;
+            Handle@ handle;
+            CBaseEntity@ heldEntity = null;
 
-            if( !data.get( "pickable_entity", @handle ) || handle is null || !handle.Valid || handle.toEntity is null )
+            if( !data.get( "pickable_entity", @handle ) || handle is null || ( @heldEntity = handle.toEntity ) is null )
             {
                 data.delete( "pickable_entity" );
                 data.delete( "pickable_context" );
@@ -192,7 +202,7 @@ namespace Pickable
             if( ( pressedButtons & IN_ATTACK ) != 0 && ctx.PickableCanThrow( player, handle ) )
             {
                 Math.MakeVectors( player.pev.v_angle );
-                handle.toEntvars.velocity = g_Engine.v_forward * ctx.PickableThrowForce( player, handle ) + player.pev.velocity;
+                heldEntity.pev.velocity = g_Engine.v_forward * ctx.PickableThrowForce( player, handle ) + player.pev.velocity;
 
                 __PickableRelease__( player, ctx, handle );
                 return;
@@ -214,7 +224,7 @@ namespace Pickable
                 holdOrigin = eye + g_Engine.v_forward * Math.max( 0.0f, distance );
             }
 
-            g_EntityFuncs.SetOrigin( handle.toEntity, holdOrigin );
+            g_EntityFuncs.SetOrigin( heldEntity, holdOrigin );
 
             ctx.PickableHold( player, handle );
 
@@ -270,8 +280,8 @@ namespace Pickable
             return;
         }
 
-        Entity@ entity = Entity( pickup );
-        Entity@ ownerHandle = Entity( player );
+        Handle@ entity = Handle( pickup );
+        Handle@ ownerHandle = Handle( player );
 
         dictionary@ pickupData = pickup.GetUserData();
         pickupData[ "pickable_movetype" ] = pickup.pev.movetype;

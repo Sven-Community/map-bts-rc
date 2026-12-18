@@ -99,16 +99,20 @@ final class ASWeaponFlareConfig : ASWeaponConfig, ASMFlareConfig, IPickable
         return ( flare !is null && g_Engine.time <= pickable.pev.dmgtime );
     }
 
-    void PickableDrop( CBasePlayer@ player, Entity@ pickable ) override
+    void PickableDrop( CBasePlayer@ player, Handle@ pickable ) override
     {
-        if( !pickable.Valid )
+        CBaseEntity@ pickupEntity = pickable.toEntity;
+
+        if( pickupEntity is null )
+        {
             return;
+        }
 
         // Give the flare back the physics it had before HitFloor.
-        g_EntityFuncs.SetSize( pickable.toEntvars, g_vecZero, g_vecZero );
+        g_EntityFuncs.SetSize( pickupEntity.pev, g_vecZero, g_vecZero );
 
-        pickable.toEntvars.solid = SOLID::SOLID_BBOX;
-        pickable.toEntvars.movetype = MOVETYPE::MOVETYPE_BOUNCE;
+        pickupEntity.pev.solid = SOLID::SOLID_BBOX;
+        pickupEntity.pev.movetype = MOVETYPE::MOVETYPE_BOUNCE;
     }
 
     void PickablePickup( CBasePlayer@ player, CBaseEntity@ pickable ) override
@@ -122,19 +126,21 @@ final class ASWeaponFlareConfig : ASWeaponConfig, ASMFlareConfig, IPickable
         flare.SetOwner( player.edict() );
     }
 
-    void PickableHold( CBasePlayer@ player, Entity@ pickable ) override {}
+    void PickableHold( CBasePlayer@ player, Handle@ pickable ) override {}
 
-    bool PickableCanThrow( CBasePlayer@ player, Entity@ pickable ) override
+    bool PickableCanThrow( CBasePlayer@ player, Handle@ pickable ) override
     {
         return true;
     }
 
-    float PickableThrowForce( CBasePlayer@ player, Entity@ pickable ) override
+    float PickableThrowForce( CBasePlayer@ player, Handle@ pickable ) override
     {
-        if( pickable.Valid )
+        CBaseEntity@ pickupEntity = pickable.toEntity;
+
+        if( pickupEntity !is null )
         {
-            pickable.toEntvars.gravity = this.flare_gravity;
-            pickable.toEntvars.friction = 0.6f;
+            pickupEntity.pev.gravity = this.flare_gravity;
+            pickupEntity.pev.friction = 0.6f;
         }
 
         return this.primary_distance;

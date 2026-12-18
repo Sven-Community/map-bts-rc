@@ -204,8 +204,8 @@ class monster_panthereye : ScriptBaseMonsterEntity
     private bool m_bStealthed;
     private float m_iTargetRanderamt;
 
-    private Entity m_victim;
-    private Entity m_ragdoll;
+    private Handle::Player m_victim;
+    private Handle m_ragdoll;
 
     private float m_flPinThinkRate;
     private bool m_bIsPinning;
@@ -712,9 +712,9 @@ class monster_panthereye : ScriptBaseMonsterEntity
             playerDoll.pev.renderfx = kRenderFxDeadPlayer;
             playerDoll.pev.renderamt = player.entindex();
 
-            m_ragdoll = playerDoll;
+            m_ragdoll.SetEntity( playerDoll );
 
-            m_victim = player;
+            m_victim.SetEntity( player );
             m_bIsPinning = true;
 
             m_flNextThrashDamage = g_Engine.time;

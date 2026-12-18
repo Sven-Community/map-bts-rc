@@ -16,7 +16,12 @@
 **/
 
 #include "../../../mikk155/Entity/Create"
-#include "../../../mikk155/Entity/Entity"
+#include "../../../mikk155/Entity/Handle"
+#include "../../../mikk155/Entity/Handle/Grenade"
+#include "../../../mikk155/Entity/Handle/ItemInventory"
+#include "../../../mikk155/Entity/Handle/Monster"
+#include "../../../mikk155/Entity/Handle/Player"
+#include "../../../mikk155/Entity/Handle/ScriptEntity"
 #include "../../../mikk155/Entity/Precache"
 #include "../../../mikk155/fmt/ColorMap"
 #include "../../../mikk155/Logger/v2"

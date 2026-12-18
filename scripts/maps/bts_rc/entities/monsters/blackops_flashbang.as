@@ -40,7 +40,8 @@ namespace FlashbangGrenade
             @grenade.pev.owner = null;
             grenade.pev.dmgtime = g_Engine.time + detonateTime + 1.0f;
             g_EntityFuncs.SetModel( grenade, "models/bts_rc/weapons/w_fgrenade.mdl" );
-            g_Scheduler.SetTimeout( "__ExplodeFlashbangGrenade__", detonateTime, Entity( grenade ) );
+            Handle::Grenade handle( grenade );
+            g_Scheduler.SetTimeout( "__ExplodeFlashbangGrenade__", detonateTime, handle );
         }
     }
 
@@ -53,7 +54,7 @@ namespace FlashbangGrenade
     }
 }
 
-void __ExplodeFlashbangGrenade__( Entity&in handle )
+void __ExplodeFlashbangGrenade__( Handle::Grenade&in handle )
 {
     CGrenade@ grenade = handle.toGrenade;
 

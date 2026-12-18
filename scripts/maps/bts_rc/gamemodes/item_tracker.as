@@ -75,11 +75,16 @@ namespace item_tracker
 
     CItemInventory@ Find( const string&in itemName )
     {
-        Entity@ entity;
+        Handle::ItemInventory@ entity;
 
         if( gpItemEntities.get( itemName, @entity ) && entity !is null )
         {
-            return entity.toItemInventory;
+            CItemInventory@ inventory = entity.toItemInventory;
+
+            if( inventory !is null )
+            {
+                return inventory;
+            }
         }
 
         return null;
@@ -90,7 +95,8 @@ namespace item_tracker
         if( item is null )
             return;
 
-        @gpItemEntities[ EntityKey( item ) ] = Entity( item );
+        Handle::ItemInventory@ itemHandle = Handle::ItemInventory( item );
+        @gpItemEntities[ EntityKey( item ) ] = itemHandle;
 
         string itemName = item.m_szItemName;
         array<string> details = { item.m_szDisplayName, item.m_szDescription };

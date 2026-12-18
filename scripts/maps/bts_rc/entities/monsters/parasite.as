@@ -153,21 +153,28 @@ final class ASParasite : IConfigurable, EntityOverriden
         return EntityOverridenAction::None;
     }
 
-    void PoisonCloud( Vector&in position, Entity&in handle, float expire )
+    void PoisonCloud( Vector&in position, Handle&in handle, float expire )
     {
-        if( g_Engine.time >= expire || !handle.Valid )
+        if( g_Engine.time >= expire )
         {
             return;
         }
 
-        auto ckv = handle.toEntity.GetCustomKeyvalues();
+        CBaseEntity@ cloudEntity = handle.toEntity;
+
+        if( cloudEntity is null )
+        {
+            return;
+        }
+
+        auto ckv = cloudEntity.GetCustomKeyvalues();
 
         float frequency = ckv.GetKeyvalue( "$f_cloud_frequency" ).GetFloat();
         float damage = ckv.GetKeyvalue( "$f_cloud_damage" ).GetFloat();
         float radius = ckv.GetKeyvalue( "$i_cloud_radius" ).GetFloat();
 
         this.lock_cloud = true;
-        g_WeaponFuncs.RadiusDamage( position, handle.toEntvars, handle.toEntvars, damage, radius, CLASS_MACHINE, DMG_POISON | DMG_NEVERGIB );
+        g_WeaponFuncs.RadiusDamage( position, cloudEntity.pev, cloudEntity.pev, damage, radius, CLASS_MACHINE, DMG_POISON | DMG_NEVERGIB );
         this.lock_cloud = false;
 
         g_Scheduler.SetTimeout( @this, "PoisonCloud", frequency, position, handle, expire );
@@ -192,7 +199,7 @@ final class ASParasite : IConfigurable, EntityOverriden
             m.WriteByte( int( duration * 10 ) );
         m.End();
 
-        this.PoisonCloud( monster.pev.origin, Entity( monster ), g_Engine.time + duration );
+        this.PoisonCloud( monster.pev.origin, Handle( monster ), g_Engine.time + duration );
 
         return EntityOverridenAction::Remove;
     }

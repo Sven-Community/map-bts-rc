@@ -115,12 +115,13 @@ namespace Flashlight
         if( player.m_hActiveItem.IsValid() && player.m_hActiveItem.GetEntity() is weapon )
             player.pev.weaponmodel = config.player_model;
 
-        Entity@ spot = gpPlayerEntityListFlashlightSpots[ player ];
+        Handle@ handle = gpPlayerEntityListFlashlightSpots[ player ];
+        CBaseEntity@ spot = null;
 
-        if( spot !is null && spot.Valid && ( spot.toEntvars.effects & EF_NODRAW ) == 0 )
+        if( handle !is null && ( @spot = handle.toEntity ) !is null && ( spot.pev.effects & EF_NODRAW ) == 0 )
         {
-            spot.toEntvars.effects |= EF_NODRAW;
-            spot.toEntvars.renderamt = 0;
+            spot.pev.effects |= EF_NODRAW;
+            spot.pev.renderamt = 0;
         }
 
         weapon.pev.iuser1 = Flashlight::State::Inactive;
@@ -135,12 +136,13 @@ namespace Flashlight
 
         player.pev.weaponmodel = config.player_model_flashlight;
 
-        Entity@ spot = gpPlayerEntityListFlashlightSpots[ player ];
+        CBaseEntity@ spot = null;
+        Handle@ handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( spot !is null && spot.Valid && ( spot.toEntvars.effects & EF_NODRAW ) != 0 )
+        if( handle !is null && ( @spot = handle.toEntity ) !is null && ( spot.pev.effects & EF_NODRAW ) != 0 )
         {
-            spot.toEntvars.effects &= ~EF_NODRAW;
-            spot.toEntvars.renderamt = 0;
+            spot.pev.effects &= ~EF_NODRAW;
+            spot.pev.renderamt = 0;
         }
 
         weapon.pev.iuser1 = Flashlight::State::Active;
@@ -403,24 +405,26 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
                     }
                 }
 
-                Entity@ spot = gpPlayerEntityListFlashlightSpots[ player ];
+                CBaseEntity@ spot = null;
+                Handle@ handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-                if( spot !is null && spot.Valid )
+                if( handle !is null && ( @spot = handle.toEntity ) !is null )
                 {
                     // Gradual turn on
-                    if( spot.toEntvars.renderamt < 100 )
+                    if( spot.pev.renderamt < 100 )
                     {
-                        spot.toEntvars.renderamt += 5;
+                        spot.pev.renderamt += 5;
                     }
+
+                    Math.MakeVectors( player.pev.v_angle );
+                    Vector vecSrc = player.GetGunPosition();
+                    Vector vecEnd = vecSrc + ( g_Engine.v_forward * 8192 ); // -TODO Fade out if nothing hit?
+
+                    TraceResult tr;
+                    g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
+                    g_EntityFuncs.SetOrigin( spot, tr.vecEndPos );
                 }
 
-                Math.MakeVectors( player.pev.v_angle );
-                Vector vecSrc = player.GetGunPosition();
-                Vector vecEnd = vecSrc + ( g_Engine.v_forward * 8192 ); // -TODO Fade out if nothing hit?
-
-                TraceResult tr;
-                g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
-                g_EntityFuncs.SetOrigin( spot, tr.vecEndPos );
                 break;
             }
         }

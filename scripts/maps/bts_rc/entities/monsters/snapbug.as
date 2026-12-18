@@ -476,7 +476,7 @@ class monster_snapbug : ScriptBaseMonsterEntity
         if( data.exists( "antidote" ) )
             return;
 
-        Entity@ oldSnapbug;
+        Handle::ScriptEntity@ oldSnapbug;
 
         if( data.get( "snapbugged", @oldSnapbug ) )
         {
@@ -496,7 +496,8 @@ class monster_snapbug : ScriptBaseMonsterEntity
             return;
         }
 
-        @data[ "snapbugged" ] = Entity( self );
+        Handle::ScriptEntity@ snapbugHandle = Handle::ScriptEntity( self );
+        @data[ "snapbugged" ] = snapbugHandle;
 
         self.Stop();
 

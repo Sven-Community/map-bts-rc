@@ -1,3 +1,4 @@
 [submodule "scripts/mikk155"]
 	path = scripts/mikk155
 	url = https://github.com/Sven-Community/as-utils
+	branch = main

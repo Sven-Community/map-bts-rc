@@ -315,11 +315,11 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
 
         sentry.pev.angles.y = monster.pev.angles.y;
         sentry.pev.targetname = "sentry_" + monster.GetTargetname();
-        Entity@ handle = Entity( sentry );
+        Handle::Monster handle( sentry );
 
         deployedSentries.insertLast( handle.toHandle );
 
-        g_Scheduler.SetTimeout( @this, "SpawnSentry", this.delay, handle, Entity(seq) );
+        g_Scheduler.SetTimeout( @this, "SpawnSentry", this.delay, handle, Handle(seq) );
 
         int remainingSentry = int( data[ "sentry_left" ] );
         remainingSentry--;
@@ -332,15 +332,18 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
         return EntityOverridenAction::None;
     }
 
-    void SpawnSentry( Entity@ sentry, Entity@ sequence )
+    void SpawnSentry( Handle::Monster&in sentry, Handle&in sequence )
     {
         sequence.Remove(true);
 
-        if( sentry.toEntity !is null )
-        {
-            g_EntityFuncs.DispatchSpawn( sentry.toEdict );
+        CBaseEntity@ sentryEntity = sentry.toEntity;
 
-            g_SoundSystem.PlaySound( sentry.toEdict, SOUND_CHANNEL::CHAN_AUTO, "tfc/weapons/turrset.wav", 1.0f, ATTN_NORM );
+        if( sentryEntity !is null )
+        {
+            edict_t@ sentryEdict = sentryEntity.edict();
+            g_EntityFuncs.DispatchSpawn( sentryEdict );
+
+            g_SoundSystem.PlaySound( sentryEdict, SOUND_CHANNEL::CHAN_AUTO, "tfc/weapons/turrset.wav", 1.0f, ATTN_NORM );
 
             auto@ AimingLasersContext = g_MapConfig.GetContext( "aiming_lasers" );
 
@@ -350,7 +353,7 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
 
                 if( AimingLasersOverrider !is null )
                 {
-                    AimingLasersOverrider.AddEntity( sentry.toEntity, sentry.toMonster );
+                    AimingLasersOverrider.AddEntity( sentryEntity, sentry.toMonster );
                 }
             }
         }
