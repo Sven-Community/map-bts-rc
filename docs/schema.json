@@ -12184,32 +12184,31 @@
 "minimum": 0,
 "description": "Damage dealt by the initial leap bite."
 },
-"damage_poison": {
+"damage_attached": {
 "type": "number",
 "minimum": 0,
 "description": "Damage dealt every interval while attached to a player."
 },
-"damage_time_normal": {
-"type": "number",
-"minimum": 0,
-"description": "Seconds between damage ticks during the first 100 seconds."
-},
-"damage_time_fast": {
-"type": "number",
-"minimum": 0,
-"description": "Seconds between damage ticks after 100 seconds attached."
-},
-"damage_time_faster": {
-"type": "number",
-"minimum": 0,
-"description": "Seconds between damage ticks after 240 seconds attached."
-},
-"arrs_larger_body": {
+"damage_time": {
 "type": "array",
 "items": {
-"type": "string"
+"type": "number",
+"minimum": 0.1
 },
-"description": "Player models that use the larger attached snapbug body."
+"minItems": 2,
+"maxItems": 2,
+"description": "Seconds between damage while attached to a player (random min/max)."
+},
+"hud_color": {
+"type": "array",
+"items": {
+"type": "number",
+"minimum": 0,
+"maximum": 255
+},
+"minItems": 4,
+"maxItems": 4,
+"description": "Fade screen HUD colour."
 },
 "arrs_immune": {
 "type": "array",
@@ -12218,13 +12217,16 @@
 },
 "description": "Player models that snapbugs cannot attach to."
 },
-"hud_snapbug_x": {
+"hud_icon": {
+"type": "array",
+"items": {
 "type": "number",
-"description": "Horizontal position of the attached snapbug sprite."
+"minimum": 0.0,
+"maximum": 1.0
 },
-"hud_snapbug_y": {
-"type": "number",
-"description": "Vertical position of the attached snapbug sprite."
+"minItems": 2,
+"maxItems": 2,
+"description": "Horizontal and Vertical position of the attached snapbug sprite."
 },
 "active": {
 "type": "boolean",

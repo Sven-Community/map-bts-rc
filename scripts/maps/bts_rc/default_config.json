@@ -2360,12 +2360,13 @@
             "bts_otis_blk",
             "bts_vet"
         ],
-        "damage_bite": 10.0,
         "damage_attached": 1.0,
+        "damage_bite": 10.0,
         "damage_time": [
             0.8,
             2.5
         ],
+        "health": 20.0,
         "hud_color": [
             40,
             255,
@@ -2375,8 +2376,7 @@
         "hud_icon": [
             0.002,
             0.88
-        ],
-        "health": 20.0
+        ]
     },
     "parasite": {
         "monster_headcrab": {
@@ -2480,12 +2480,6 @@
         ],
         "shock_damage": 20,
         "shock_radius": 256
-    },
-    "scientists": {
-        "corpse_snap_distance": 16.0,
-        "monster_think_rate": 0.1,
-        "player_think_rate": 0.1,
-        "revive_distance": 128.0
     },
     "wall_recharger": {
         "juice": 30,

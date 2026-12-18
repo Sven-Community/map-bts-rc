@@ -59,11 +59,6 @@ PlayerEntityList gpPlayerEntityListLaserSpots(
 
 abstract class ASWeaponLaserConfig : ASWeaponConfig
 {
-    PlayerEntityList@ get_LaserSpots() const property
-    {
-        return @gpPlayerEntityListLaserSpots;
-    }
-
     float laser_accuracy;
     float laser_cooldown;
     float laser_size;

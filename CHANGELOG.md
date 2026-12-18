@@ -1,3 +1,22 @@
+# 14/12/2026
+- Optimized snapbug, zombie gunner/grenadier, parasite and zombie parasite.
+- Fixed snapbug not doing damage when standing above an enemy. (Not retouching floor)
+- Better randomization of sounds to not repeat the same sound in raw.
+- Removed additional "snapbug" class instead reuse the same monster when attaching to target.
+- Fixed snapbug not accounting for godmode cheat.
+- Improved antidote item to have actual duration and based on the current difficulty.
+- Made antidote to give inmunity to parasite's poison.
+- Made parasite to also make a poison cloud like zombie parasite.
+
+# 7/12/2026
+- Prototype Mk. II Tau Cannon added.
+- step damage, means the first single shot deals 100 damage, and as the step increase until 5, it will deal 500 damage
+- the streak sparks now has dynamic colouring, good indicators for players to know when to release the beam
+- effective against machines, like very
+- HEV user has the benefit of not being killed immediately once they accidentally or intendedly overcharged the protogauss and exploded, but their surrounded however... turn to ashes
+- once it overcharged and exploded, the gun set to be destroyed, and will never be retrieved by anyone ever again unless using cheat codes
+- remove the knockback/pushback effects for the user to prevent feature exploitation (i.e bunnyhopping/speedrunning tards)
+
 # 09/12/2026
 - Added ``env_credits`` with scrolling credits, per-caption screen fades and music.
 - Added difficulty commands for runtime updates.
