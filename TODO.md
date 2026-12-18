@@ -51,7 +51,7 @@ This file contains the list of to-do in the project.
 - [ ] Remove custom weapon hand grenades, override vanilla grenades.
 - [ ] if python tests local run and fails instead of enter to exit do enter to retry, maybe don't clean up last DS messages if the build fails
 - [ ] Use item display name instead of item name for item_tracker collection chat message.
-- [ ] Replace the `DMG_DROWN` alias used as `DMG_BTS_WEAPON` with a verified, non-conflicting damage marker.
+- [x] Replace the `DMG_DROWN` alias used as `DMG_BTS_WEAPON` with a verified, non-conflicting damage marker.
     > `entities/monsters/monster_parasite.as` also uses `DMG_DROWN` for actual drowning damage.
 - [ ] Move player targeting and enemy-information display settings from `Hooks/PlayerThink.as` into an `IConfigurable` context.
 - [ ] Make monsters face the sentry location before entering the sentry-spawn animation.
@@ -62,9 +62,9 @@ This file contains the list of to-do in the project.
     > `entities/weapons/base/shared/bullet.as`
 - [ ] Move the default weapon flags into the weapons configuration context instead of keeping them as a global default.
     > `entities/weapons/base/BTS_Weapon.as`
-- [ ] Revisit the Sven Co-op 5.27 compatibility work: remove the ammo drop-type macro when the engine fix is available and pass the checkpoint entity to `Revive` if the API supports it.
+- [x] Revisit the Sven Co-op 5.27 compatibility work: remove the ammo drop-type macro when the engine fix is available and pass the checkpoint entity to `Revive` if the API supports it.
     > `gamemodes/dynamic_equipment.as`, `entities/point_checkpoint.as`
-- [ ] Verify the panthereye's maximum leap-distance behavior and remove the stray duplicate semicolon after issueing it.
+- [x] Verify the panthereye's maximum leap-distance behavior and remove the stray duplicate semicolon after issueing it.
     > `entities/monsters/panthereye.as`
 ---
 
