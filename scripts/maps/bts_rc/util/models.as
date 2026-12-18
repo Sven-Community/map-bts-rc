@@ -18,22 +18,22 @@
 // Contain models/sprites ID
 namespace models
 {
-    // sprites/WXplo1.spr
-    uint WXplo1;
-    // sprites/zerogxplode.spr
-    uint zerogxplode;
-    // sprites/steam1.spr
-    uint steam1;
-    // sprites/laserbeam.spr
-    uint laserbeam;
-    // models/hlclassic/shell.mdl
-    uint shell;
-    // models/bts_rc/weapons/saw_shell.mdl
-    uint saw_shell;
-    // models/hlclassic/shotgunshell.mdl
-    uint shotgunshell;
-    // sprites/xsmoke4.spr
-    uint xsmoke4;
-    // sprites/bts_rc/fthrow.spr
-    uint fthrow;
+	// sprites/WXplo1.spr
+	uint WXplo1;
+	// sprites/zerogxplode.spr
+	uint zerogxplode;
+	// sprites/steam1.spr
+	uint steam1;
+	// sprites/laserbeam.spr
+	uint laserbeam;
+	// models/hlclassic/shell.mdl
+	uint shell;
+	// models/bts_rc/weapons/saw_shell.mdl
+	uint saw_shell;
+	// models/hlclassic/shotgunshell.mdl
+	uint shotgunshell;
+	// sprites/xsmoke4.spr
+	uint xsmoke4;
+	// sprites/bts_rc/fthrow.spr
+	uint fthrow;
 }

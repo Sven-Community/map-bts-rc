@@ -20,102 +20,102 @@ index_offset: int = 0
 
 def apply_key( line, value, old, new ) -> ( str | str ):
 
-    match = False;
+	match = False;
 
-    if old in line:
+	if old in line:
 
-        line = line.replace( old, new );
-        value = new;
-        match = True;
+		line = line.replace( old, new );
+		value = new;
+		match = True;
 
-    return ( line if match else None, value );
+	return ( line if match else None, value );
 
 def append_line( index: int, key: str, value: str ) -> int:
 
-    entity[ key ] = value;
+	entity[ key ] = value;
 
-    input_map.insert( index, f"\"{key}\" \"{value}\"\n" );
+	input_map.insert( index, f"\"{key}\" \"{value}\"\n" );
 
-    global index_offset;
-    index_offset += 1;
+	global index_offset;
+	index_offset += 1;
 
-    return index + 1;
+	return index + 1;
 
 for index, line in enumerate( input_map ):
 
-    index += index_offset;
+	index += index_offset;
 
-    if line.startswith( "}" ):
+	if line.startswith( "}" ):
 
-        if "$s_shuffle" in entity:
+		if "$s_shuffle" in entity:
 
-            entities[ entindex ] = {
-                "start": offset,
-                "entity": entity.copy(),
-                "end": index,
-            };
+			entities[ entindex ] = {
+				"start": offset,
+				"entity": entity.copy(),
+				"end": index,
+			};
 
-        entindex += 1;
+		entindex += 1;
 
-        entity.clear()
+		entity.clear()
 
-        in_entblock = False;
+		in_entblock = False;
 
-    elif in_entblock:
+	elif in_entblock:
 
-        if line.startswith( "\"" ): # It's a entity and not a brush
+		if line.startswith( "\"" ): # It's a entity and not a brush
 
-            keyvalue = line[ 1: line.rfind( "\"" ) ].split( "\" \"" );
+			keyvalue = line[ 1: line.rfind( "\"" ) ].split( "\" \"" );
 
-            if len(keyvalue) == 2:
+			if len(keyvalue) == 2:
 
-                value = keyvalue[1];
+				value = keyvalue[1];
 
-                remap = {
-                    "ActivateSurvival": "survival::activate",
-                    "trigger_shuffle_position": "trigger_script",
-                };
+				remap = {
+					"ActivateSurvival": "survival::activate",
+					"trigger_shuffle_position": "trigger_script",
+				};
 
-                for kr, vr in remap.items():
+				for kr, vr in remap.items():
 
-                    new_line, value = apply_key( line, value, kr, vr );
+					new_line, value = apply_key( line, value, kr, vr );
 
-                    if new_line:
+					if new_line:
 
-                        if kr == "trigger_shuffle_position":
-                            index = append_line( index, "m_iszScriptFunctionName", "randomize::init" );
-                            index = append_line( index, "spawnflags", "4" );
+						if kr == "trigger_shuffle_position":
+							index = append_line( index, "m_iszScriptFunctionName", "randomize::init" );
+							index = append_line( index, "spawnflags", "4" );
 
-                        input_map[index] = new_line;
+						input_map[index] = new_line;
 
-                        break;
+						break;
 
-                entity[ keyvalue[0] ] = keyvalue[1];
+				entity[ keyvalue[0] ] = keyvalue[1];
 
-    elif line.startswith( "{" ):
+	elif line.startswith( "{" ):
 
-        offset = index;
+		offset = index;
 
-        in_entblock = True;
+		in_entblock = True;
 
 for index, item in reversed( list( entities.items() ) ):
 
-    start: int = item[ "start" ];
-    end: int = item[ "end" ];
+	start: int = item[ "start" ];
+	end: int = item[ "end" ];
 
-    while end != start - 1:
-    
-        input_map.pop( end );
+	while end != start - 1:
 
-        end -= 1;
+		input_map.pop( end );
+
+		end -= 1;
 
 ent_file = []
 
 for a, item in entities.items():
-    ent_file.append( "{\n" );
-    for k, v in item[ "entity" ].items():
-        ent_file.append( f"\"{k}\" \"{v}\"\n" )
-    ent_file.append( "}\n" );
+	ent_file.append( "{\n" );
+	for k, v in item[ "entity" ].items():
+		ent_file.append( f"\"{k}\" \"{v}\"\n" )
+	ent_file.append( "}\n" );
 
 open( os.path.join( os.path.dirname(__file__), "output.ent" ), 'w' ).writelines(ent_file);
 open( os.path.join( os.path.dirname(__file__), "output.map" ), 'w' ).writelines(input_map);

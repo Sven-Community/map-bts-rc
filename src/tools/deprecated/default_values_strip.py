@@ -22,21 +22,21 @@ write_map: list = []
 
 for line in read_map:
 
-    add = True;
+	add = True;
 
-    for k, v in keyvalues.items():
+	for k, v in keyvalues.items():
 
-        if line.startswith( '"{}" "{}"'.format( k, v ) ):
+		if line.startswith( '"{}" "{}"'.format( k, v ) ):
 
-            add = False;
-            matched_list[ k ] = matched_list.get( k, 0 ) + 1;
-            matched += 1;
-            skiped_lines.append(line)
-            break;
+			add = False;
+			matched_list[ k ] = matched_list.get( k, 0 ) + 1;
+			matched += 1;
+			skiped_lines.append(line)
+			break;
 
-    if add:
+	if add:
 
-        write_map.append(line);
+		write_map.append(line);
 
 open( os.path.join( os.path.dirname(__file__), "output.map" ), 'w' ).writelines(write_map);
 
@@ -44,8 +44,8 @@ open( os.path.join( os.path.dirname(__file__), "output.map" ), 'w' ).writelines(
 open( os.path.join( os.path.dirname(__file__), "log_striped_lines.txt" ), 'w' ).writelines(skiped_lines);
 
 for k, v in matched_list.items():
-    value = keyvalues[k]
-    print( f"Stripped {v} keyvalues \"{k}\" \"{value}\"" )
+	value = keyvalues[k]
+	print( f"Stripped {v} keyvalues \"{k}\" \"{value}\"" )
 
 open( os.path.join( os.path.dirname(__file__), "log_striped_lines.json" ), 'w' ).write( json.dumps(matched_list, indent=4) );
 

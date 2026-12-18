@@ -17,13 +17,13 @@
 
 namespace Hooks
 {
-    HookReturnCode PlayerRevive( CBasePlayer@ player )
-    {
-        if( player !is null )
-        {
-            UpdatePlayerData(player);
-        }
+	HookReturnCode PlayerRevive( CBasePlayer@ player )
+	{
+		if( player !is null )
+		{
+			UpdatePlayerData(player);
+		}
 
-        return HOOK_CONTINUE;
-    }
+		return HOOK_CONTINUE;
+	}
 }

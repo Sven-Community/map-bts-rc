@@ -17,680 +17,680 @@
 
 bool ASWeaponConfigSchema = g_MapConfig.RegisterSchemaDefinition( "ASWeaponConfig", // disable-line W117
 """{
-    "name":
-    {
-        "type": "string"
-    },
-    "primary_maxammo":
-    {
-        "type": "integer"
-    },
-    "secondary_maxammo":
-    {
-        "type": "integer"
-    },
-    "primary_dropammo":
-    {
-        "type": "integer"
-    },
-    "secondary_dropammo":
-    {
-        "type": "integer"
-    },
-    "secondary_default_ammo":
-    {
-        "type": "array",
-        "description": "Minimum and maximum secondary ammo supplied when the weapon is picked up.",
-        "items": { "type": "integer", "minimum": 0 },
-        "minItems": 2,
-        "maxItems": 2
-    },
-    "primary_damage":
-    {
-        "type": "number"
-    },
-    "secondary_damage":
-    {
-        "type": "number"
-    },
-    "tertiary_damage":
-    {
-        "type": "number"
-    },
-    "primary_cooldown":
-    {
-        "type": "number"
-    },
-    "secondary_cooldown":
-    {
-        "type": "number"
-    },
-    "tertiary_cooldown":
-    {
-        "type": "number"
-    },
-    "primary_rate_of_fire":
-    {
-        "type": "number",
-        "exclusiveMinimum": 0,
-        "description": "Primary attacks per minute. When set, this replaces the primary cooldown."
-    },
-    "secondary_rate_of_fire":
-    {
-        "type": "number",
-        "exclusiveMinimum": 0,
-        "description": "Secondary attacks per minute. When set, this replaces the secondary cooldown."
-    },
-    "tertiary_rate_of_fire":
-    {
-        "type": "number",
-        "exclusiveMinimum": 0,
-        "description": "Tertiary attacks per minute. When set, this replaces the tertiary cooldown."
-    },
-    "iron_sight_accuracy":
-    {
-        "type": "number",
-        "exclusiveMinimum": 0,
-        "maximum": 1,
-        "description": "Accuracy-cone multiplier while the iron-sight key is held."
-    },
-    "automatic_accuracy_multiplier":
-    {
-        "type": "number",
-        "minimum": 1,
-        "description": "Accuracy-cone multiplier applied by weapons during sustained automatic fire."
-    },
-    "primary_trained_cooldown":
-    {
-        "type": "number"
-    },
-    "secondary_trained_cooldown":
-    {
-        "type": "number"
-    },
-    "tertiary_trained_cooldown":
-    {
-        "type": "number"
-    },
-    "max_clip":
-    {
-        "type": "integer"
-    },
-    "slot":
-    {
-        "type": "integer"
-    },
-    "position":
-    {
-        "type": "integer"
-    },
-    "weight":
-    {
-        "type": "integer"
-    },
-    "deploy_time":
-    {
-        "type": "number"
-    },
-    "primary_distance":
-    {
-        "type": "number"
-    },
-    "secondary_distance":
-    {
-        "type": "number"
-    },
-    "tertiary_distance":
-    {
-        "type": "number"
-    },
-    "primary_miss_cooldown":
-    {
-        "type": "number"
-    },
-    "primary_miss_trained_cooldown":
-    {
-        "type": "number"
-    },
-    "secondary_miss_cooldown":
-    {
-        "type": "number"
-    },
-    "secondary_miss_trained_cooldown":
-    {
-        "type": "number"
-    },
-    "secondary_accuracy":
-    {
-        "type": "object",
-        "unevaluatedProperties": false,
-        "title": "Weapon aim accuracy",
-        "description": "weapon accuracy modifiers.",
-        "properties":
-        {
-            "stand": { "type": "number" },
-            "stand_trained": { "type": "number" },
-            "crouch": { "type": "number" },
-            "crouch_trained": { "type": "number" },
-            "run": { "type": "number" },
-            "run_trained": { "type": "number" }
-        }
-    },
-    "primary_accuracy":
-    {
-        "type": "object",
-        "unevaluatedProperties": false,
-        "title": "Weapon aim accuracy",
-        "description": "weapon accuracy modifiers.",
-        "properties":
-        {
-            "stand": { "type": "number" },
-            "stand_trained": { "type": "number" },
-            "crouch": { "type": "number" },
-            "crouch_trained": { "type": "number" },
-            "run": { "type": "number" },
-            "run_trained": { "type": "number" }
-        }
-    },
-    "primary_spread":
-    {
-        "type": "array",
-        "description": "Explicit X/Y/Z spread vector for weapons such as shotguns.",
-        "items": { "type": "number", "minimum": 0 },
-        "minItems": 3,
-        "maxItems": 3
-    },
-    "secondary_spread":
-    {
-        "type": "array",
-        "description": "Explicit X/Y/Z spread vector for the secondary attack.",
-        "items": { "type": "number", "minimum": 0 },
-        "minItems": 3,
-        "maxItems": 3
-    },
-    "primary_kickback":
-    {
-        "type": "object",
-        "unevaluatedProperties": false,
-        "title": "Weapon accuracy",
-        "description": "weapon kickback modifiers.",
-        "properties":
-        {
-            "force": { "type": "boolean", "description": "if true the values are set, if false the values are added and accumulated." },
-            "stand": { "type": "number" },
-            "stand_trained": { "type": "number" },
-            "crouch": { "type": "number" },
-            "crouch_trained": { "type": "number" },
-            "run": { "type": "number" },
-            "run_trained": { "type": "number" }
-        }
-    },
-    "secondary_kickback":
-    {
-        "type": "object",
-        "unevaluatedProperties": false,
-        "title": "Weapon kickback",
-        "description": "weapon kickback modifiers.",
-        "properties":
-        {
-            "force": { "type": "boolean", "description": "if true the values are set, if false the values are added and accumulated." },
-            "stand": { "type": "number" },
-            "stand_trained": { "type": "number" },
-            "crouch": { "type": "number" },
-            "crouch_trained": { "type": "number" },
-            "run": { "type": "number" },
-            "run_trained": { "type": "number" }
-        }
-    },
-    "reload_time":
-    {
-        "type": "number"
-    },
-    "reload_anim":
-    {
-        "type": "integer"
-    },
-    "reload_empty_anim":
-    {
-        "type": "integer"
-    },
-    "reload_sound":
-    {
-        "type": "string"
-    }
+	"name":
+	{
+		"type": "string"
+	},
+	"primary_maxammo":
+	{
+		"type": "integer"
+	},
+	"secondary_maxammo":
+	{
+		"type": "integer"
+	},
+	"primary_dropammo":
+	{
+		"type": "integer"
+	},
+	"secondary_dropammo":
+	{
+		"type": "integer"
+	},
+	"secondary_default_ammo":
+	{
+		"type": "array",
+		"description": "Minimum and maximum secondary ammo supplied when the weapon is picked up.",
+		"items": { "type": "integer", "minimum": 0 },
+		"minItems": 2,
+		"maxItems": 2
+	},
+	"primary_damage":
+	{
+		"type": "number"
+	},
+	"secondary_damage":
+	{
+		"type": "number"
+	},
+	"tertiary_damage":
+	{
+		"type": "number"
+	},
+	"primary_cooldown":
+	{
+		"type": "number"
+	},
+	"secondary_cooldown":
+	{
+		"type": "number"
+	},
+	"tertiary_cooldown":
+	{
+		"type": "number"
+	},
+	"primary_rate_of_fire":
+	{
+		"type": "number",
+		"exclusiveMinimum": 0,
+		"description": "Primary attacks per minute. When set, this replaces the primary cooldown."
+	},
+	"secondary_rate_of_fire":
+	{
+		"type": "number",
+		"exclusiveMinimum": 0,
+		"description": "Secondary attacks per minute. When set, this replaces the secondary cooldown."
+	},
+	"tertiary_rate_of_fire":
+	{
+		"type": "number",
+		"exclusiveMinimum": 0,
+		"description": "Tertiary attacks per minute. When set, this replaces the tertiary cooldown."
+	},
+	"iron_sight_accuracy":
+	{
+		"type": "number",
+		"exclusiveMinimum": 0,
+		"maximum": 1,
+		"description": "Accuracy-cone multiplier while the iron-sight key is held."
+	},
+	"automatic_accuracy_multiplier":
+	{
+		"type": "number",
+		"minimum": 1,
+		"description": "Accuracy-cone multiplier applied by weapons during sustained automatic fire."
+	},
+	"primary_trained_cooldown":
+	{
+		"type": "number"
+	},
+	"secondary_trained_cooldown":
+	{
+		"type": "number"
+	},
+	"tertiary_trained_cooldown":
+	{
+		"type": "number"
+	},
+	"max_clip":
+	{
+		"type": "integer"
+	},
+	"slot":
+	{
+		"type": "integer"
+	},
+	"position":
+	{
+		"type": "integer"
+	},
+	"weight":
+	{
+		"type": "integer"
+	},
+	"deploy_time":
+	{
+		"type": "number"
+	},
+	"primary_distance":
+	{
+		"type": "number"
+	},
+	"secondary_distance":
+	{
+		"type": "number"
+	},
+	"tertiary_distance":
+	{
+		"type": "number"
+	},
+	"primary_miss_cooldown":
+	{
+		"type": "number"
+	},
+	"primary_miss_trained_cooldown":
+	{
+		"type": "number"
+	},
+	"secondary_miss_cooldown":
+	{
+		"type": "number"
+	},
+	"secondary_miss_trained_cooldown":
+	{
+		"type": "number"
+	},
+	"secondary_accuracy":
+	{
+		"type": "object",
+		"unevaluatedProperties": false,
+		"title": "Weapon aim accuracy",
+		"description": "weapon accuracy modifiers.",
+		"properties":
+		{
+			"stand": { "type": "number" },
+			"stand_trained": { "type": "number" },
+			"crouch": { "type": "number" },
+			"crouch_trained": { "type": "number" },
+			"run": { "type": "number" },
+			"run_trained": { "type": "number" }
+		}
+	},
+	"primary_accuracy":
+	{
+		"type": "object",
+		"unevaluatedProperties": false,
+		"title": "Weapon aim accuracy",
+		"description": "weapon accuracy modifiers.",
+		"properties":
+		{
+			"stand": { "type": "number" },
+			"stand_trained": { "type": "number" },
+			"crouch": { "type": "number" },
+			"crouch_trained": { "type": "number" },
+			"run": { "type": "number" },
+			"run_trained": { "type": "number" }
+		}
+	},
+	"primary_spread":
+	{
+		"type": "array",
+		"description": "Explicit X/Y/Z spread vector for weapons such as shotguns.",
+		"items": { "type": "number", "minimum": 0 },
+		"minItems": 3,
+		"maxItems": 3
+	},
+	"secondary_spread":
+	{
+		"type": "array",
+		"description": "Explicit X/Y/Z spread vector for the secondary attack.",
+		"items": { "type": "number", "minimum": 0 },
+		"minItems": 3,
+		"maxItems": 3
+	},
+	"primary_kickback":
+	{
+		"type": "object",
+		"unevaluatedProperties": false,
+		"title": "Weapon accuracy",
+		"description": "weapon kickback modifiers.",
+		"properties":
+		{
+			"force": { "type": "boolean", "description": "if true the values are set, if false the values are added and accumulated." },
+			"stand": { "type": "number" },
+			"stand_trained": { "type": "number" },
+			"crouch": { "type": "number" },
+			"crouch_trained": { "type": "number" },
+			"run": { "type": "number" },
+			"run_trained": { "type": "number" }
+		}
+	},
+	"secondary_kickback":
+	{
+		"type": "object",
+		"unevaluatedProperties": false,
+		"title": "Weapon kickback",
+		"description": "weapon kickback modifiers.",
+		"properties":
+		{
+			"force": { "type": "boolean", "description": "if true the values are set, if false the values are added and accumulated." },
+			"stand": { "type": "number" },
+			"stand_trained": { "type": "number" },
+			"crouch": { "type": "number" },
+			"crouch_trained": { "type": "number" },
+			"run": { "type": "number" },
+			"run_trained": { "type": "number" }
+		}
+	},
+	"reload_time":
+	{
+		"type": "number"
+	},
+	"reload_anim":
+	{
+		"type": "integer"
+	},
+	"reload_empty_anim":
+	{
+		"type": "integer"
+	},
+	"reload_sound":
+	{
+		"type": "string"
+	}
 }""" );
 
 // Inherit from this class. override GetName and Register then call back ASWeaponConfig::Register(json)
 abstract class ASWeaponConfig : IConfigurable
 {
-    ASWeaponConfig()
-    {
-        @g_WeaponsConfig.Interfaces[ this.GetName() ] = this;
-    }
+	ASWeaponConfig()
+	{
+		@g_WeaponsConfig.Interfaces[ this.GetName() ] = this;
+	}
 
-    // Weapon view model. automatically precached in BTS_Weapon::Precache and set in BTS_Weapon::Deploy
-    const string& get_view_model() { return String::EMPTY_STRING; }
-    // Weapon player model. automatically precached in BTS_Weapon::Precache and set in BTS_Weapon::Deploy
-    const string& get_player_model() { return String::EMPTY_STRING; }
-    // Weapon world model. automatically precached in BTS_Weapon::Precache and set in BTS_Weapon::Deploy
-    const string& get_world_model() { return String::EMPTY_STRING; }
-    // Weapon deploy extension. automatically set in BTS_Weapon::Deploy
-    const string& get_animation_extension() { return String::EMPTY_STRING; }
-    // Weapon deploy bodygroup value. some models has their hands bodgroup on a different value. automatically set in BTS_Weapon::Deploy
-    const uint8 get_hands_group() { return 1; }
-    const uint8 get_animation_draw() { return 1; }
-    const int get_animation_holster() { return -1; }
-    const string& get_primary_ammo() { return String::EMPTY_STRING; }
-    const string& get_primary_ammoentity() { return String::EMPTY_STRING; }
-    const string& get_secondary_ammo() { return String::EMPTY_STRING; }
-    const string& get_secondary_ammoentity() { return String::EMPTY_STRING; }
+	// Weapon view model. automatically precached in BTS_Weapon::Precache and set in BTS_Weapon::Deploy
+	const string& get_view_model() { return String::EMPTY_STRING; }
+	// Weapon player model. automatically precached in BTS_Weapon::Precache and set in BTS_Weapon::Deploy
+	const string& get_player_model() { return String::EMPTY_STRING; }
+	// Weapon world model. automatically precached in BTS_Weapon::Precache and set in BTS_Weapon::Deploy
+	const string& get_world_model() { return String::EMPTY_STRING; }
+	// Weapon deploy extension. automatically set in BTS_Weapon::Deploy
+	const string& get_animation_extension() { return String::EMPTY_STRING; }
+	// Weapon deploy bodygroup value. some models has their hands bodgroup on a different value. automatically set in BTS_Weapon::Deploy
+	const uint8 get_hands_group() { return 1; }
+	const uint8 get_animation_draw() { return 1; }
+	const int get_animation_holster() { return -1; }
+	const string& get_primary_ammo() { return String::EMPTY_STRING; }
+	const string& get_primary_ammoentity() { return String::EMPTY_STRING; }
+	const string& get_secondary_ammo() { return String::EMPTY_STRING; }
+	const string& get_secondary_ammoentity() { return String::EMPTY_STRING; }
 
-    const int get_flags() property
-    {
-        return ( ITEM_FLAG_SELECTONEMPTY | ITEM_FLAG_NOAUTOSWITCHEMPTY | ITEM_FLAG_NOAUTORELOAD );
-    }
+	const int get_flags() property
+	{
+		return ( ITEM_FLAG_SELECTONEMPTY | ITEM_FLAG_NOAUTOSWITCHEMPTY | ITEM_FLAG_NOAUTORELOAD );
+	}
 
-    private int m_view_model_index = -1;
-    // Do not override. is automatic.
-    const int get_view_model_index()
-    {
-        if( this.m_view_model_index == -1 )
-            this.m_view_model_index = g_ModelFuncs.ModelIndex( this.view_model );
-        return this.m_view_model_index;
-    }
+	private int m_view_model_index = -1;
+	// Do not override. is automatic.
+	const int get_view_model_index()
+	{
+		if( this.m_view_model_index == -1 )
+			this.m_view_model_index = g_ModelFuncs.ModelIndex( this.view_model );
+		return this.m_view_model_index;
+	}
 
-    // Weapon display name
-    string name;
+	// Weapon display name
+	string name;
 
-    // Weapon deploy time cooldown for attacking. automatically set in BTS_Weapon::Deploy
-    float deploy_time = 1.0f;
-    // Weapon primary max ammo capacity. automatically set in BTS_Weapon::GetItemInfo
-    int primary_maxammo = WEAPON_NOCLIP;
-    // Weapon primary max ammo drop. automatically set in BTS_Weapon::GetItemInfo
-    int primary_dropammo = WEAPON_NOCLIP;
-    // Accuracy for primary attacks
-    float[] primary_accuracy(6);
-    // Kickback for primary attacks
-    float[] primary_kickback(7);
-    // Weapon secondary max ammo capacity. automatically set in BTS_Weapon::GetItemInfo
-    int secondary_maxammo = WEAPON_NOCLIP;
-    // Weapon secondary max ammo drop. automatically set in BTS_Weapon::GetItemInfo
-    int secondary_dropammo = WEAPON_NOCLIP;
-    array<int> secondary_default_ammo = { -1, -1 };
-    // Accuracy for secondary attacks
-    float[] secondary_accuracy(6);
-    Vector primary_spread( -1.0f, -1.0f, -1.0f );
-    Vector secondary_spread( -1.0f, -1.0f, -1.0f );
-    // Kickback for secondary attacks
-    float[] secondary_kickback(7);
-    // Weapon primary max ammo clip capacity. automatically set in BTS_Weapon::GetItemInfo
-    int max_clip = WEAPON_NOCLIP;
-    // Weapon hud slot. automatically set in BTS_Weapon::GetItemInfo
-    uint8 slot = 0;
-    // Weapon hud position. automatically set in BTS_Weapon::GetItemInfo
-    uint8 position = 0;
-    // Weapon heigth. automatically set in BTS_Weapon::GetItemInfo
-    uint8 weight = 0;
+	// Weapon deploy time cooldown for attacking. automatically set in BTS_Weapon::Deploy
+	float deploy_time = 1.0f;
+	// Weapon primary max ammo capacity. automatically set in BTS_Weapon::GetItemInfo
+	int primary_maxammo = WEAPON_NOCLIP;
+	// Weapon primary max ammo drop. automatically set in BTS_Weapon::GetItemInfo
+	int primary_dropammo = WEAPON_NOCLIP;
+	// Accuracy for primary attacks
+	float[] primary_accuracy(6);
+	// Kickback for primary attacks
+	float[] primary_kickback(7);
+	// Weapon secondary max ammo capacity. automatically set in BTS_Weapon::GetItemInfo
+	int secondary_maxammo = WEAPON_NOCLIP;
+	// Weapon secondary max ammo drop. automatically set in BTS_Weapon::GetItemInfo
+	int secondary_dropammo = WEAPON_NOCLIP;
+	array<int> secondary_default_ammo = { -1, -1 };
+	// Accuracy for secondary attacks
+	float[] secondary_accuracy(6);
+	Vector primary_spread( -1.0f, -1.0f, -1.0f );
+	Vector secondary_spread( -1.0f, -1.0f, -1.0f );
+	// Kickback for secondary attacks
+	float[] secondary_kickback(7);
+	// Weapon primary max ammo clip capacity. automatically set in BTS_Weapon::GetItemInfo
+	int max_clip = WEAPON_NOCLIP;
+	// Weapon hud slot. automatically set in BTS_Weapon::GetItemInfo
+	uint8 slot = 0;
+	// Weapon hud position. automatically set in BTS_Weapon::GetItemInfo
+	uint8 position = 0;
+	// Weapon heigth. automatically set in BTS_Weapon::GetItemInfo
+	uint8 weight = 0;
 
-    // Weapon damage for primary attack
-    float primary_damage;
-    // Weapon damage for secondary attack
-    float secondary_damage;
-    float tertiary_damage;
-    // Weapon cooldown for primary attack
-    float primary_cooldown = 1;
-    // Weapon cooldown for primary attack for trained personal
-    float primary_trained_cooldown = 1;
-    // Weapon cooldown for secondary attack
-    float secondary_cooldown = 1;
-    // Weapon cooldown for secondary attack for trained personal
-    float secondary_trained_cooldown = 1;
-    // Weapon cooldown for tertiary attack
-    float tertiary_cooldown = 1;
-    // Weapon cooldown for tertiary attack for trained personal
-    float tertiary_trained_cooldown = 1;
-    float iron_sight_accuracy = 0.5f;
-    float automatic_accuracy_multiplier = 2.5f;
+	// Weapon damage for primary attack
+	float primary_damage;
+	// Weapon damage for secondary attack
+	float secondary_damage;
+	float tertiary_damage;
+	// Weapon cooldown for primary attack
+	float primary_cooldown = 1;
+	// Weapon cooldown for primary attack for trained personal
+	float primary_trained_cooldown = 1;
+	// Weapon cooldown for secondary attack
+	float secondary_cooldown = 1;
+	// Weapon cooldown for secondary attack for trained personal
+	float secondary_trained_cooldown = 1;
+	// Weapon cooldown for tertiary attack
+	float tertiary_cooldown = 1;
+	// Weapon cooldown for tertiary attack for trained personal
+	float tertiary_trained_cooldown = 1;
+	float iron_sight_accuracy = 0.5f;
+	float automatic_accuracy_multiplier = 2.5f;
 
-    // Melee weapon properties
-    float primary_distance;
-    float secondary_distance;
-    float tertiary_distance;
-    float primary_miss_cooldown;
-    float secondary_miss_cooldown;
-    float primary_miss_trained_cooldown;
-    float secondary_miss_trained_cooldown;
+	// Melee weapon properties
+	float primary_distance;
+	float secondary_distance;
+	float tertiary_distance;
+	float primary_miss_cooldown;
+	float secondary_miss_cooldown;
+	float primary_miss_trained_cooldown;
+	float secondary_miss_trained_cooldown;
 
-    // Reload properties
-    float reload_time = 1.5f;
-    int reload_anim = 0;
-    int reload_empty_anim = 0;
-    string reload_sound = "";
+	// Reload properties
+	float reload_time = 1.5f;
+	int reload_anim = 0;
+	int reload_empty_anim = 0;
+	string reload_sound = "";
 
-    float GetCooldown( bool is_trained_personal, AttackType type )
-    {
-        return GetCooldown( is_trained_personal, type, false );
-    }
+	float GetCooldown( bool is_trained_personal, AttackType type )
+	{
+		return GetCooldown( is_trained_personal, type, false );
+	}
 
-    float GetCooldown( bool is_trained_personal, AttackType type, bool miss )
-    {
-        switch( type )
-        {
-            case AttackType::Primary:
-            {
-                if( is_trained_personal )
-                    return ( miss ? this.primary_miss_trained_cooldown : this.primary_trained_cooldown );
-                return ( miss ? this.primary_miss_cooldown : this.primary_cooldown );
-            }
-            case AttackType::Secondary:
-            {
-                if( is_trained_personal )
-                    return ( miss ? this.secondary_miss_trained_cooldown : this.secondary_trained_cooldown );
-                return ( miss ? this.secondary_miss_cooldown : this.secondary_cooldown );
-            }
-            case AttackType::Tertiary:
-            default:
-            {
-                return ( is_trained_personal ? this.tertiary_trained_cooldown : this.tertiary_cooldown );
-            }
-        }
-    }
+	float GetCooldown( bool is_trained_personal, AttackType type, bool miss )
+	{
+		switch( type )
+		{
+			case AttackType::Primary:
+			{
+				if( is_trained_personal )
+					return ( miss ? this.primary_miss_trained_cooldown : this.primary_trained_cooldown );
+				return ( miss ? this.primary_miss_cooldown : this.primary_cooldown );
+			}
+			case AttackType::Secondary:
+			{
+				if( is_trained_personal )
+					return ( miss ? this.secondary_miss_trained_cooldown : this.secondary_trained_cooldown );
+				return ( miss ? this.secondary_miss_cooldown : this.secondary_cooldown );
+			}
+			case AttackType::Tertiary:
+			default:
+			{
+				return ( is_trained_personal ? this.tertiary_trained_cooldown : this.tertiary_cooldown );
+			}
+		}
+	}
 
-    // Whatever this is a custom weapon
-    const bool IsCustomWeapon()
-    {
-        return true;
-    }
+	// Whatever this is a custom weapon
+	const bool IsCustomWeapon()
+	{
+		return true;
+	}
 
-    void RegisterWeapon()
-    {
-        if( this.IsCustomWeapon() )
-        {
-            CustomEntity( this.GetName() );
-            CustomEntity( this.primary_ammoentity );
-            CustomEntity( this.secondary_ammoentity );
+	void RegisterWeapon()
+	{
+		if( this.IsCustomWeapon() )
+		{
+			CustomEntity( this.GetName() );
+			CustomEntity( this.primary_ammoentity );
+			CustomEntity( this.secondary_ammoentity );
 
-            g_ItemRegistry.RegisterWeapon( this.GetName(), "bts_rc/weapons", this.primary_ammo, this.secondary_ammo, this.primary_ammoentity, this.secondary_ammoentity );
+			g_ItemRegistry.RegisterWeapon( this.GetName(), "bts_rc/weapons", this.primary_ammo, this.secondary_ammo, this.primary_ammoentity, this.secondary_ammoentity );
 
-            string szSpriteDir; // Precache HUD text definition
-            snprintf( szSpriteDir, "sprites/bts_rc/weapons/%1.txt", this.GetName() );
-            g_Game.PrecacheGeneric( szSpriteDir );
-        }
-    }
+			string szSpriteDir; // Precache HUD text definition
+			snprintf( szSpriteDir, "sprites/bts_rc/weapons/%1.txt", this.GetName() );
+			g_Game.PrecacheGeneric( szSpriteDir );
+		}
+	}
 
-    // Precache required assets
-    void Precache()
-    {
-        g_Game.PrecacheModel( this.view_model );
-        g_Game.PrecacheModel( this.player_model );
+	// Precache required assets
+	void Precache()
+	{
+		g_Game.PrecacheModel( this.view_model );
+		g_Game.PrecacheModel( this.player_model );
 
-        if( !this.world_model.IsEmpty() )
-            g_Game.PrecacheModel( this.world_model );
-    }
+		if( !this.world_model.IsEmpty() )
+			g_Game.PrecacheModel( this.world_model );
+	}
 
-    // https://github.com/anjo76/angelscript/issues/68
-    const string& GetName() const override
-    {
-        if( g_WeaponsConfig.m_Logger.get() !is null && g_WeaponsConfig.m_Logger.get().critical.active )
-            g_WeaponsConfig.m_Logger.get().critical( "Unnamed ASWeaponConfig instance! Make sure to override the GetName method." );
-        array<int> arr(0); arr[1]; // Stop the module somehow since no "throw" exists x[
-        return String::EMPTY_STRING;
-    }
+	// https://github.com/anjo76/angelscript/issues/68
+	const string& GetName() const override
+	{
+		if( g_WeaponsConfig.m_Logger.get() !is null && g_WeaponsConfig.m_Logger.get().critical.active )
+			g_WeaponsConfig.m_Logger.get().critical( "Unnamed ASWeaponConfig instance! Make sure to override the GetName method." );
+		array<int> arr(0); arr[1]; // Stop the module somehow since no "throw" exists x[
+		return String::EMPTY_STRING;
+	}
 
-    const string GetSchema() const override
-    {
-        return """{
-            "type": "object",
-            "unevaluatedProperties": false,
-            "title": "Weapon config",
-            "description": "weapon-related gameplay modifiers.",
-            "allOf":
-            [
-                "ASWeaponConfig"
-            ],
-            "properties":
-            {
-            }
-        }""";
-    }
+	const string GetSchema() const override
+	{
+		return """{
+			"type": "object",
+			"unevaluatedProperties": false,
+			"title": "Weapon config",
+			"description": "weapon-related gameplay modifiers.",
+			"allOf":
+			[
+				"ASWeaponConfig"
+			],
+			"properties":
+			{
+			}
+		}""";
+	}
 
-    protected void FormatKickbackAccuracy( meta_api::json::v2::json@ obj, float[]&out list, uint length ) final
-    {
-        list.resize(length);
+	protected void FormatKickbackAccuracy( meta_api::json::v2::json@ obj, float[]&out list, uint length ) final
+	{
+		list.resize(length);
 
-        if( obj is null || obj.Length() <= 0 )
-            return;
+		if( obj is null || obj.Length() <= 0 )
+			return;
 
-        list[0] = float( obj[ "stand" ] );
-        list[1] = obj.ValueOrDefault( "stand_trained", list[0], false, false );
-        list[2] = obj.ValueOrDefault( "crouch", list[0], false, false );
-        list[3] = obj.ValueOrDefault( "crouch_trained", list[2], false, false );
-        list[4] = obj.ValueOrDefault( "run", list[0], false, false );
-        list[5] = obj.ValueOrDefault( "run_trained", list[4], false, false );
+		list[0] = float( obj[ "stand" ] );
+		list[1] = obj.ValueOrDefault( "stand_trained", list[0], false, false );
+		list[2] = obj.ValueOrDefault( "crouch", list[0], false, false );
+		list[3] = obj.ValueOrDefault( "crouch_trained", list[2], false, false );
+		list[4] = obj.ValueOrDefault( "run", list[0], false, false );
+		list[5] = obj.ValueOrDefault( "run_trained", list[4], false, false );
 
-        if( length == 7 )
-        {
-            list[6] = ( obj.ValueOrDefault( "force", true, false, false ) ? 1 : 0 );
-        }
-    }
+		if( length == 7 )
+		{
+			list[6] = ( obj.ValueOrDefault( "force", true, false, false ) ? 1 : 0 );
+		}
+	}
 
-    bool Register( meta_api::json::v2::json@ config ) override
-    {
-        this.name = config.ValueOrDefault( "name", this.GetName(), false, false );
+	bool Register( meta_api::json::v2::json@ config ) override
+	{
+		this.name = config.ValueOrDefault( "name", this.GetName(), false, false );
 
-        this.primary_maxammo = config.ValueOrDefault( "primary_maxammo", this.primary_maxammo, false, false );
+		this.primary_maxammo = config.ValueOrDefault( "primary_maxammo", this.primary_maxammo, false, false );
 
-        this.secondary_maxammo = config.ValueOrDefault( "secondary_maxammo", this.secondary_maxammo, false, false );
+		this.secondary_maxammo = config.ValueOrDefault( "secondary_maxammo", this.secondary_maxammo, false, false );
 
-        this.primary_dropammo = config.ValueOrDefault( "primary_dropammo", this.primary_dropammo, false, false );
-        this.secondary_dropammo = config.ValueOrDefault( "secondary_dropammo", this.secondary_dropammo, false, false );
+		this.primary_dropammo = config.ValueOrDefault( "primary_dropammo", this.primary_dropammo, false, false );
+		this.secondary_dropammo = config.ValueOrDefault( "secondary_dropammo", this.secondary_dropammo, false, false );
 
-        meta_api::json::v2::json@ secondaryDefaultAmmo = config.ValueOrDefault( "secondary_default_ammo" );
-        secondary_default_ammo[0] = secondaryDefaultAmmo.ValueOrDefault(0, secondary_default_ammo[0], false, true );
-        secondary_default_ammo[1] = secondaryDefaultAmmo.ValueOrDefault(1, secondary_default_ammo[1], false, true );
-        if( secondary_default_ammo[0] > secondary_default_ammo[1] )
-        {
-            if( g_WeaponsConfig.m_Logger.get() !is null && g_WeaponsConfig.m_Logger.get().error.active )
-                g_WeaponsConfig.m_Logger.get().error( "Inverted min/max values at \"secondary_default_ammo\" for {}", { this.GetName() } );
-            secondary_default_ammo[3];
-        }
+		meta_api::json::v2::json@ secondaryDefaultAmmo = config.ValueOrDefault( "secondary_default_ammo" );
+		secondary_default_ammo[0] = secondaryDefaultAmmo.ValueOrDefault(0, secondary_default_ammo[0], false, true );
+		secondary_default_ammo[1] = secondaryDefaultAmmo.ValueOrDefault(1, secondary_default_ammo[1], false, true );
+		if( secondary_default_ammo[0] > secondary_default_ammo[1] )
+		{
+			if( g_WeaponsConfig.m_Logger.get() !is null && g_WeaponsConfig.m_Logger.get().error.active )
+				g_WeaponsConfig.m_Logger.get().error( "Inverted min/max values at \"secondary_default_ammo\" for {}", { this.GetName() } );
+			secondary_default_ammo[3];
+		}
 
-        this.primary_damage = config.ValueOrDefault( "primary_damage", this.primary_damage, false, false );
-        this.secondary_damage = config.ValueOrDefault( "secondary_damage", this.secondary_damage, false, false );
-        this.tertiary_damage = config.ValueOrDefault( "tertiary_damage", this.tertiary_damage, false, false );
+		this.primary_damage = config.ValueOrDefault( "primary_damage", this.primary_damage, false, false );
+		this.secondary_damage = config.ValueOrDefault( "secondary_damage", this.secondary_damage, false, false );
+		this.tertiary_damage = config.ValueOrDefault( "tertiary_damage", this.tertiary_damage, false, false );
 
-        this.primary_cooldown = config.ValueOrDefault( "primary_cooldown", this.primary_cooldown, false, false );
-        this.primary_trained_cooldown = config.ValueOrDefault( "primary_trained_cooldown", this.primary_cooldown, false, false );
+		this.primary_cooldown = config.ValueOrDefault( "primary_cooldown", this.primary_cooldown, false, false );
+		this.primary_trained_cooldown = config.ValueOrDefault( "primary_trained_cooldown", this.primary_cooldown, false, false );
 
-        this.secondary_cooldown = config.ValueOrDefault( "secondary_cooldown", this.secondary_cooldown, false, false );
-        this.secondary_trained_cooldown = config.ValueOrDefault( "secondary_trained_cooldown", this.secondary_cooldown, false, false );
+		this.secondary_cooldown = config.ValueOrDefault( "secondary_cooldown", this.secondary_cooldown, false, false );
+		this.secondary_trained_cooldown = config.ValueOrDefault( "secondary_trained_cooldown", this.secondary_cooldown, false, false );
 
-        this.tertiary_cooldown = config.ValueOrDefault( "tertiary_cooldown", this.tertiary_cooldown, false, false );
-        this.tertiary_trained_cooldown = config.ValueOrDefault( "tertiary_trained_cooldown", this.tertiary_cooldown, false, false );
+		this.tertiary_cooldown = config.ValueOrDefault( "tertiary_cooldown", this.tertiary_cooldown, false, false );
+		this.tertiary_trained_cooldown = config.ValueOrDefault( "tertiary_trained_cooldown", this.tertiary_cooldown, false, false );
 
-        float rateOfFire = config.ValueOrDefault( "primary_rate_of_fire", 0.0f, false, false );
-        if( rateOfFire > 0.0f )
-            this.primary_cooldown = this.primary_trained_cooldown = 60.0f / rateOfFire;
+		float rateOfFire = config.ValueOrDefault( "primary_rate_of_fire", 0.0f, false, false );
+		if( rateOfFire > 0.0f )
+			this.primary_cooldown = this.primary_trained_cooldown = 60.0f / rateOfFire;
 
-        rateOfFire = config.ValueOrDefault( "secondary_rate_of_fire", 0.0f, false, false );
-        if( rateOfFire > 0.0f )
-            this.secondary_cooldown = this.secondary_trained_cooldown = 60.0f / rateOfFire;
+		rateOfFire = config.ValueOrDefault( "secondary_rate_of_fire", 0.0f, false, false );
+		if( rateOfFire > 0.0f )
+			this.secondary_cooldown = this.secondary_trained_cooldown = 60.0f / rateOfFire;
 
-        rateOfFire = config.ValueOrDefault( "tertiary_rate_of_fire", 0.0f, false, false );
-        if( rateOfFire > 0.0f )
-            this.tertiary_cooldown = this.tertiary_trained_cooldown = 60.0f / rateOfFire;
+		rateOfFire = config.ValueOrDefault( "tertiary_rate_of_fire", 0.0f, false, false );
+		if( rateOfFire > 0.0f )
+			this.tertiary_cooldown = this.tertiary_trained_cooldown = 60.0f / rateOfFire;
 
-        this.iron_sight_accuracy = config.ValueOrDefault( "iron_sight_accuracy", this.iron_sight_accuracy, false, false );
-        this.automatic_accuracy_multiplier = config.ValueOrDefault( "automatic_accuracy_multiplier", this.automatic_accuracy_multiplier, false, false );
+		this.iron_sight_accuracy = config.ValueOrDefault( "iron_sight_accuracy", this.iron_sight_accuracy, false, false );
+		this.automatic_accuracy_multiplier = config.ValueOrDefault( "automatic_accuracy_multiplier", this.automatic_accuracy_multiplier, false, false );
 
-        this.max_clip = config.ValueOrDefault( "max_clip", this.max_clip, false, false );
-        this.slot = config.ValueOrDefault( "slot", this.slot, false, false );
-        this.position = config.ValueOrDefault( "position", this.position, false, false );
-        this.weight = config.ValueOrDefault( "weight", this.weight, false, false );
-        this.deploy_time = config.ValueOrDefault( "deploy_time", this.deploy_time, false, false );
+		this.max_clip = config.ValueOrDefault( "max_clip", this.max_clip, false, false );
+		this.slot = config.ValueOrDefault( "slot", this.slot, false, false );
+		this.position = config.ValueOrDefault( "position", this.position, false, false );
+		this.weight = config.ValueOrDefault( "weight", this.weight, false, false );
+		this.deploy_time = config.ValueOrDefault( "deploy_time", this.deploy_time, false, false );
 
-        // Melee properties
-        this.primary_distance = config.ValueOrDefault( "primary_distance", this.primary_distance, false, false );
-        this.secondary_distance = config.ValueOrDefault( "secondary_distance", this.secondary_distance, false, false );
-        this.tertiary_distance = config.ValueOrDefault( "tertiary_distance", this.tertiary_distance, false, false );
+		// Melee properties
+		this.primary_distance = config.ValueOrDefault( "primary_distance", this.primary_distance, false, false );
+		this.secondary_distance = config.ValueOrDefault( "secondary_distance", this.secondary_distance, false, false );
+		this.tertiary_distance = config.ValueOrDefault( "tertiary_distance", this.tertiary_distance, false, false );
 
-        this.primary_miss_cooldown = config.ValueOrDefault( "primary_miss_cooldown", this.primary_cooldown, false, false );
-        this.primary_miss_trained_cooldown = config.ValueOrDefault( "primary_miss_trained_cooldown", this.primary_miss_cooldown, false, false );
-        this.secondary_miss_cooldown = config.ValueOrDefault( "secondary_miss_cooldown", this.secondary_cooldown, false, false );
-        this.secondary_miss_trained_cooldown = config.ValueOrDefault( "secondary_miss_trained_cooldown", this.secondary_miss_cooldown, false, false );
+		this.primary_miss_cooldown = config.ValueOrDefault( "primary_miss_cooldown", this.primary_cooldown, false, false );
+		this.primary_miss_trained_cooldown = config.ValueOrDefault( "primary_miss_trained_cooldown", this.primary_miss_cooldown, false, false );
+		this.secondary_miss_cooldown = config.ValueOrDefault( "secondary_miss_cooldown", this.secondary_cooldown, false, false );
+		this.secondary_miss_trained_cooldown = config.ValueOrDefault( "secondary_miss_trained_cooldown", this.secondary_miss_cooldown, false, false );
 
-        this.FormatKickbackAccuracy( config[ "primary_accuracy" ], this.primary_accuracy, this.primary_accuracy.length() );
-        this.FormatKickbackAccuracy( config[ "secondary_accuracy" ], this.secondary_accuracy, this.secondary_accuracy.length() );
-        this.FormatKickbackAccuracy( config[ "primary_kickback" ], this.primary_kickback, this.primary_kickback.length() );
-        this.FormatKickbackAccuracy( config[ "secondary_kickback" ], this.secondary_kickback, this.secondary_kickback.length() );
+		this.FormatKickbackAccuracy( config[ "primary_accuracy" ], this.primary_accuracy, this.primary_accuracy.length() );
+		this.FormatKickbackAccuracy( config[ "secondary_accuracy" ], this.secondary_accuracy, this.secondary_accuracy.length() );
+		this.FormatKickbackAccuracy( config[ "primary_kickback" ], this.primary_kickback, this.primary_kickback.length() );
+		this.FormatKickbackAccuracy( config[ "secondary_kickback" ], this.secondary_kickback, this.secondary_kickback.length() );
 
-        meta_api::json::v2::json@ spread = config.ValueOrDefault( "primary_spread" );
-        this.primary_spread = Vector( spread.ValueOrDefault( "0", primary_spread[0], false, false ), spread.ValueOrDefault( "1", primary_spread[1], false, false ), spread.ValueOrDefault( "2", primary_spread[2], false, false ) );
+		meta_api::json::v2::json@ spread = config.ValueOrDefault( "primary_spread" );
+		this.primary_spread = Vector( spread.ValueOrDefault( "0", primary_spread[0], false, false ), spread.ValueOrDefault( "1", primary_spread[1], false, false ), spread.ValueOrDefault( "2", primary_spread[2], false, false ) );
 
-        @spread = config.ValueOrDefault( "secondary_spread" );
-        this.secondary_spread = Vector( spread.ValueOrDefault( "0", secondary_spread[0], false, false ), spread.ValueOrDefault( "1", secondary_spread[1], false, false ), spread.ValueOrDefault( "2", secondary_spread[2], false, false ) );
+		@spread = config.ValueOrDefault( "secondary_spread" );
+		this.secondary_spread = Vector( spread.ValueOrDefault( "0", secondary_spread[0], false, false ), spread.ValueOrDefault( "1", secondary_spread[1], false, false ), spread.ValueOrDefault( "2", secondary_spread[2], false, false ) );
 
-        // Reload properties
-        this.reload_time = config.ValueOrDefault( "reload_time", this.reload_time, false, false );
-        this.reload_anim = config.ValueOrDefault( "reload_anim", this.reload_anim, false, false );
-        this.reload_empty_anim = config.ValueOrDefault( "reload_empty_anim", this.reload_empty_anim, false, false );
-        this.reload_sound = config.ValueOrDefault( "reload_sound", this.reload_sound );
+		// Reload properties
+		this.reload_time = config.ValueOrDefault( "reload_time", this.reload_time, false, false );
+		this.reload_anim = config.ValueOrDefault( "reload_anim", this.reload_anim, false, false );
+		this.reload_empty_anim = config.ValueOrDefault( "reload_empty_anim", this.reload_empty_anim, false, false );
+		this.reload_sound = config.ValueOrDefault( "reload_sound", this.reload_sound );
 
-        if( g_MapConfig.MapLoading )
-        {
-            this.Precache();
-            this.RegisterWeapon();
-        }
+		if( g_MapConfig.MapLoading )
+		{
+			this.Precache();
+			this.RegisterWeapon();
+		}
 
-        return true;
-    }
+		return true;
+	}
 
-    // Called when the weapon wants to send some aniamtion.
-    // This base class calls the WeaponBody overload without int group, int body to set the proper hands.
-    // Override that method and return ASWeaponConfig::WeaponBody( player, weapon, character );
-    const int WeaponBody( int group, int body, CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
-    {
-        weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, group, body );
-        return this.WeaponBody( player, weapon, character );
-    }
+	// Called when the weapon wants to send some aniamtion.
+	// This base class calls the WeaponBody overload without int group, int body to set the proper hands.
+	// Override that method and return ASWeaponConfig::WeaponBody( player, weapon, character );
+	const int WeaponBody( int group, int body, CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	{
+		weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, group, body );
+		return this.WeaponBody( player, weapon, character );
+	}
 
-    // Called when the weapon wants to send some animation.
-    // This base class implements the hand selection body group.
-    // Override this method and return ASWeaponConfig::WeaponBody( player, weapon, character );
-    const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
-    {
-        Hands handGroup = ( character !is null ? character.HandsGroup : Hands::Gray );
+	// Called when the weapon wants to send some animation.
+	// This base class implements the hand selection body group.
+	// Override this method and return ASWeaponConfig::WeaponBody( player, weapon, character );
+	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	{
+		Hands handGroup = ( character !is null ? character.HandsGroup : Hands::Gray );
 
-        // Set the correct bodygroup for character hands in the given hands_group.
-        // Most of the weapons has it in the bodygroup 1s
-        weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, this.hands_group, handGroup );
+		// Set the correct bodygroup for character hands in the given hands_group.
+		// Most of the weapons has it in the bodygroup 1s
+		weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, this.hands_group, handGroup );
 
-        return weapon.pev.body;
-    }
+		return weapon.pev.body;
+	}
 
-    // Called when the weapon is deployed. this is too late!
-    void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
-    {
-        if( g_WeaponsConfig.display_weapon_info )
-        {
-            string notify;
-            snprintf( notify, "Equiped %1 (%2)\n", this.name, this.GetName() );
+	// Called when the weapon is deployed. this is too late!
+	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	{
+		if( g_WeaponsConfig.display_weapon_info )
+		{
+			string notify;
+			snprintf( notify, "Equiped %1 (%2)\n", this.name, this.GetName() );
 
-            HUDTextParams params;
+			HUDTextParams params;
 
-            params.x = -1;
-            params.effect = 0;
-            params.r1 = RGBA_SVENCOOP.r;
-            params.g1 = RGBA_SVENCOOP.g;
-            params.b1 = RGBA_SVENCOOP.b;
-            params.a1 = 0;
-            params.r2 = RGBA_SVENCOOP.r;
-            params.g2 = RGBA_SVENCOOP.g;
-            params.b2 = RGBA_SVENCOOP.b;
-            params.a2 = 0;
-            params.fadeinTime = 0;
-            params.fadeoutTime = 0.25;
-            params.fxTime = 0;
-            params.holdTime = 2;
-            params.channel = 3;
-            params.y = 0.90;
+			params.x = -1;
+			params.effect = 0;
+			params.r1 = RGBA_SVENCOOP.r;
+			params.g1 = RGBA_SVENCOOP.g;
+			params.b1 = RGBA_SVENCOOP.b;
+			params.a1 = 0;
+			params.r2 = RGBA_SVENCOOP.r;
+			params.g2 = RGBA_SVENCOOP.g;
+			params.b2 = RGBA_SVENCOOP.b;
+			params.a2 = 0;
+			params.fadeinTime = 0;
+			params.fadeoutTime = 0.25;
+			params.fxTime = 0;
+			params.holdTime = 2;
+			params.channel = 3;
+			params.y = 0.90;
 
-            g_PlayerFuncs.HudMessage( player, params, notify );
-            g_PlayerFuncs.ClientPrint( player, HUD::HUD_PRINTCONSOLE, notify );
-        }
-    }
+			g_PlayerFuncs.HudMessage( player, params, notify );
+			g_PlayerFuncs.ClientPrint( player, HUD::HUD_PRINTCONSOLE, notify );
+		}
+	}
 
-    // Called at CollectedHook
-    void WeaponEquiped( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+	// Called at CollectedHook
+	void WeaponEquiped( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
 
-    // Called just before WeaponDeploy at this class
-    void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+	// Called just before WeaponDeploy at this class
+	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
 
-    // Pre call of PrimaryAttack
-    void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
-    {
-        if( character.IsHEV )
-        {
-            if( this.max_clip != WEAPON_NOCLIP )
-            {
-                if( weapon.m_iClip <= 0 )
-                {
-                    player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
-                }
-            }
-            else if( weapon.m_iPrimaryAmmoType > 0 )
-            {
-                if( player.m_rgAmmo( weapon.m_iPrimaryAmmoType ) <= 0 )
-                {
-                    player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
-                }
-            }
-        }
-    }
+	// Pre call of PrimaryAttack
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	{
+		if( character.IsHEV )
+		{
+			if( this.max_clip != WEAPON_NOCLIP )
+			{
+				if( weapon.m_iClip <= 0 )
+				{
+					player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+				}
+			}
+			else if( weapon.m_iPrimaryAmmoType > 0 )
+			{
+				if( player.m_rgAmmo( weapon.m_iPrimaryAmmoType ) <= 0 )
+				{
+					player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+				}
+			}
+		}
+	}
 
-    // Pre call of SecondaryAttack
-    void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
-    {
-        if( character.IsHEV )
-        {
-            if( weapon.m_iSecondaryAmmoType > 0 )
-            {
-                if( player.m_rgAmmo( weapon.m_iSecondaryAmmoType ) <= 0 )
-                {
-                    player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
-                }
-            }
-        }
-    }
+	// Pre call of SecondaryAttack
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	{
+		if( character.IsHEV )
+		{
+			if( weapon.m_iSecondaryAmmoType > 0 )
+			{
+				if( player.m_rgAmmo( weapon.m_iSecondaryAmmoType ) <= 0 )
+				{
+					player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+				}
+			}
+		}
+	}
 
-    // Pre call of TertiaryAttack
-    void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
-    {
-    }
+	// Pre call of TertiaryAttack
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	{
+	}
 
-    // PlayerThink call after Weapon's deploy and attack methods of this class has been called
-    void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
-    {
-        // 5.27 doesn't force pev->body through SendWeaponAnim so we do this hack in the meanwhile
-        if( gpGameVersion == 526 && !this.IsCustomWeapon() )
-        {
-            dictionary@ data = player.GetUserData();
+	// PlayerThink call after Weapon's deploy and attack methods of this class has been called
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	{
+		// 5.27 doesn't force pev->body through SendWeaponAnim so we do this hack in the meanwhile
+		if( gpGameVersion == 526 && !this.IsCustomWeapon() )
+		{
+			dictionary@ data = player.GetUserData();
 
-            int sequence;
+			int sequence;
 
-            if( !data.get( "526_weaponsequence", sequence ) )
-                sequence = -1;
+			if( !data.get( "526_weaponsequence", sequence ) )
+				sequence = -1;
 
-            if( sequence != player.pev.weaponanim )
-            {
-                data[ "526_weaponsequence" ] = player.pev.weaponanim;
-                weapon.pev.body = this.WeaponBody( player, weapon, character );
-                weapon.SendWeaponAnim( player.pev.weaponanim, 0, weapon.pev.body );
-            }
-            else if( weapon.m_flTimeWeaponIdle <= g_Engine.time )
-            {
-                data[ "526_weaponsequence" ] = -1;
-            }
-        }
-    }
+			if( sequence != player.pev.weaponanim )
+			{
+				data[ "526_weaponsequence" ] = player.pev.weaponanim;
+				weapon.pev.body = this.WeaponBody( player, weapon, character );
+				weapon.SendWeaponAnim( player.pev.weaponanim, 0, weapon.pev.body );
+			}
+			else if( weapon.m_flTimeWeaponIdle <= g_Engine.time )
+			{
+				data[ "526_weaponsequence" ] = -1;
+			}
+		}
+	}
 }

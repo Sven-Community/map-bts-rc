@@ -17,137 +17,137 @@
 
 final class ASWeaponGlockConfig : ASWeaponConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_glock";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_glock";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_9mmhandgun.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_9mmhandgun.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_9mmhandgun.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_9mmhandgun.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_9mmhandgun.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_9mmhandgun.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "onehanded";
-    }
+	const string& get_animation_extension() override
+	{
+		return "onehanded";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "9mm";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "9mm";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_9mmclip";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_9mmclip";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponGlockAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponGlockAnim::Draw;
+	}
 
-    const uint8 get_hands_group() override
-    {
-        return 2;
-    }
+	const uint8 get_hands_group() override
+	{
+		return 2;
+	}
 }
 
 ASWeaponGlockConfig gpWeaponGlockConfig;
 
 enum WeaponGlockAnim
 {
-    Idle1 = 0,
-    Idle2,
-    Idle3,
-    Shoot,
-    ShootEmpty,
-    ReloadEmpty,
-    Reload,
-    Draw,
-    Holster,
-    AddSilencer
+	Idle1 = 0,
+	Idle2,
+	Idle3,
+	Shoot,
+	ShootEmpty,
+	ReloadEmpty,
+	Reload,
+	Draw,
+	Holster,
+	AddSilencer
 };
 
 class weapon_bts_glock : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponGlockConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponGlockConfig;
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+	}
 
-    float Idle() override
-    {
-        switch( Math.RandomLong( 0, 3 ) )
-        {
-            case 0:
-                PlayAnim( WeaponGlockAnim::Idle1 );
-                break;
-            case 1:
-                PlayAnim( WeaponGlockAnim::Idle2 );
-                break;
-            default:
-                PlayAnim( WeaponGlockAnim::Idle3 );
-                break;
-        }
-        return Math.RandomFloat( 6.0f, 8.0f );
-    }
+	float Idle() override
+	{
+		switch( Math.RandomLong( 0, 3 ) )
+		{
+			case 0:
+				PlayAnim( WeaponGlockAnim::Idle1 );
+				break;
+			case 1:
+				PlayAnim( WeaponGlockAnim::Idle2 );
+				break;
+			default:
+				PlayAnim( WeaponGlockAnim::Idle3 );
+				break;
+		}
+		return Math.RandomFloat( 6.0f, 8.0f );
+	}
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        switch( type )
-        {
-            case AttackType::Tertiary:
-                return;
-        }
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		switch( type )
+		{
+			case AttackType::Tertiary:
+				return;
+		}
 
-        if( type == AttackType::Primary )
-        {
-            // Wait for player to press attack key
-            if( ( player.m_afButtonPressed & IN_ATTACK ) == 0 )
-            {
-                return;
-            }
-        }
+		if( type == AttackType::Primary )
+		{
+			// Wait for player to press attack key
+			if( ( player.m_afButtonPressed & IN_ATTACK ) == 0 )
+			{
+				return;
+			}
+		}
 
-        bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		bool isTrainedPersonal = util::IsTrainedPersonal( player );
 
-        this.SetCooldown( isTrainedPersonal, type );
+		this.SetCooldown( isTrainedPersonal, type );
 
-        if( self.m_iClip <= 0 )
-            return;
+		if( self.m_iClip <= 0 )
+			return;
 
-        // Glock shoots on primary AND secondary attack (secondary is faster but less accurate)
-        float cone = weapons::Accuracy( player, ( type == AttackType::Primary ) ?
-            gpWeaponGlockConfig.primary_accuracy : gpWeaponGlockConfig.secondary_accuracy, isTrainedPersonal );
-        uint8 anim = self.m_iClip > 1 ? WeaponGlockAnim::Shoot : WeaponGlockAnim::ShootEmpty;
+		// Glock shoots on primary AND secondary attack (secondary is faster but less accurate)
+		float cone = weapons::Accuracy( player, ( type == AttackType::Primary ) ?
+			gpWeaponGlockConfig.primary_accuracy : gpWeaponGlockConfig.secondary_accuracy, isTrainedPersonal );
+		uint8 anim = self.m_iClip > 1 ? WeaponGlockAnim::Shoot : WeaponGlockAnim::ShootEmpty;
 
-        bullet.Weapon( this )
-            .Accuracy( cone )
-            .Damage( gpWeaponGlockConfig.primary_damage )
-            .Sound( "bts_rc/weapons/glock_fire1.wav", Math.RandomFloat( 0.92f, 1.0f ) )
-            .Shell( models::shell )
-            .Animation( anim )
-        .Fire();
+		bullet.Weapon( this )
+			.Accuracy( cone )
+			.Damage( gpWeaponGlockConfig.primary_damage )
+			.Sound( "bts_rc/weapons/glock_fire1.wav", Math.RandomFloat( 0.92f, 1.0f ) )
+			.Shell( models::shell )
+			.Animation( anim )
+		.Fire();
 
-        if( type != AttackType::Secondary )
-        {
-            self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
-        }
-    }
+		if( type != AttackType::Secondary )
+		{
+			self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
+		}
+	}
 }

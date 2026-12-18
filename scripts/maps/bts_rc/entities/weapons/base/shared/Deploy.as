@@ -17,22 +17,22 @@
 
 namespace weapons
 {
-    bool Deploy( CBasePlayerWeapon@ weapon, CBasePlayer@ player, ASWeaponConfig@ config )
-    {
-        if( weapon is null || player is null || config is null )
-            return false;
+	bool Deploy( CBasePlayerWeapon@ weapon, CBasePlayer@ player, ASWeaponConfig@ config )
+	{
+		if( weapon is null || player is null || config is null )
+			return false;
 
-        player.pev.viewmodel = config.view_model;
-        player.pev.weaponmodel = config.player_model;
+		player.pev.viewmodel = config.view_model;
+		player.pev.weaponmodel = config.player_model;
 
-        player.set_m_szAnimExtension( config.animation_extension );
+		player.set_m_szAnimExtension( config.animation_extension );
 
-        weapon.SendWeaponAnim( config.animation_draw, 0, config.WeaponBody( player, weapon, GetCharacter(player) ) );
+		weapon.SendWeaponAnim( config.animation_draw, 0, config.WeaponBody( player, weapon, GetCharacter(player) ) );
 
-        SetCooldown( weapon, player, config.deploy_time );
+		SetCooldown( weapon, player, config.deploy_time );
 
-        player.SetAnimation( PLAYER_ANIM::PLAYER_DEPLOY );
+		player.SetAnimation( PLAYER_ANIM::PLAYER_DEPLOY );
 
-        return true;
-    }
+		return true;
+	}
 }

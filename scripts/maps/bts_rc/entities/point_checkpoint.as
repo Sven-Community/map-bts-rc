@@ -19,164 +19,164 @@ const bool Reg_point_checkpoint = CustomEntity( "point_checkpoint", true ); // d
 
 final class point_checkpoint : ScriptBaseAnimating
 {
-    uint m_state = 0;
-    CSprite@ m_sprite;
-    int m_iNextPlayerToRevive = 1;
+	uint m_state = 0;
+	CSprite@ m_sprite;
+	int m_iNextPlayerToRevive = 1;
 
-    // When we started a respawn
-    float m_flRespawnStartTime;
+	// When we started a respawn
+	float m_flRespawnStartTime;
 
-    void Spawn()
-    {
-        self.pev.movetype = MOVETYPE_NONE;
-        self.pev.solid = SOLID_TRIGGER;
+	void Spawn()
+	{
+		self.pev.movetype = MOVETYPE_NONE;
+		self.pev.solid = SOLID_TRIGGER;
 
-        self.pev.framerate = 1.0f;
+		self.pev.framerate = 1.0f;
 
-        g_EntityFuncs.SetModel( self, "models/bts_rc/furniture/lambda.mdl" );
+		g_EntityFuncs.SetModel( self, "models/bts_rc/furniture/lambda.mdl" );
 
-        g_EntityFuncs.SetOrigin( self, self.pev.origin );
+		g_EntityFuncs.SetOrigin( self, self.pev.origin );
 
-        g_EntityFuncs.SetSize( self.pev, Vector( -50, -50, -30 ), Vector( 50, 50, 30 ) );
+		g_EntityFuncs.SetSize( self.pev, Vector( -50, -50, -30 ), Vector( 50, 50, 30 ) );
 
-        self.pev.sequence = 0;
-        self.pev.frame = 0;
-        self.ResetSequenceInfo();
+		self.pev.sequence = 0;
+		self.pev.frame = 0;
+		self.ResetSequenceInfo();
 
-        SetThink( ThinkFunction( this.CheckpointThink ) );
-        self.pev.nextthink = g_Engine.time + 0.1f;
-    }
+		SetThink( ThinkFunction( this.CheckpointThink ) );
+		self.pev.nextthink = g_Engine.time + 0.1f;
+	}
 
-    void Touch( CBaseEntity@ pOther )
-    {
-        if( !pOther.IsPlayer() || self.pev.solid == SOLID_NOT )
-            return;
+	void Touch( CBaseEntity@ pOther )
+	{
+		if( !pOther.IsPlayer() || self.pev.solid == SOLID_NOT )
+			return;
 
-        CBasePlayer@ player;
+		CBasePlayer@ player;
 
-        while( Player::MultiTouch( self, player ) )
-        {
-            g_PlayerFuncs.PrintKeyBindingString( player, "Press the USE key +use to activate\n" );
+		while( Player::MultiTouch( self, player ) )
+		{
+			g_PlayerFuncs.PrintKeyBindingString( player, "Press the USE key +use to activate\n" );
 
-            if( ( player.pev.button & IN_USE ) != 0 )
-            {
-                self.pev.solid = SOLID_NOT;
+			if( ( player.pev.button & IN_USE ) != 0 )
+			{
+				self.pev.solid = SOLID_NOT;
 
-                string message;
-                snprintf( message, "%1 %2: Reached a checkpoint.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ) );
-                ChatColor::SayAll( player, ChatColor::Color::Yellow, message );
+				string message;
+				snprintf( message, "%1 %2: Reached a checkpoint.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ) );
+				ChatColor::SayAll( player, ChatColor::Color::Yellow, message );
 
-                g_SoundSystem.EmitSound( self.edict(), CHAN_STATIC, "bts_rc/music/bts_rc_checkpoint.ogg", 1.0f, ATTN_NONE );
+				g_SoundSystem.EmitSound( self.edict(), CHAN_STATIC, "bts_rc/music/bts_rc_checkpoint.ogg", 1.0f, ATTN_NONE );
 
-                self.pev.rendermode = kRenderTransTexture;
-                self.pev.renderamt = 255;
+				self.pev.rendermode = kRenderTransTexture;
+				self.pev.renderamt = 255;
 
-                this.m_state++;
+				this.m_state++;
 
-                g_EntityFuncs.FireTargets( string( self.pev.target ), player, self, USE_TOGGLE );
-                Player::MultiTouchReset();
-                break;
-            }
-        }
-    }
+				g_EntityFuncs.FireTargets( string( self.pev.target ), player, self, USE_TOGGLE );
+				Player::MultiTouchReset();
+				break;
+			}
+		}
+	}
 
-    void CheckpointThink()
-    {
-        self.pev.nextthink = g_Engine.time + 0.1;
+	void CheckpointThink()
+	{
+		self.pev.nextthink = g_Engine.time + 0.1;
 
-        switch( this.m_state )
-        {
-            case 0:
-            {
-                self.StudioFrameAdvance();
-                break;
-            }
-            case 1:
-            {
-                if( self.pev.renderamt > 0 )
-                {
-                    self.StudioFrameAdvance();
+		switch( this.m_state )
+		{
+			case 0:
+			{
+				self.StudioFrameAdvance();
+				break;
+			}
+			case 1:
+			{
+				if( self.pev.renderamt > 0 )
+				{
+					self.StudioFrameAdvance();
 
-                    self.pev.renderamt -= 30;
+					self.pev.renderamt -= 30;
 
-                    if( self.pev.renderamt < 0 )
-                        self.pev.renderamt = 0;
+					if( self.pev.renderamt < 0 )
+						self.pev.renderamt = 0;
 
-                    break;
-                }
+					break;
+				}
 
-                this.m_state++;
-                self.pev.nextthink = g_Engine.time + 3.0f;
-                m_flRespawnStartTime = g_Engine.time;
-                self.pev.effects |= EF_NODRAW;
-                break;
-            }
-            case 2:
-            {
-                g_SoundSystem.EmitSound( self.edict(), CHAN_STATIC, "debris/beamstart7.wav", 1.0f, ATTN_NORM );
-                @m_sprite = g_EntityFuncs.CreateSprite( "sprites/exit1.spr", self.pev.origin, true, 10 );
-                m_sprite.TurnOn();
-                m_sprite.pev.rendermode = kRenderTransAdd;
-                m_sprite.pev.renderamt = 128;
-                this.m_state++;
-                break;
-            }
-            case 3:
-            {
-                CBasePlayer@ player;
+				this.m_state++;
+				self.pev.nextthink = g_Engine.time + 3.0f;
+				m_flRespawnStartTime = g_Engine.time;
+				self.pev.effects |= EF_NODRAW;
+				break;
+			}
+			case 2:
+			{
+				g_SoundSystem.EmitSound( self.edict(), CHAN_STATIC, "debris/beamstart7.wav", 1.0f, ATTN_NORM );
+				@m_sprite = g_EntityFuncs.CreateSprite( "sprites/exit1.spr", self.pev.origin, true, 10 );
+				m_sprite.TurnOn();
+				m_sprite.pev.rendermode = kRenderTransAdd;
+				m_sprite.pev.renderamt = 128;
+				this.m_state++;
+				break;
+			}
+			case 3:
+			{
+				CBasePlayer@ player;
 
-                for( ; m_iNextPlayerToRevive <= g_Engine.maxClients; ++m_iNextPlayerToRevive )
-                {
-                    @player = g_PlayerFuncs.FindPlayerByIndex( m_iNextPlayerToRevive );
+				for( ; m_iNextPlayerToRevive <= g_Engine.maxClients; ++m_iNextPlayerToRevive )
+				{
+					@player = g_PlayerFuncs.FindPlayerByIndex( m_iNextPlayerToRevive );
 
-                    // Only respawn if the player died before this checkpoint was activated
-                    // Prevents exploitation
-                    if( player !is null && !player.IsAlive() && player.m_fDeadTime < m_flRespawnStartTime )
-                    {
-                        // Revive player and move to this checkpoint
-                        player.GetObserver().RemoveDeadBody();
-                        player.SetOrigin( self.pev.origin );
-                        player.Revive(); // -TODO Pass self here if 5.27 brings it.
+					// Only respawn if the player died before this checkpoint was activated
+					// Prevents exploitation
+					if( player !is null && !player.IsAlive() && player.m_fDeadTime < m_flRespawnStartTime )
+					{
+						// Revive player and move to this checkpoint
+						player.GetObserver().RemoveDeadBody();
+						player.SetOrigin( self.pev.origin );
+						player.Revive(); // -TODO Pass self here if 5.27 brings it.
 
-                        if( util::GetClass(player) == Classification::Unset )
-                            SetRandomClass( player, { Classification::Security, Classification::Scientist, Classification::Maintenance, Classification::Operative } );
+						if( util::GetClass(player) == Classification::Unset )
+							SetRandomClass( player, { Classification::Security, Classification::Scientist, Classification::Maintenance, Classification::Operative } );
 
-                        // Congratulations, and celebrations, YOU'RE ALIVE!
-                        g_SoundSystem.EmitSound( player.edict(), CHAN_ITEM, "debris/beamstart4.wav", 1.0f, ATTN_NORM );
+						// Congratulations, and celebrations, YOU'RE ALIVE!
+						g_SoundSystem.EmitSound( player.edict(), CHAN_ITEM, "debris/beamstart4.wav", 1.0f, ATTN_NORM );
 
-                        ++m_iNextPlayerToRevive; // Make sure to increment this to avoid unneeded loop
-                        break;
-                    }
-                }
+						++m_iNextPlayerToRevive; // Make sure to increment this to avoid unneeded loop
+						break;
+					}
+				}
 
-                // All players have been checked, close portal after 5 seconds.
-                if( m_iNextPlayerToRevive > g_Engine.maxClients )
-                {
-                    this.m_state++;
-                    self.pev.nextthink = g_Engine.time + 5.0f;
-                }
-                // Another player could require reviving
-                else
-                {
-                    // Longer intervals while less players. range of 0.3 for 32 players, 4.8 for 2 players
-                    self.pev.nextthink = g_Engine.time + ( 9.6f / float( g_PlayerFuncs.GetNumPlayers() ) );
-                }
-                break;
-            }
-            case 4:
-            {
-                this.m_state++;
-                g_SoundSystem.EmitSound( self.edict(), CHAN_STATIC, "ambience/port_suckout1.wav", 1.0f, ATTN_NORM );
-                self.pev.nextthink = g_Engine.time + 3.0f;
-                break;
-            }
-            case 5:
-            {
-                g_EntityFuncs.Remove( m_sprite );
-                SetThink( null );
-                self.pev.flags |= FL_KILLME;
-                break;
-            }
-        }
-    }
+				// All players have been checked, close portal after 5 seconds.
+				if( m_iNextPlayerToRevive > g_Engine.maxClients )
+				{
+					this.m_state++;
+					self.pev.nextthink = g_Engine.time + 5.0f;
+				}
+				// Another player could require reviving
+				else
+				{
+					// Longer intervals while less players. range of 0.3 for 32 players, 4.8 for 2 players
+					self.pev.nextthink = g_Engine.time + ( 9.6f / float( g_PlayerFuncs.GetNumPlayers() ) );
+				}
+				break;
+			}
+			case 4:
+			{
+				this.m_state++;
+				g_SoundSystem.EmitSound( self.edict(), CHAN_STATIC, "ambience/port_suckout1.wav", 1.0f, ATTN_NORM );
+				self.pev.nextthink = g_Engine.time + 3.0f;
+				break;
+			}
+			case 5:
+			{
+				g_EntityFuncs.Remove( m_sprite );
+				SetThink( null );
+				self.pev.flags |= FL_KILLME;
+				break;
+			}
+		}
+	}
 }

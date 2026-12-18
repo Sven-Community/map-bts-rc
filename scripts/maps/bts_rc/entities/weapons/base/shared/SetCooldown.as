@@ -17,30 +17,30 @@
 
 namespace weapons
 {
-    // Set weapon cooldown, returns an absolute value with g_Engine.time added
-    float SetCooldown( CBasePlayerWeapon@ weapon, CBasePlayer@ player, float cooldown = 1.0f )
-    {
-        float gCooldown = g_Engine.time + cooldown;
+	// Set weapon cooldown, returns an absolute value with g_Engine.time added
+	float SetCooldown( CBasePlayerWeapon@ weapon, CBasePlayer@ player, float cooldown = 1.0f )
+	{
+		float gCooldown = g_Engine.time + cooldown;
 
-        player.m_flNextAttack = cooldown;
+		player.m_flNextAttack = cooldown;
 
-        weapon.m_flNextPrimaryAttack =
-        weapon.m_flNextSecondaryAttack =
-        weapon.m_flNextTertiaryAttack = gCooldown;
+		weapon.m_flNextPrimaryAttack =
+		weapon.m_flNextSecondaryAttack =
+		weapon.m_flNextTertiaryAttack = gCooldown;
 
-        if( weapon.m_flTimeWeaponIdle < gCooldown )
-            weapon.m_flTimeWeaponIdle = gCooldown;
+		if( weapon.m_flTimeWeaponIdle < gCooldown )
+			weapon.m_flTimeWeaponIdle = gCooldown;
 
-        return gCooldown;
-    }
+		return gCooldown;
+	}
 
-    float SetCooldown( CBasePlayerWeapon@ weapon, CBasePlayer@ player, AttackType type, ASWeaponConfig@ config, bool is_trained_personal )
-    {
-        return weapons::SetCooldown( weapon, player, config.GetCooldown( is_trained_personal, type ) );
-    }
+	float SetCooldown( CBasePlayerWeapon@ weapon, CBasePlayer@ player, AttackType type, ASWeaponConfig@ config, bool is_trained_personal )
+	{
+		return weapons::SetCooldown( weapon, player, config.GetCooldown( is_trained_personal, type ) );
+	}
 
-    float SetCooldown( CBasePlayerWeapon@ weapon, CBasePlayer@ player, AttackType type, ASWeaponConfig@ config )
-    {
-        return weapons::SetCooldown( weapon, player, config.GetCooldown( util::IsTrainedPersonal( player ), type ) );
-    }
+	float SetCooldown( CBasePlayerWeapon@ weapon, CBasePlayer@ player, AttackType type, ASWeaponConfig@ config )
+	{
+		return weapons::SetCooldown( weapon, player, config.GetCooldown( util::IsTrainedPersonal( player ), type ) );
+	}
 }

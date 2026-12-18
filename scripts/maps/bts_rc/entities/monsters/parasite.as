@@ -17,190 +17,190 @@
 
 array<string> ASPurpleBloodSprites =
 {
-    "sprites/bts_rc/zombie_parasite_blood_1.spr",
-    "sprites/bts_rc/zombie_parasite_blood_2.spr",
-    "sprites/bts_rc/zombie_parasite_blood_3.spr"
+	"sprites/bts_rc/zombie_parasite_blood_1.spr",
+	"sprites/bts_rc/zombie_parasite_blood_2.spr",
+	"sprites/bts_rc/zombie_parasite_blood_3.spr"
 };
 
 /*
-    Original Author: Nero
-    Rewrited by Mikk155 11/12/2026
+	Original Author: Nero
+	Rewrited by Mikk155 11/12/2026
 */
 
 final class ASParasite : IConfigurable, EntityOverriden
 {
-    const string GetSchema() const override
-    {
-        return """{
-            "type": "object",
-            "unevaluatedProperties": true,
-            "title": "Parasited NPC",
-            "description": "Controls the parasited npc templates."
-        }""";
-    }
+	const string GetSchema() const override
+	{
+		return """{
+			"type": "object",
+			"unevaluatedProperties": true,
+			"title": "Parasited NPC",
+			"description": "Controls the parasited npc templates."
+		}""";
+	}
 
-    const string& GetName() const override
-    {
-        return "parasite";
-    }
+	const string& GetName() const override
+	{
+		return "parasite";
+	}
 
-    dictionary templates;
-    int m_iPoisonSprite;
+	dictionary templates;
+	int m_iPoisonSprite;
 
-    bool Register( meta_api::json::v2::json@ config ) override
-    {
-        if( !g_MapConfig.MapLoading )
-        {
-            return true;
-        }
+	bool Register( meta_api::json::v2::json@ config ) override
+	{
+		if( !g_MapConfig.MapLoading )
+		{
+			return true;
+		}
 
-        this.m_iPoisonSprite = g_Game.PrecacheModel( "sprites/bts_rc/zombie_parasite_explode.spr" );
+		this.m_iPoisonSprite = g_Game.PrecacheModel( "sprites/bts_rc/zombie_parasite_explode.spr" );
 
-        CustomKeyValues::Register( "$i_parasite" );
-        EntityOverriden::Register( this );
+		CustomKeyValues::Register( "$i_parasite" );
+		EntityOverriden::Register( this );
 
-        const array<string>@ keys = config.Keys;
-        const uint length = config.Length();
+		const array<string>@ keys = config.Keys;
+		const uint length = config.Length();
 
-        for( uint ui = 0; ui < length; ui++ )
-        {
-            string key = keys[ui];
-            dictionary@ obj = {};
-            meta_api::json::v2::fmt::ToStringDictionary( config[key], obj, false, false );
-            obj[ "classname" ] = key;
-            @this.templates[ key ] = obj;
+		for( uint ui = 0; ui < length; ui++ )
+		{
+			string key = keys[ui];
+			dictionary@ obj = {};
+			meta_api::json::v2::fmt::ToStringDictionary( config[key], obj, false, false );
+			obj[ "classname" ] = key;
+			@this.templates[ key ] = obj;
 
-            if( !Entity::Precache( obj ) && g_Logger.get() !is null && g_Logger.get().error.active )
-                g_Logger.get().error( "Could not precache parasite object at {} with classname {}", { ui, string( obj[ "classname" ] ) } );
-        }
+			if( !Entity::Precache( obj ) && g_Logger.get() !is null && g_Logger.get().error.active )
+				g_Logger.get().error( "Could not precache parasite object at {} with classname {}", { ui, string( obj[ "classname" ] ) } );
+		}
 
-        return true;
-    }
+		return true;
+	}
 
-    bool AddEntity( CBaseEntity@ entity, CBaseMonster@ monster ) override
-    {
-        if( entity.GetCustomKeyvalues().GetKeyvalue( "$i_parasite" ).GetInteger() != 1 )
-        {
-            return false;
-        }
+	bool AddEntity( CBaseEntity@ entity, CBaseMonster@ monster ) override
+	{
+		if( entity.GetCustomKeyvalues().GetKeyvalue( "$i_parasite" ).GetInteger() != 1 )
+		{
+			return false;
+		}
 
-        const string classname = entity.GetClassname();
-        dictionary@ keyvalues;
+		const string classname = entity.GetClassname();
+		dictionary@ keyvalues;
 
-        if( !this.templates.get( classname, @keyvalues ) || keyvalues is null )
-        {
-            return false;
-        }
+		if( !this.templates.get( classname, @keyvalues ) || keyvalues is null )
+		{
+			return false;
+		}
 
-        edict_t@ edict = entity.edict();
+		edict_t@ edict = entity.edict();
 
-        const array<string>@ keys = keyvalues.getKeys();
-        const uint length = keys.length();
+		const array<string>@ keys = keyvalues.getKeys();
+		const uint length = keys.length();
 
-        for( uint ui = 0; ui < length; ui++ )
-        {
-            string key = keys[ui];
-            string value = string( keyvalues[ key ] );
-            g_EntityFuncs.DispatchKeyValue( edict, key, value );
-        }
+		for( uint ui = 0; ui < length; ui++ )
+		{
+			string key = keys[ui];
+			string value = string( keyvalues[ key ] );
+			g_EntityFuncs.DispatchKeyValue( edict, key, value );
+		}
 
-        g_EntityFuncs.DispatchSpawn( edict );
+		g_EntityFuncs.DispatchSpawn( edict );
 
-        dictionary@ data = entity.GetUserData();
-        @data[ "blood_sprites" ] = ASPurpleBloodSprites;
+		dictionary@ data = entity.GetUserData();
+		@data[ "blood_sprites" ] = ASPurpleBloodSprites;
 
-        return EntityOverriden::AddEntity( entity, monster );
-    }
+		return EntityOverriden::AddEntity( entity, monster );
+	}
 
-    private bool lock_cloud = false;
+	private bool lock_cloud = false;
 
-    uint TakeDamage( uint index, CBaseMonster@ monster, DamageInfo@ info ) override
-    {
-        // Ignore poison cloud damages.
-        if( this.lock_cloud )
-        {
-            info.flDamage = 0;
-        }
+	uint TakeDamage( uint index, CBaseMonster@ monster, DamageInfo@ info ) override
+	{
+		// Ignore poison cloud damages.
+		if( this.lock_cloud )
+		{
+			info.flDamage = 0;
+		}
 
-        return EntityOverridenAction::None;
-    }
+		return EntityOverridenAction::None;
+	}
 
-    uint DealsDamage( uint index, CBaseMonster@ monster, DamageInfo@ info ) override
-    {
-        CBaseEntity@ victim = info.pVictim;
+	uint DealsDamage( uint index, CBaseMonster@ monster, DamageInfo@ info ) override
+	{
+		CBaseEntity@ victim = info.pVictim;
 
-        if( victim !is null )
-        {
-            info.bitsDamageType = DMG::DMG_SLASH;
+		if( victim !is null )
+		{
+			info.bitsDamageType = DMG::DMG_SLASH;
 
-            int damage = int( victim.pev.health - 1 );
-            info.flDamage = damage;
+			int damage = int( victim.pev.health - 1 );
+			info.flDamage = damage;
 
-            CBasePlayer@ player;
+			CBasePlayer@ player;
 
-            if( victim.IsPlayer() && ( @player = cast<CBasePlayer@>( victim ) ) !is null )
-            {
-                info.bitsDamageType |= DMG::DMG_DROWN;
+			if( victim.IsPlayer() && ( @player = cast<CBasePlayer@>( victim ) ) !is null )
+			{
+				info.bitsDamageType |= DMG::DMG_DROWN;
 
-                if( damage > player.m_iDrownDmg )
-                {
-                    player.m_iDrownDmg = damage;
-                    player.m_iDrownRestored = 0;
-                }
-            }
-        }
+				if( damage > player.m_iDrownDmg )
+				{
+					player.m_iDrownDmg = damage;
+					player.m_iDrownRestored = 0;
+				}
+			}
+		}
 
-        return EntityOverridenAction::None;
-    }
+		return EntityOverridenAction::None;
+	}
 
-    void PoisonCloud( Vector&in position, Handle&in handle, float expire )
-    {
-        if( g_Engine.time >= expire )
-        {
-            return;
-        }
+	void PoisonCloud( Vector&in position, Handle&in handle, float expire )
+	{
+		if( g_Engine.time >= expire )
+		{
+			return;
+		}
 
-        CBaseEntity@ cloudEntity = handle.toEntity;
+		CBaseEntity@ cloudEntity = handle.toEntity;
 
-        if( cloudEntity is null )
-        {
-            return;
-        }
+		if( cloudEntity is null )
+		{
+			return;
+		}
 
-        auto ckv = cloudEntity.GetCustomKeyvalues();
+		auto ckv = cloudEntity.GetCustomKeyvalues();
 
-        float frequency = ckv.GetKeyvalue( "$f_cloud_frequency" ).GetFloat();
-        float damage = ckv.GetKeyvalue( "$f_cloud_damage" ).GetFloat();
-        float radius = ckv.GetKeyvalue( "$i_cloud_radius" ).GetFloat();
+		float frequency = ckv.GetKeyvalue( "$f_cloud_frequency" ).GetFloat();
+		float damage = ckv.GetKeyvalue( "$f_cloud_damage" ).GetFloat();
+		float radius = ckv.GetKeyvalue( "$i_cloud_radius" ).GetFloat();
 
-        this.lock_cloud = true;
-        g_WeaponFuncs.RadiusDamage( position, cloudEntity.pev, cloudEntity.pev, damage, radius, CLASS_MACHINE, DMG_POISON | DMG_NEVERGIB );
-        this.lock_cloud = false;
+		this.lock_cloud = true;
+		g_WeaponFuncs.RadiusDamage( position, cloudEntity.pev, cloudEntity.pev, damage, radius, CLASS_MACHINE, DMG_POISON | DMG_NEVERGIB );
+		this.lock_cloud = false;
 
-        g_Scheduler.SetTimeout( @this, "PoisonCloud", frequency, position, handle, expire );
-    }
+		g_Scheduler.SetTimeout( @this, "PoisonCloud", frequency, position, handle, expire );
+	}
 
-    uint Killed( uint index, CBaseMonster@ monster, CBaseEntity@ attacker, bool gibbed ) override
-    {
-        auto ckv = monster.GetCustomKeyvalues();
-        float duration = ckv.GetKeyvalue( "$f_cloud_duration" ).GetFloat();
-        int radius = int( ckv.GetKeyvalue( "$i_cloud_radius" ).GetFloat() );
-        int particles = int( ckv.GetKeyvalue( "$i_cloud_particles" ).GetFloat() );
+	uint Killed( uint index, CBaseMonster@ monster, CBaseEntity@ attacker, bool gibbed ) override
+	{
+		auto ckv = monster.GetCustomKeyvalues();
+		float duration = ckv.GetKeyvalue( "$f_cloud_duration" ).GetFloat();
+		int radius = int( ckv.GetKeyvalue( "$i_cloud_radius" ).GetFloat() );
+		int particles = int( ckv.GetKeyvalue( "$i_cloud_particles" ).GetFloat() );
 
-        NetworkMessage m( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, monster.pev.origin );
-            m.WriteByte( TE_FIREFIELD );
-            m.WriteCoord( monster.pev.origin.x );
-            m.WriteCoord( monster.pev.origin.y );
-            m.WriteCoord( monster.pev.origin.z );
-            m.WriteShort( radius );
-            m.WriteShort( this.m_iPoisonSprite );
-            m.WriteByte( particles );
-            m.WriteByte( ( TEFIRE_FLAG_ALLFLOAT | TEFIRE_FLAG_ADDITIVE ) );
-            m.WriteByte( int( duration * 10 ) );
-        m.End();
+		NetworkMessage m( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, monster.pev.origin );
+			m.WriteByte( TE_FIREFIELD );
+			m.WriteCoord( monster.pev.origin.x );
+			m.WriteCoord( monster.pev.origin.y );
+			m.WriteCoord( monster.pev.origin.z );
+			m.WriteShort( radius );
+			m.WriteShort( this.m_iPoisonSprite );
+			m.WriteByte( particles );
+			m.WriteByte( ( TEFIRE_FLAG_ALLFLOAT | TEFIRE_FLAG_ADDITIVE ) );
+			m.WriteByte( int( duration * 10 ) );
+		m.End();
 
-        this.PoisonCloud( monster.pev.origin, Handle( monster ), g_Engine.time + duration );
+		this.PoisonCloud( monster.pev.origin, Handle( monster ), g_Engine.time + duration );
 
-        return EntityOverridenAction::Remove;
-    }
+		return EntityOverridenAction::Remove;
+	}
 }

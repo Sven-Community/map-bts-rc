@@ -90,7 +90,7 @@ All AngelScript scripts should match the formatting conventions enforced by the 
    ```
 
 2. **Spaces and Indentation**
-   - Use **4 spaces** for indentation. Do not use tabs. i hate it. install the recommended extension (``redlin.remove-tabs-on-save``) if needed.
+   - Use tabs for indentation. Don't combine normal spaces. Run the tool [indentfix.py](src/tools/indentfix.py) if needed.
    - Insert spaces inside parentheses for function parameters, conditionals, and casts:
      - `if( player !is null )` (Correct)
      - `if (player !is null)` (Incorrect)

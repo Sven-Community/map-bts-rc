@@ -17,49 +17,49 @@
 
 namespace Hooks
 {
-    HookReturnCode MonsterTakeDamage( DamageInfo@ info )
-    {
-        util::Trace::Fix();
+	HookReturnCode MonsterTakeDamage( DamageInfo@ info )
+	{
+		util::Trace::Fix();
 
-        if( info.pVictim is null || info.pVictim.IsPlayer() )
-            return HOOK_CONTINUE;
+		if( info.pVictim is null || info.pVictim.IsPlayer() )
+			return HOOK_CONTINUE;
 
-        CBaseMonster@ victim = cast<CBaseMonster@>( info.pVictim );
+		CBaseMonster@ victim = cast<CBaseMonster@>( info.pVictim );
 
-        if( victim is null )
-            return HOOK_CONTINUE;
+		if( victim is null )
+			return HOOK_CONTINUE;
 
-        env_flame::IgniteCheck( info );
+		env_flame::IgniteCheck( info );
 
-        uint length = EntityOverriden::gpEntityOverriden.length();
+		uint length = EntityOverriden::gpEntityOverriden.length();
 
-        for( uint ui = 0; ui < length; ui++ )
-        {
-            EntityOverriden@ overrider = EntityOverriden::gpEntityOverriden[ui];
+		for( uint ui = 0; ui < length; ui++ )
+		{
+			EntityOverriden@ overrider = EntityOverriden::gpEntityOverriden[ui];
 
-            int index;
+			int index;
 
-            if( overrider !is null && overrider.Find( victim, index, void ) )
-            {
-                if( overrider.CheckFlags( overrider.TakeDamage( index, victim, info ), index ) )
-                    break;
-            }
-        }
+			if( overrider !is null && overrider.Find( victim, index, void ) )
+			{
+				if( overrider.CheckFlags( overrider.TakeDamage( index, victim, info ), index ) )
+					break;
+			}
+		}
 
-        EntityOverriden::CallDealsDamage( info );
+		EntityOverriden::CallDealsDamage( info );
 
-        dictionary@ data = info.pVictim.GetUserData();
+		dictionary@ data = info.pVictim.GetUserData();
 
-        data[ "damage_taken" ] = int( info.flDamage );
+		data[ "damage_taken" ] = int( info.flDamage );
 
-        if( info.flDamage > 0 && victim.m_LastHitGroup == 1 )
-        {
-            if( gpZombieUncrab !is null && gpZombieUncrab.TrackHealth && gpZombieUncrab.IsValid( info.pVictim ) )
-            {
-                data["headcrab_damage"] = float( data["headcrab_damage"] ) + info.flDamage;
-            }
-        }
+		if( info.flDamage > 0 && victim.m_LastHitGroup == 1 )
+		{
+			if( gpZombieUncrab !is null && gpZombieUncrab.TrackHealth && gpZombieUncrab.IsValid( info.pVictim ) )
+			{
+				data["headcrab_damage"] = float( data["headcrab_damage"] ) + info.flDamage;
+			}
+		}
 
-        return HOOK_CONTINUE;
-    }
+		return HOOK_CONTINUE;
+	}
 }

@@ -17,52 +17,52 @@
 
 namespace Hooks
 {
-    HookReturnCode PlayerKilled( CBasePlayer@ player, CBaseEntity@ attacker, int gib )
-    {
-        if( player is null )
-            return HOOK_CONTINUE;
+	HookReturnCode PlayerKilled( CBasePlayer@ player, CBaseEntity@ attacker, int gib )
+	{
+		if( player is null )
+			return HOOK_CONTINUE;
 
-        Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
+		Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( handle !is null )
-        {
-            CBaseEntity@ handleEntity = handle.toEntity;
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-            if( handleEntity !is null )
-            {
-                handleEntity.pev.effects |= EF_NODRAW;
-            }
-        }
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
 
-        @handle = gpPlayerEntityListFlashlightSpots[ player ];
+		@handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( handle !is null )
-        {
-            CBaseEntity@ handleEntity = handle.toEntity;
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-            if( handleEntity !is null )
-            {
-                handleEntity.pev.effects |= EF_NODRAW;
-            }
-        }
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
 
-        auto character = GetCharacter(player);
+		auto character = GetCharacter(player);
 
-        if( character is null )
-            return HOOK_CONTINUE;
+		if( character is null )
+			return HOOK_CONTINUE;
 
-        if( gib != GIB_ALWAYS )
-        {
-            CVoices@ voices = character.Voices;
+		if( gib != GIB_ALWAYS )
+		{
+			CVoices@ voices = character.Voices;
 
-            if( voices !is null && voices.killed !is null )
-                voices.killed.PlaySound( player );
-        }
+			if( voices !is null && voices.killed !is null )
+				voices.killed.PlaySound( player );
+		}
 
-        dictionary@ data = player.GetUserData();
+		dictionary@ data = player.GetUserData();
 
-        data.delete( "antidote" );
+		data.delete( "antidote" );
 
-        return HOOK_CONTINUE;
-    }
+		return HOOK_CONTINUE;
+	}
 }

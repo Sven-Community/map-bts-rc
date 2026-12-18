@@ -17,81 +17,81 @@
 
 final class ASWeaponM16SDConfig : ASWeaponConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_m16sd";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_m16sd";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_m16sd.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_m16sd.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_m16sd.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_m16sd.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_m16a2sd.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_m16a2sd.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "m16";
-    }
+	const string& get_animation_extension() override
+	{
+		return "m16";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "556";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "556";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_556clip";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_556clip";
+	}
 
-    const string& get_secondary_ammo() override
-    {
-        return "ARgrenades";
-    }
+	const string& get_secondary_ammo() override
+	{
+		return "ARgrenades";
+	}
 
-    const string& get_secondary_ammoentity() override
-    {
-        return "ammo_ARgrenades";
-    }
+	const string& get_secondary_ammoentity() override
+	{
+		return "ammo_ARgrenades";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponM16Anim::Deploy;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponM16Anim::Deploy;
+	}
 
-    void Precache() override
-    {
-        g_SoundSystem.PrecacheSound( "weapons/glauncher.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/glauncher2.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/gl_reload.wav" );
-        ASWeaponConfig::Precache();
-    }
+	void Precache() override
+	{
+		g_SoundSystem.PrecacheSound( "weapons/glauncher.wav" );
+		g_SoundSystem.PrecacheSound( "weapons/glauncher2.wav" );
+		g_SoundSystem.PrecacheSound( "weapons/gl_reload.wav" );
+		ASWeaponConfig::Precache();
+	}
 
-    const uint8 get_hands_group() override
-    {
-        return 1;
-    }
+	const uint8 get_hands_group() override
+	{
+		return 1;
+	}
 }
 
 ASWeaponM16SDConfig gpWeaponM16SDConfig;
 
 class weapon_bts_m16sd : weapon_bts_m16_base // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponM16SDConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponM16SDConfig;
+	}
 
-    bool IsSilenced() override
-    {
-        return true;
-    }
+	bool IsSilenced() override
+	{
+		return true;
+	}
 }

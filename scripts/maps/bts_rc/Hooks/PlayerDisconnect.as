@@ -17,40 +17,40 @@
 
 namespace Hooks
 {
-    HookReturnCode PlayerDisconnect( CBasePlayer@ player )
-    {
-        if( player is null )
-            return HOOK_CONTINUE;
+	HookReturnCode PlayerDisconnect( CBasePlayer@ player )
+	{
+		if( player is null )
+			return HOOK_CONTINUE;
 
-        g_DataTracker.Delete( player );
+		g_DataTracker.Delete( player );
 
-        Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
+		Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( handle !is null )
-        {
-            CBaseEntity@ handleEntity = handle.toEntity;
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-            if( handleEntity !is null )
-            {
-                handleEntity.pev.effects |= EF_NODRAW;
-            }
-        }
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
 
-        @handle = gpPlayerEntityListFlashlightSpots[ player ];
+		@handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( handle !is null )
-        {
-            CBaseEntity@ handleEntity = handle.toEntity;
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-            if( handleEntity !is null )
-            {
-                handleEntity.pev.effects |= EF_NODRAW;
-            }
-        }
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
 
-        if( gpItemsConfig.item_tracking )
-            item_tracker::OnPlayerDisconnect( player );
+		if( gpItemsConfig.item_tracking )
+			item_tracker::OnPlayerDisconnect( player );
 
-        return HOOK_CONTINUE;
-    }
+		return HOOK_CONTINUE;
+	}
 }

@@ -17,155 +17,155 @@
 
 final class ASWeaponEagleConfig : ASWeaponLaserConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_eagle";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_eagle";
+	}
 
-    const string& get_laserdot() const override
-    {
-        return "sprites/mikk155/particles/laserdot.spr";
-    }
+	const string& get_laserdot() const override
+	{
+		return "sprites/mikk155/particles/laserdot.spr";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_desert_eagle.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_desert_eagle.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_desert_eagle.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_desert_eagle.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_desert_eagle.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_desert_eagle.mdl";
+	}
 
-    const string& get_player_model_laser() override
-    {
-        return "models/bts_rc/weapons/p_desert_eagle_laser.mdl";
-    }
+	const string& get_player_model_laser() override
+	{
+		return "models/bts_rc/weapons/p_desert_eagle_laser.mdl";
+	}
 
-    uint get_laser_animation() override
-    {
-        return WeaponEagleAnim::LaserToggle;
-    }
+	uint get_laser_animation() override
+	{
+		return WeaponEagleAnim::LaserToggle;
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "onehanded";
-    }
+	const string& get_animation_extension() override
+	{
+		return "onehanded";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "357";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "357";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_357";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_357";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponEagleAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponEagleAnim::Draw;
+	}
 
-    const uint8 get_hands_group() override
-    {
-        return 2;
-    }
+	const uint8 get_hands_group() override
+	{
+		return 2;
+	}
 }
 
 ASWeaponEagleConfig gpWeaponEagleConfig;
 
 enum WeaponEagleAnim
 {
-    Idle1 = 0,
-    Idle2,
-    Idle3,
-    Idle4,
-    Idle5,
-    Shoot,
-    ShootEmpty,
-    ReloadNoShot,
-    Reload,
-    Draw,
-    Holster,
-    LaserToggle
+	Idle1 = 0,
+	Idle2,
+	Idle3,
+	Idle4,
+	Idle5,
+	Shoot,
+	ShootEmpty,
+	ReloadNoShot,
+	Reload,
+	Draw,
+	Holster,
+	LaserToggle
 };
 
 class weapon_bts_eagle : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponEagleConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponEagleConfig;
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-        pev.scale = 1.2;
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+		pev.scale = 1.2;
+	}
 
-    float Idle() override
-    {
-        if( self.m_iClip <= 0 )
-        {
-            return 2.0f;
-        }
+	float Idle() override
+	{
+		if( self.m_iClip <= 0 )
+		{
+			return 2.0f;
+		}
 
-        // Laser active
-        if( self.pev.iuser1 != 0 )
-        {
-            PlayAnim( WeaponEagleAnim::Idle3 );
-            return 5.0f;
-        }
+		// Laser active
+		if( self.pev.iuser1 != 0 )
+		{
+			PlayAnim( WeaponEagleAnim::Idle3 );
+			return 5.0f;
+		}
 
-        switch( RandomUint(4) )
-        {
-            case 0:
-            {
-                PlayAnim( WeaponEagleAnim::Idle1 );
-                return 2.5f;
-            }
-            case 1:
-            {
-                PlayAnim( WeaponEagleAnim::Idle2 );
-                return 2.5f;
-            }
-            case 2:
-            {
-                PlayAnim( WeaponEagleAnim::Idle3 );
-                return 2.5f;
-            }
-            case 3:
-            {
-                PlayAnim( WeaponEagleAnim::Idle4 );
-                return 2.5f;
-            }
-            case 4:
-            default:
-            {
-                PlayAnim( WeaponEagleAnim::Idle5 );
-                return 2.0f;
-            }
-        }
-    }
+		switch( RandomUint(4) )
+		{
+			case 0:
+			{
+				PlayAnim( WeaponEagleAnim::Idle1 );
+				return 2.5f;
+			}
+			case 1:
+			{
+				PlayAnim( WeaponEagleAnim::Idle2 );
+				return 2.5f;
+			}
+			case 2:
+			{
+				PlayAnim( WeaponEagleAnim::Idle3 );
+				return 2.5f;
+			}
+			case 3:
+			{
+				PlayAnim( WeaponEagleAnim::Idle4 );
+				return 2.5f;
+			}
+			case 4:
+			default:
+			{
+				PlayAnim( WeaponEagleAnim::Idle5 );
+				return 2.0f;
+			}
+		}
+	}
 
-    void SecondaryAttack() override
-    {
-        auto player = this.owner;
-        gpWeaponEagleConfig.LaserToggle( util::IsTrainedPersonal( player ), AttackType::Secondary, self, player );
-    }
+	void SecondaryAttack() override
+	{
+		auto player = this.owner;
+		gpWeaponEagleConfig.LaserToggle( util::IsTrainedPersonal( player ), AttackType::Secondary, self, player );
+	}
 
-    void PrimaryAttack() override
-    {
-        bullet.Weapon( this )
-            .Sound( "weapons/desert_eagle_fire.wav" )
-            .Volume( Math.RandomFloat( 0.92f, 1.0f ) )
-            .Animation( self.m_iClip > 1 ? WeaponEagleAnim::Shoot : WeaponEagleAnim::ShootEmpty )
-        .Fire();
-    }
+	void PrimaryAttack() override
+	{
+		bullet.Weapon( this )
+			.Sound( "weapons/desert_eagle_fire.wav" )
+			.Volume( Math.RandomFloat( 0.92f, 1.0f ) )
+			.Animation( self.m_iClip > 1 ? WeaponEagleAnim::Shoot : WeaponEagleAnim::ShootEmpty )
+		.Fire();
+	}
 }

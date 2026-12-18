@@ -17,57 +17,57 @@
 
 abstract class BTS_FireWeapon : BTS_Weapon
 {
-    float Accuracy( float tr, float def, float trd, float defd )
-    {
-        auto player = this.owner;
+	float Accuracy( float tr, float def, float trd, float defd )
+	{
+		auto player = this.owner;
 
-        if( util::IsTrainedPersonal( player ) )
-        {
-            if( ( player.pev.button & IN_DUCK ) != 0 )
-            {
-                return trd;
-            }
-            return tr;
-        }
-        else if( ( player.pev.button & IN_DUCK ) != 0 )
-        {
-            return defd;
-        }
-        return def;
-    }
+		if( util::IsTrainedPersonal( player ) )
+		{
+			if( ( player.pev.button & IN_DUCK ) != 0 )
+			{
+				return trd;
+			}
+			return tr;
+		}
+		else if( ( player.pev.button & IN_DUCK ) != 0 )
+		{
+			return defd;
+		}
+		return def;
+	}
 
-    void ItemPostFrame()
-    {
-        BaseClass.ItemPostFrame();
-    }
+	void ItemPostFrame()
+	{
+		BaseClass.ItemPostFrame();
+	}
 
-    void Reload()
-    {
-        if( self.m_iClip == config.max_clip || this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 )
-        {
-            return;
-        }
+	void Reload()
+	{
+		if( self.m_iClip == config.max_clip || this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 )
+		{
+			return;
+		}
 
-        float flNextAttack = self.m_flNextPrimaryAttack - 0.3f;
+		float flNextAttack = self.m_flNextPrimaryAttack - 0.3f;
 
-        if( flNextAttack > g_Engine.time )
-        {
-            return;
-        }
+		if( flNextAttack > g_Engine.time )
+		{
+			return;
+		}
 
-        Flashlight::TurnOff( this.owner, self, config );
+		Flashlight::TurnOff( this.owner, self, config );
 
-        int anim = ( self.m_iClip != 0 ) ? config.reload_anim : config.reload_empty_anim;
+		int anim = ( self.m_iClip != 0 ) ? config.reload_anim : config.reload_empty_anim;
 
-        self.DefaultReload( config.max_clip, anim, config.reload_time, this.body );
+		self.DefaultReload( config.max_clip, anim, config.reload_time, this.body );
 
-        self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
+		self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
 
-        if( !config.reload_sound.IsEmpty() )
-        {
-            PlaySound( this.config.reload_sound, 0.2f );
-        }
+		if( !config.reload_sound.IsEmpty() )
+		{
+			PlaySound( this.config.reload_sound, 0.2f );
+		}
 
-        BaseClass.Reload();
-    }
+		BaseClass.Reload();
+	}
 }

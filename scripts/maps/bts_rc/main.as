@@ -29,165 +29,165 @@ Server::chrono@ MapLoadedChrono = Server::chrono();
 /// Called by the map through trigger_script the moment that the map gameplay has started
 void MapBegin( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, float value ) // disable-line W118
 {
-    if( gCheckModuleError(true) )
-    {
-        if( g_Logger.get() !is null && g_Logger.get().critical.active )
-            g_Logger.get().critical( "MapBegin skipped because the module reported an earlier error." );
-        return;
-    }
+	if( gCheckModuleError(true) )
+	{
+		if( g_Logger.get() !is null && g_Logger.get().critical.active )
+			g_Logger.get().critical( "MapBegin skipped because the module reported an earlier error." );
+		return;
+	}
 
-    if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Starting map gameplay. debug={}", { String::from_bool( g_Debug ) } );
+	if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "Starting map gameplay. debug={}", { String::from_bool( g_Debug ) } );
 
 #if METAMOD_PLUGIN_ASCURL
-    // Dont request every time while developing
-    if( !g_Debug )
-    {
-        // Notice of new github releases if we're running a old version.
-        if( g_Logger.get() !is null && g_Logger.get().debug.active )
-            g_Logger.get().debug( "Checking for available updates." );
-        UpdateChecker();
-    }
+	// Dont request every time while developing
+	if( !g_Debug )
+	{
+		// Notice of new github releases if we're running a old version.
+		if( g_Logger.get() !is null && g_Logger.get().debug.active )
+			g_Logger.get().debug( "Checking for available updates." );
+		UpdateChecker();
+	}
 #endif
 
-    gpGameStarted = true;
-    g_SurvivalMode.Activate();
+	gpGameStarted = true;
+	g_SurvivalMode.Activate();
 
-    if( g_Logger.get() !is null && g_Logger.get().debug.active )
-        g_Logger.get().debug( "Survival mode activated." );
+	if( g_Logger.get() !is null && g_Logger.get().debug.active )
+		g_Logger.get().debug( "Survival mode activated." );
 
-    Hooks::Register();
+	Hooks::Register();
 
-    if( g_Logger.get() !is null && g_Logger.get().debug.active )
-        g_Logger.get().debug( "Gameplay hooks registered." );
+	if( g_Logger.get() !is null && g_Logger.get().debug.active )
+		g_Logger.get().debug( "Gameplay hooks registered." );
 
-    if( gpMap == MAP::SIMULATION )
-    {
-        randomizer::Initialize();
+	if( gpMap == MAP::SIMULATION )
+	{
+		randomizer::Initialize();
 
-        if( g_Logger.get() !is null && g_Logger.get().debug.active )
-            g_Logger.get().debug( "Main-map randomizer initialized." );
-    }
+		if( g_Logger.get() !is null && g_Logger.get().debug.active )
+			g_Logger.get().debug( "Main-map randomizer initialized." );
+	}
 
-    auto ckv = activator.GetCustomKeyvalues();
+	auto ckv = activator.GetCustomKeyvalues();
 
-    Difficulty::UpdateDifficulty( ckv.GetKeyvalue( "$i_difficulty" ).GetInteger(), ckv.GetKeyvalue( "$i_hellbound" ).GetInteger() );
-    Difficulty::__MapBegin__();
+	Difficulty::UpdateDifficulty( ckv.GetKeyvalue( "$i_difficulty" ).GetInteger(), ckv.GetKeyvalue( "$i_hellbound" ).GetInteger() );
+	Difficulty::__MapBegin__();
 
-    activator.pev.flags |= FL_KILLME; // Free the trigger_script entity slot.
+	activator.pev.flags |= FL_KILLME; // Free the trigger_script entity slot.
 
-    gCheckModuleError(false);
+	gCheckModuleError(false);
 
-    if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Map gameplay started successfully." );
+	if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "Map gameplay started successfully." );
 }
 
 void MapActivate()
 {
-    if( gCheckModuleError(true) )
-    {
-        if( g_Logger.get() !is null && g_Logger.get().critical.active )
-            g_Logger.get().critical( "MapActivate skipped because the module reported an earlier error." );
-        return;
-    }
+	if( gCheckModuleError(true) )
+	{
+		if( g_Logger.get() !is null && g_Logger.get().critical.active )
+			g_Logger.get().critical( "MapActivate skipped because the module reported an earlier error." );
+		return;
+	}
 
-    if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Activating map entities." );
+	if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "Activating map entities." );
 
-    if( gpItemsConfig.item_tracking )
-    {
-        item_tracker::Reset();
-    }
+	if( gpItemsConfig.item_tracking )
+	{
+		item_tracker::Reset();
+	}
 
-    uint numents = g_EngineFuncs.NumberOfEntities();
-    uint overriddenEntities = 0;
-    uint trackedItems = 0;
+	uint numents = g_EngineFuncs.NumberOfEntities();
+	uint overriddenEntities = 0;
+	uint trackedItems = 0;
 
-    for( uint entityIndex = 1; entityIndex < numents; entityIndex++ )
-    {
-        auto entity = g_EntityFuncs.Instance( entityIndex );
+	for( uint entityIndex = 1; entityIndex < numents; entityIndex++ )
+	{
+		auto entity = g_EntityFuncs.Instance( entityIndex );
 
-        if( entity is null )
-            continue;
+		if( entity is null )
+			continue;
 
-        if( EntityOverriden::Register( entity, cast<CBaseMonster@>(entity) ) )
-        {
-            overriddenEntities++;
-        }
+		if( EntityOverriden::Register( entity, cast<CBaseMonster@>(entity) ) )
+		{
+			overriddenEntities++;
+		}
 
-        // item tracker data
-        if( gpItemsConfig.item_tracking && entity.GetClassname() == "item_inventory" )
-        {
-            CItemInventory@ item = cast<CItemInventory@>(entity);
+		// item tracker data
+		if( gpItemsConfig.item_tracking && entity.GetClassname() == "item_inventory" )
+		{
+			CItemInventory@ item = cast<CItemInventory@>(entity);
 
-            if( item !is null && item_tracker::ValidItemNames.find( item.m_szItemName ) >= 0 )
-            {
-                item_tracker::RegisterItem( item );
-                trackedItems++;
-            }
-        }
-    }
+			if( item !is null && item_tracker::ValidItemNames.find( item.m_szItemName ) >= 0 )
+			{
+				item_tracker::RegisterItem( item );
+				trackedItems++;
+			}
+		}
+	}
 
-    if( g_Logger.get() !is null && g_Logger.get().debug.active )
-        g_Logger.get().debug( "Processed {} entities: {} overrides and {} tracked items.", { numents - 1, overriddenEntities, trackedItems } );
+	if( g_Logger.get() !is null && g_Logger.get().debug.active )
+		g_Logger.get().debug( "Processed {} entities: {} overrides and {} tracked items.", { numents - 1, overriddenEntities, trackedItems } );
 
-    meta_api::NoticeInstallation();
+	meta_api::NoticeInstallation();
 
-    if( gpMap == MAP::TEST_CHAMBER )
-    {
-        test_chamber::MapActivate();
+	if( gpMap == MAP::TEST_CHAMBER )
+	{
+		test_chamber::MapActivate();
 
-        if( g_Logger.get() !is null && g_Logger.get().debug.active )
-            g_Logger.get().debug( "Test chamber activation completed." );
-    }
+		if( g_Logger.get() !is null && g_Logger.get().debug.active )
+			g_Logger.get().debug( "Test chamber activation completed." );
+	}
 
-    if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Map entities activated successfully in {}:{} seconds.", { MapLoadedChrono.Seconds, MapLoadedChrono.Miliseconds } );
+	if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "Map entities activated successfully in {}:{} seconds.", { MapLoadedChrono.Seconds, MapLoadedChrono.Miliseconds } );
 
-    MapLoadedChrono.Stop();
-    if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "The map has been loaded in {}:{} seconds.", { MapLoadedChrono.Seconds, MapLoadedChrono.Miliseconds } );
-    @MapLoadedChrono = null;
+	MapLoadedChrono.Stop();
+	if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "The map has been loaded in {}:{} seconds.", { MapLoadedChrono.Seconds, MapLoadedChrono.Miliseconds } );
+	@MapLoadedChrono = null;
 
-    gCheckModuleError(false);
+	gCheckModuleError(false);
 }
 
 void MapInit()
 {
-    gpLogging.__Init__();
+	gpLogging.__Init__();
 
-    if( gCheckModuleError(true) )
-    {
-        if( g_Logger.get() !is null && g_Logger.get().critical.active )
-            g_Logger.get().critical( "MapInit skipped because the module reported an earlier error." );
-        return;
-    }
+	if( gCheckModuleError(true) )
+	{
+		if( g_Logger.get() !is null && g_Logger.get().critical.active )
+			g_Logger.get().critical( "MapInit skipped because the module reported an earlier error." );
+		return;
+	}
 
-    Server::chrono@ chrono = Server::chrono();
+	Server::chrono@ chrono = Server::chrono();
 
-    if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Initializing map systems" );
+	if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "Initializing map systems" );
 
-    Precache::Precache();
+	Precache::Precache();
 
-    g_MapConfig.__MapInitialize__();
+	g_MapConfig.__MapInitialize__();
 
-    if( g_Logger.get() !is null && g_Logger.get().debug.active )
-        g_Logger.get().debug( "Map configuration initialized." );
+	if( g_Logger.get() !is null && g_Logger.get().debug.active )
+		g_Logger.get().debug( "Map configuration initialized." );
 
-    btscm::CustomMonsterMapInit(); // Nero ADDED 2026-01-07 Custom Monsters
+	btscm::CustomMonsterMapInit(); // Nero ADDED 2026-01-07 Custom Monsters
 
-    if( gpMap == MAP::TEST_CHAMBER )
-    {
-        test_chamber::MapInit();
+	if( gpMap == MAP::TEST_CHAMBER )
+	{
+		test_chamber::MapInit();
 
-        if( g_Logger.get() !is null && g_Logger.get().debug.active )
-            g_Logger.get().debug( "Test chamber systems initialized." );
-    }
+		if( g_Logger.get() !is null && g_Logger.get().debug.active )
+			g_Logger.get().debug( "Test chamber systems initialized." );
+	}
 
-    chrono.Stop();
-    if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Map initialization completed in {}:{} seconds.", { chrono.Seconds, chrono.Miliseconds } );
+	chrono.Stop();
+	if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "Map initialization completed in {}:{} seconds.", { chrono.Seconds, chrono.Miliseconds } );
 
-    gCheckModuleError(false);
+	gCheckModuleError(false);
 }

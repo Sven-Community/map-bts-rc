@@ -17,103 +17,103 @@
 
 namespace test_chamber
 {
-    void MapActivate()
-    {
-        if( g_Logger.get() !is null && g_Logger.get().info.active )
-        {
-            g_Logger.get().info( "Activating test chamber systems." );
-        }
+	void MapActivate()
+	{
+		if( g_Logger.get() !is null && g_Logger.get().info.active )
+		{
+			g_Logger.get().info( "Activating test chamber systems." );
+		}
 
-        test_chamber::SortSections();
+		test_chamber::SortSections();
 
-        if( g_Logger.get() !is null && g_Logger.get().info.active )
-        {
-            g_Logger.get().info( "Test chamber systems activated." );
-        }
-    }
+		if( g_Logger.get() !is null && g_Logger.get().info.active )
+		{
+			g_Logger.get().info( "Test chamber systems activated." );
+		}
+	}
 
-    array<dictionary@>@ gpMenuSpawnerKeyvalues;
+	array<dictionary@>@ gpMenuSpawnerKeyvalues;
 
-    void RegisterSpawner( dictionary@ keyvalues )
-    {
-        if( gpMenuSpawnerKeyvalues is null )
-        {
-            @gpMenuSpawnerKeyvalues = {};
-        }
+	void RegisterSpawner( dictionary@ keyvalues )
+	{
+		if( gpMenuSpawnerKeyvalues is null )
+		{
+			@gpMenuSpawnerKeyvalues = {};
+		}
 
-        gpMenuSpawnerKeyvalues.insertLast( keyvalues );
+		gpMenuSpawnerKeyvalues.insertLast( keyvalues );
 
-        Entity::Precache( keyvalues );
-    }
+		Entity::Precache( keyvalues );
+	}
 
-    void MapInit()
-    {
-        if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Initializing test chamber systems." );
+	void MapInit()
+	{
+		if( g_Logger.get() !is null && g_Logger.get().info.active )
+		g_Logger.get().info( "Initializing test chamber systems." );
 
-        // ============================================================
-        // Custom entities
-        // ============================================================
-        CustomEntity( "trigger_logger", true, "test_chamber::trigger_logger" );
-        CustomEntity( "info_section", true, "test_chamber::info_section" );
-        CustomEntity( "entitymaker", true, "test_chamber::entitymaker" );
-        CustomEntity( "func_target", true, "test_chamber::func_target" );
+		// ============================================================
+		// Custom entities
+		// ============================================================
+		CustomEntity( "trigger_logger", true, "test_chamber::trigger_logger" );
+		CustomEntity( "info_section", true, "test_chamber::info_section" );
+		CustomEntity( "entitymaker", true, "test_chamber::entitymaker" );
+		CustomEntity( "func_target", true, "test_chamber::func_target" );
 
-        dictionary cfg;
-        meta_api::json::v1::Deserialize( "bts_rc/util/test_chamber.json", cfg );
+		dictionary cfg;
+		meta_api::json::v1::Deserialize( "bts_rc/util/test_chamber.json", cfg );
 
-        // ============================================================
-        // Utility commands
-        // ============================================================
-        dictionary@ spawners = cast<dictionary@>( cfg[ "spawn_menu" ] );
-        const array<string>@ spawner_keys = spawners.getKeys();
-        const uint spawners_length = spawner_keys.length();
+		// ============================================================
+		// Utility commands
+		// ============================================================
+		dictionary@ spawners = cast<dictionary@>( cfg[ "spawn_menu" ] );
+		const array<string>@ spawner_keys = spawners.getKeys();
+		const uint spawners_length = spawner_keys.length();
 
-        for( uint ui = 0; ui < spawners_length; ui++ )
-        {
-            string key = spawner_keys[ui];
-            dictionary@ kvs = cast<dictionary@>( spawners[ key ] );
-            RegisterSpawner( @kvs );
-        }
+		for( uint ui = 0; ui < spawners_length; ui++ )
+		{
+			string key = spawner_keys[ui];
+			dictionary@ kvs = cast<dictionary@>( spawners[ key ] );
+			RegisterSpawner( @kvs );
+		}
 
-        ASCommand(
-            "spawn",
-            "",
-            "Open test entity spawner menu",
-            function( CBasePlayer@ player, array<string>@ arguments )
-            {
-                TextMenu::v1::Menu menu;
-                menu.Text.Write( "Entity spawner" );
+		ASCommand(
+			"spawn",
+			"",
+			"Open test entity spawner menu",
+			function( CBasePlayer@ player, array<string>@ arguments )
+			{
+				TextMenu::v1::Menu menu;
+				menu.Text.Write( "Entity spawner" );
 
-                uint length = gpMenuSpawnerKeyvalues.length();
+				uint length = gpMenuSpawnerKeyvalues.length();
 
-                for( uint ui = 0; ui < length; ui++ )
-                {
-                    dictionary@ keyvalues = cast<dictionary@>( gpMenuSpawnerKeyvalues[ui] );
+				for( uint ui = 0; ui < length; ui++ )
+				{
+					dictionary@ keyvalues = cast<dictionary@>( gpMenuSpawnerKeyvalues[ui] );
 
-                    auto@ option = menu.AddOption();
-                    option.Text.Write( string( keyvalues[ "name" ] ) );
-                    option.SetData( keyvalues );
-                    option.SetCallback(
-                        function( CBasePlayer@ player, TextMenu::v1::MenuOption@ option )
-                        {
-                            TraceResult tr;
-                            Math.MakeVectors( player.pev.v_angle );
-                            g_Utility.TraceLine( player.GetGunPosition(), player.GetGunPosition() + ( g_Engine.v_forward * 128 ), dont_ignore_monsters, player.edict(), tr );
-                            option.Data[ "origin" ] = tr.vecEndPos.ToString();
-                            option.Data[ "angles" ] = Vector( 0, player.pev.v_angle.y, 0 ).ToString();
-                            auto entity = Entity::Create( option.Data );
-                            EntityOverriden::Register( entity, cast<CBaseMonster@>(entity) );
-                        }
-                    );
-                }
-                menu.Open( player, 30 );
-            }, true, "test"
-        );
+					auto@ option = menu.AddOption();
+					option.Text.Write( string( keyvalues[ "name" ] ) );
+					option.SetData( keyvalues );
+					option.SetCallback(
+						function( CBasePlayer@ player, TextMenu::v1::MenuOption@ option )
+						{
+							TraceResult tr;
+							Math.MakeVectors( player.pev.v_angle );
+							g_Utility.TraceLine( player.GetGunPosition(), player.GetGunPosition() + ( g_Engine.v_forward * 128 ), dont_ignore_monsters, player.edict(), tr );
+							option.Data[ "origin" ] = tr.vecEndPos.ToString();
+							option.Data[ "angles" ] = Vector( 0, player.pev.v_angle.y, 0 ).ToString();
+							auto entity = Entity::Create( option.Data );
+							EntityOverriden::Register( entity, cast<CBaseMonster@>(entity) );
+						}
+					);
+				}
+				menu.Open( player, 30 );
+			}, true, "test"
+		);
 
-        if( g_Logger.get() !is null && g_Logger.get().info.active )
-        {
-            g_Logger.get().info( "Test chamber systems initialized." );
-        }
-    }
+		if( g_Logger.get() !is null && g_Logger.get().info.active )
+		{
+			g_Logger.get().info( "Test chamber systems initialized." );
+		}
+	}
 }

@@ -17,292 +17,292 @@
 
 final class ASWeaponMP5GLConfig : ASWeaponConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_mp5gl";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_mp5gl";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_9mmargl.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_9mmargl.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_9mmargl.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_9mmargl.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_9mmargl.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_9mmargl.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "mp5";
-    }
+	const string& get_animation_extension() override
+	{
+		return "mp5";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "9mm";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "9mm";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_9mmAR";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_9mmAR";
+	}
 
-    const string& get_secondary_ammo() override
-    {
-        return "ARgrenades";
-    }
+	const string& get_secondary_ammo() override
+	{
+		return "ARgrenades";
+	}
 
-    const string& get_secondary_ammoentity() override
-    {
-        return "ammo_ARgrenades";
-    }
+	const string& get_secondary_ammoentity() override
+	{
+		return "ammo_ARgrenades";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponMP5GLAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponMP5GLAnim::Draw;
+	}
 }
 
 ASWeaponMP5GLConfig gpWeaponMP5GLConfig;
 
 enum WeaponMP5GLAnim
 {
-    LongIdle = 0,
-    Idle1,
-    Launch,
-    Reload,
-    Draw,
-    Shoot1,
-    Shoot2,
-    Shoot3,
-    BurstE
+	LongIdle = 0,
+	Idle1,
+	Launch,
+	Reload,
+	Draw,
+	Shoot1,
+	Shoot2,
+	Shoot3,
+	BurstE
 };
 
 enum MP5GLMode
 {
-    Burst = 0,
-    Full
+	Burst = 0,
+	Full
 };
 
 class weapon_bts_mp5gl : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponMP5GLConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponMP5GLConfig;
+	}
 
-    private int m_iTracerCount = 0;
-    private int m_iFireMode = MP5GLMode::Full;
-    private int m_iBurstCount = 0, m_iBurstLeft = 0;
-    private float m_flNextBurstFireTime = 0;
+	private int m_iTracerCount = 0;
+	private int m_iFireMode = MP5GLMode::Full;
+	private int m_iBurstCount = 0, m_iBurstLeft = 0;
+	private float m_flNextBurstFireTime = 0;
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+	}
 
-    void Holster( int skiplocal = 0 )
-    {
-        BaseClass.Holster( skiplocal );
-        m_iBurstLeft = 0;
-    }
+	void Holster( int skiplocal = 0 )
+	{
+		BaseClass.Holster( skiplocal );
+		m_iBurstLeft = 0;
+	}
 
-    void ItemPostFrame()
-    {
-        if( m_iFireMode == MP5GLMode::Burst )
-        {
-            if( m_iBurstLeft > 0 )
-            {
-                if( m_flNextBurstFireTime < g_Engine.time )
-                {
-                    if( self.m_iClip <= 0 )
-                    {
-                        m_iBurstLeft = 0;
-                        return;
-                    }
-                    else
-                    {
-                        --m_iBurstLeft;
-                    }
+	void ItemPostFrame()
+	{
+		if( m_iFireMode == MP5GLMode::Burst )
+		{
+			if( m_iBurstLeft > 0 )
+			{
+				if( m_flNextBurstFireTime < g_Engine.time )
+				{
+					if( self.m_iClip <= 0 )
+					{
+						m_iBurstLeft = 0;
+						return;
+					}
+					else
+					{
+						--m_iBurstLeft;
+					}
 
-                    Fire();
+					Fire();
 
-                    if( m_iBurstLeft > 0 )
-                    {
-                        m_flNextBurstFireTime = ( self.m_flNextPrimaryAttack = g_Engine.time + 0.07f );
-                    }
-                    else
-                    {
-                        m_flNextBurstFireTime = 1.0f;
-                    }
-                }
-                return;
-            }
-        }
-        BaseClass.ItemPostFrame();
-    }
+					if( m_iBurstLeft > 0 )
+					{
+						m_flNextBurstFireTime = ( self.m_flNextPrimaryAttack = g_Engine.time + 0.07f );
+					}
+					else
+					{
+						m_flNextBurstFireTime = 1.0f;
+					}
+				}
+				return;
+			}
+		}
+		BaseClass.ItemPostFrame();
+	}
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        bool isTrainedPersonal = util::IsTrainedPersonal( this.owner );
-        this.SetCooldown( isTrainedPersonal, type );
-        if( type == AttackType::Tertiary )
-        {
-            if( m_iFireMode == MP5GLMode::Burst )
-            {
-                m_iFireMode = MP5GLMode::Full;
-                g_EngineFuncs.ClientPrintf( player, print_center, " Full-Auto\n" );
-                PlaySound( "bts_rc/weapons/mp5_slap.wav", 0.8f, 100 );
-            }
-            else
-            {
-                m_iFireMode = MP5GLMode::Burst;
-                g_EngineFuncs.ClientPrintf( player, print_center, " Burst\n" );
-                PlaySound( "bts_rc/weapons/mp5_slap.wav", 0.8f, 115 );
-            }
-            PlayAnim( WeaponMP5GLAnim::BurstE );
-            self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 5.0f, 10.0f );
-            self.m_flNextPrimaryAttack = self.m_flNextSecondaryAttack = self.m_flNextTertiaryAttack = g_Engine.time + 0.5f;
-            return;
-        }
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		bool isTrainedPersonal = util::IsTrainedPersonal( this.owner );
+		this.SetCooldown( isTrainedPersonal, type );
+		if( type == AttackType::Tertiary )
+		{
+			if( m_iFireMode == MP5GLMode::Burst )
+			{
+				m_iFireMode = MP5GLMode::Full;
+				g_EngineFuncs.ClientPrintf( player, print_center, " Full-Auto\n" );
+				PlaySound( "bts_rc/weapons/mp5_slap.wav", 0.8f, 100 );
+			}
+			else
+			{
+				m_iFireMode = MP5GLMode::Burst;
+				g_EngineFuncs.ClientPrintf( player, print_center, " Burst\n" );
+				PlaySound( "bts_rc/weapons/mp5_slap.wav", 0.8f, 115 );
+			}
+			PlayAnim( WeaponMP5GLAnim::BurstE );
+			self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 5.0f, 10.0f );
+			self.m_flNextPrimaryAttack = self.m_flNextSecondaryAttack = self.m_flNextTertiaryAttack = g_Engine.time + 0.5f;
+			return;
+		}
 
-        if( type == AttackType::Secondary )
-        {
-            if( player.pev.waterlevel == WATERLEVEL_HEAD || player.m_rgAmmo( self.m_iSecondaryAmmoType ) <= 0 )
-                return;
+		if( type == AttackType::Secondary )
+		{
+			if( player.pev.waterlevel == WATERLEVEL_HEAD || player.m_rgAmmo( self.m_iSecondaryAmmoType ) <= 0 )
+				return;
 
-            player.m_iWeaponVolume = NORMAL_GUN_VOLUME;
-            player.m_iWeaponFlash = BRIGHT_GUN_FLASH;
+			player.m_iWeaponVolume = NORMAL_GUN_VOLUME;
+			player.m_iWeaponFlash = BRIGHT_GUN_FLASH;
 
-            player.m_iExtraSoundTypes = bits_SOUND_DANGER;
-            player.m_flStopExtraSoundTime = g_Engine.time + 0.2f;
+			player.m_iExtraSoundTypes = bits_SOUND_DANGER;
+			player.m_flStopExtraSoundTime = g_Engine.time + 0.2f;
 
-            player.m_rgAmmo( self.m_iSecondaryAmmoType, player.m_rgAmmo( self.m_iSecondaryAmmoType ) - 1 );
+			player.m_rgAmmo( self.m_iSecondaryAmmoType, player.m_rgAmmo( self.m_iSecondaryAmmoType ) - 1 );
 
-            Math.MakeVectors( player.pev.v_angle + player.pev.punchangle );
-            Vector vecSrc = player.pev.origin + g_Engine.v_forward * 16.0f + g_Engine.v_right * 6.0f;
-            vecSrc = vecSrc + ( ( ( player.pev.button & IN_DUCK ) != 0 ) ? g_vecZero : ( player.pev.view_ofs * 0.5f ) );
+			Math.MakeVectors( player.pev.v_angle + player.pev.punchangle );
+			Vector vecSrc = player.pev.origin + g_Engine.v_forward * 16.0f + g_Engine.v_right * 6.0f;
+			vecSrc = vecSrc + ( ( ( player.pev.button & IN_DUCK ) != 0 ) ? g_vecZero : ( player.pev.view_ofs * 0.5f ) );
 
-            CGrenade@ pGrenade = g_EntityFuncs.ShootContact( player.pev, vecSrc, g_Engine.v_forward * 900.0f );
+			CGrenade@ pGrenade = g_EntityFuncs.ShootContact( player.pev, vecSrc, g_Engine.v_forward * 900.0f );
 
-            if( pGrenade !is null )
-            {
-                g_EntityFuncs.SetModel( pGrenade, "models/hlclassic/grenade.mdl" );
-                pGrenade.pev.dmg = gpWeaponMP5GLConfig.secondary_damage;
-            }
+			if( pGrenade !is null )
+			{
+				g_EntityFuncs.SetModel( pGrenade, "models/hlclassic/grenade.mdl" );
+				pGrenade.pev.dmg = gpWeaponMP5GLConfig.secondary_damage;
+			}
 
-            PlayAnim( WeaponMP5GLAnim::Launch, PLAYER_ANIM::PLAYER_ATTACK1 );
+			PlayAnim( WeaponMP5GLAnim::Launch, PLAYER_ANIM::PLAYER_ATTACK1 );
 
-            if( Math.RandomLong( 0, 1 ) != 0 )
-            {
-                PlaySound( "hlclassic/weapons/glauncher.wav", 0.8f );
-            }
-            else
-            {
-                PlaySound( "hlclassic/weapons/glauncher2.wav", 0.8f );
-            }
+			if( Math.RandomLong( 0, 1 ) != 0 )
+			{
+				PlaySound( "hlclassic/weapons/glauncher.wav", 0.8f );
+			}
+			else
+			{
+				PlaySound( "hlclassic/weapons/glauncher2.wav", 0.8f );
+			}
 
-            player.pev.punchangle.x = -10.0f;
+			player.pev.punchangle.x = -10.0f;
 
-            self.m_flNextPrimaryAttack = self.m_flNextSecondaryAttack = self.m_flNextTertiaryAttack = g_Engine.time + 2.5f;
-            self.m_flTimeWeaponIdle = g_Engine.time + 5.0f;
-            return;
-        }
+			self.m_flNextPrimaryAttack = self.m_flNextSecondaryAttack = self.m_flNextTertiaryAttack = g_Engine.time + 2.5f;
+			self.m_flTimeWeaponIdle = g_Engine.time + 5.0f;
+			return;
+		}
 
-        if( type != AttackType::Primary )
-        {
-            return;
-        }
+		if( type != AttackType::Primary )
+		{
+			return;
+		}
 
-        if( self.m_iClip <= 0 )
-            return;
+		if( self.m_iClip <= 0 )
+			return;
 
-        if( m_iFireMode == MP5GLMode::Burst )
-        {
-            m_iBurstCount = Math.min( 3, self.m_iClip );
-            m_iBurstLeft = m_iBurstCount - 1;
+		if( m_iFireMode == MP5GLMode::Burst )
+		{
+			m_iBurstCount = Math.min( 3, self.m_iClip );
+			m_iBurstLeft = m_iBurstCount - 1;
 
-            m_flNextBurstFireTime = g_Engine.time + 0.09f;
-            self.m_flNextPrimaryAttack = self.m_flNextSecondaryAttack = self.m_flNextTertiaryAttack = g_Engine.time + 0.425f;
-        }
+			m_flNextBurstFireTime = g_Engine.time + 0.09f;
+			self.m_flNextPrimaryAttack = self.m_flNextSecondaryAttack = self.m_flNextTertiaryAttack = g_Engine.time + 0.425f;
+		}
 
-        Fire();
-    }
+		Fire();
+	}
 
-    void Fire()
-    {
-        bool isTrainedPersonal = util::IsTrainedPersonal( this.owner );
-        float cone = weapons::Accuracy( this.owner, this.config.primary_accuracy, isTrainedPersonal );
-        if( m_iFireMode == MP5GLMode::Burst )
-        {
-            cone *= 0.2f;
-        }
+	void Fire()
+	{
+		bool isTrainedPersonal = util::IsTrainedPersonal( this.owner );
+		float cone = weapons::Accuracy( this.owner, this.config.primary_accuracy, isTrainedPersonal );
+		if( m_iFireMode == MP5GLMode::Burst )
+		{
+			cone *= 0.2f;
+		}
 
-        uint8 anim;
-        switch( Math.RandomLong( 0, 2 ) )
-        {
-            case 0: anim = WeaponMP5GLAnim::Shoot1; break;
-            case 1: anim = WeaponMP5GLAnim::Shoot2; break;
-            default: anim = WeaponMP5GLAnim::Shoot3; break;
-        }
+		uint8 anim;
+		switch( Math.RandomLong( 0, 2 ) )
+		{
+			case 0: anim = WeaponMP5GLAnim::Shoot1; break;
+			case 1: anim = WeaponMP5GLAnim::Shoot2; break;
+			default: anim = WeaponMP5GLAnim::Shoot3; break;
+		}
 
-        bullet.Weapon( this )
-            .Accuracy( cone )
-            .Sound( "bts_rc/weapons/mp5_fire1.wav", 1.0f, 95 + Math.RandomLong( 0, 10 ) )
-            .Shell( models::shell )
-            .Animation( anim )
-        .Fire();
+		bullet.Weapon( this )
+			.Accuracy( cone )
+			.Sound( "bts_rc/weapons/mp5_fire1.wav", 1.0f, 95 + Math.RandomLong( 0, 10 ) )
+			.Shell( models::shell )
+			.Animation( anim )
+		.Fire();
 
-        if( ( m_iTracerCount++ % 2 ) == 0 )
-        {
-            Vector vecSrc = this.owner.GetGunPosition();
-            Math.MakeVectors( this.owner.pev.v_angle + this.owner.pev.punchangle );
-            Vector vecAiming = this.owner.GetAutoaimVector( AUTOAIM_5DEGREES );
-            Vector vecDir = vecAiming + cone * g_Engine.v_right * Math.RandomFloat( -0.5f, 0.5f ) + cone * g_Engine.v_up * Math.RandomFloat( -0.5f, 0.5f );
-            Vector vecEnd = vecSrc + vecDir * 8192.0f;
+		if( ( m_iTracerCount++ % 2 ) == 0 )
+		{
+			Vector vecSrc = this.owner.GetGunPosition();
+			Math.MakeVectors( this.owner.pev.v_angle + this.owner.pev.punchangle );
+			Vector vecAiming = this.owner.GetAutoaimVector( AUTOAIM_5DEGREES );
+			Vector vecDir = vecAiming + cone * g_Engine.v_right * Math.RandomFloat( -0.5f, 0.5f ) + cone * g_Engine.v_up * Math.RandomFloat( -0.5f, 0.5f );
+			Vector vecEnd = vecSrc + vecDir * 8192.0f;
 
-            TraceResult tr;
-            g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, this.owner.edict(), tr );
+			TraceResult tr;
+			g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, this.owner.edict(), tr );
 
-            Vector vecTracerSrc = vecSrc + Vector( 0.0f, 0.0f, -4.0f ) + g_Engine.v_right * 2.0f + g_Engine.v_forward * 16.0f;
-            NetworkMessage tracer( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, vecTracerSrc );
-            tracer.WriteByte( TE_TRACER );
-            tracer.WriteCoord( vecTracerSrc.x );
-            tracer.WriteCoord( vecTracerSrc.y );
-            tracer.WriteCoord( vecTracerSrc.z );
-            tracer.WriteCoord( tr.vecEndPos.x );
-            tracer.WriteCoord( tr.vecEndPos.y );
-            tracer.WriteCoord( tr.vecEndPos.z );
-            tracer.End();
-        }
+			Vector vecTracerSrc = vecSrc + Vector( 0.0f, 0.0f, -4.0f ) + g_Engine.v_right * 2.0f + g_Engine.v_forward * 16.0f;
+			NetworkMessage tracer( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, vecTracerSrc );
+			tracer.WriteByte( TE_TRACER );
+			tracer.WriteCoord( vecTracerSrc.x );
+			tracer.WriteCoord( vecTracerSrc.y );
+			tracer.WriteCoord( vecTracerSrc.z );
+			tracer.WriteCoord( tr.vecEndPos.x );
+			tracer.WriteCoord( tr.vecEndPos.y );
+			tracer.WriteCoord( tr.vecEndPos.z );
+			tracer.End();
+		}
 
-        self.m_flNextPrimaryAttack = g_Engine.time + 0.09f;
-        if( m_iFireMode == MP5GLMode::Burst )
-        {
-            self.m_flNextPrimaryAttack = g_Engine.time + 0.24f;
-        }
+		self.m_flNextPrimaryAttack = g_Engine.time + 0.09f;
+		if( m_iFireMode == MP5GLMode::Burst )
+		{
+			self.m_flNextPrimaryAttack = g_Engine.time + 0.24f;
+		}
 
-        self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
-    }
+		self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
+	}
 
-    float Idle() override
-    {
-        switch( Math.RandomLong( 0, 2 ) )
-        {
-            case 0:
-                PlayAnim( WeaponMP5GLAnim::LongIdle );
-                break;
-            case 1:
-            default:
-                PlayAnim( WeaponMP5GLAnim::Idle1 );
-                break;
-        }
+	float Idle() override
+	{
+		switch( Math.RandomLong( 0, 2 ) )
+		{
+			case 0:
+				PlayAnim( WeaponMP5GLAnim::LongIdle );
+				break;
+			case 1:
+			default:
+				PlayAnim( WeaponMP5GLAnim::Idle1 );
+				break;
+		}
 
-        return Math.RandomFloat( 10.0f, 15.0f );
-    }
+		return Math.RandomFloat( 10.0f, 15.0f );
+	}
 }

@@ -17,21 +17,21 @@
 
 namespace weapons
 {
-    // Return the proper accuracy cone based if player is crouching/standing and trained personal
-    float Accuracy( CBasePlayer@ player, float[] values, bool is_trained_personal )
-    {
-        if( player.IsMoving() )
-            return values[ is_trained_personal ? 5 : 4 ];
+	// Return the proper accuracy cone based if player is crouching/standing and trained personal
+	float Accuracy( CBasePlayer@ player, float[] values, bool is_trained_personal )
+	{
+		if( player.IsMoving() )
+			return values[ is_trained_personal ? 5 : 4 ];
 
-        if( ( player.pev.button & IN_DUCK ) != 0 )
-            return values[ is_trained_personal ? 3 : 2 ];
+		if( ( player.pev.button & IN_DUCK ) != 0 )
+			return values[ is_trained_personal ? 3 : 2 ];
 
-        return values[ is_trained_personal ? 1 : 0 ];
-    }
+		return values[ is_trained_personal ? 1 : 0 ];
+	}
 
-    // Return the proper accuracy cone based if player is crouching/standing and trained personal
-    float Accuracy( CBasePlayer@ player, float[] values )
-    {
-        return Accuracy( player, values, util::IsTrainedPersonal( player ) );
-    }
+	// Return the proper accuracy cone based if player is crouching/standing and trained personal
+	float Accuracy( CBasePlayer@ player, float[] values )
+	{
+		return Accuracy( player, values, util::IsTrainedPersonal( player ) );
+	}
 }

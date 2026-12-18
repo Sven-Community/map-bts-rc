@@ -17,265 +17,265 @@
 
 bool ASWeaponLaserConfigSchema = g_MapConfig.RegisterSchemaDefinition( "ASWeaponLaserConfig", // disable-line W117
 """{
-    "laser_accuracy":
-    {
-        "title": "Laser accuracy multiplier",
-        "description": "Multiplier for the accuracy cone when the laser spot is disabled",
-        "type": "number",
-        "minimum": 0.1
-    },
-    "laser_cooldown":
-    {
-        "title": "Laser cooldown multiplier",
-        "description": "Multiplier for the cooldown when the laser spot is enabled",
-        "type": "number",
-        "minimum": 0.1
-    },
-    "laser_size":
-    {
-        "title": "Laser sprite size multiplier",
-        "description": "Multiplier for the sprite model when the laser spot is enabled",
-        "type": "number",
-        "minimum": 0.1
-    }
+	"laser_accuracy":
+	{
+		"title": "Laser accuracy multiplier",
+		"description": "Multiplier for the accuracy cone when the laser spot is disabled",
+		"type": "number",
+		"minimum": 0.1
+	},
+	"laser_cooldown":
+	{
+		"title": "Laser cooldown multiplier",
+		"description": "Multiplier for the cooldown when the laser spot is enabled",
+		"type": "number",
+		"minimum": 0.1
+	},
+	"laser_size":
+	{
+		"title": "Laser sprite size multiplier",
+		"description": "Multiplier for the sprite model when the laser spot is enabled",
+		"type": "number",
+		"minimum": 0.1
+	}
 }""" );
 
 PlayerEntityList gpPlayerEntityListLaserSpots(
-    @PlayerEntityList_NewEntityCallback( function( CBasePlayer@ player )
-    {
-        CBaseEntity@ entity = g_EntityFuncs.CreateEntity( "info_target", null, false );
+	@PlayerEntityList_NewEntityCallback( function( CBasePlayer@ player )
+	{
+		CBaseEntity@ entity = g_EntityFuncs.CreateEntity( "info_target", null, false );
 
-        entity.pev.movetype = MOVETYPE_NONE;
-        entity.pev.solid = SOLID_NOT;
-        entity.pev.rendermode = kRenderGlow;
-        entity.pev.renderfx = kRenderFxNoDissipation;
-        entity.pev.effects |= EF_NODRAW;
+		entity.pev.movetype = MOVETYPE_NONE;
+		entity.pev.solid = SOLID_NOT;
+		entity.pev.rendermode = kRenderGlow;
+		entity.pev.renderfx = kRenderFxNoDissipation;
+		entity.pev.effects |= EF_NODRAW;
 
-        g_EntityFuncs.DispatchSpawn( entity.edict() );
+		g_EntityFuncs.DispatchSpawn( entity.edict() );
 
-        return entity;
-    } )
+		return entity;
+	} )
 );
 
 abstract class ASWeaponLaserConfig : ASWeaponConfig
 {
-    float laser_accuracy;
-    float laser_cooldown;
-    float laser_size;
+	float laser_accuracy;
+	float laser_cooldown;
+	float laser_size;
 
-    // player model used when laser is active
-    const string& get_player_model_laser()
-    {
-        return this.get_player_model();
-    }
+	// player model used when laser is active
+	const string& get_player_model_laser()
+	{
+		return this.get_player_model();
+	}
 
-    // laser dot sprite used
-    const string& get_laserdot() const
-    {
-        return "sprites/laserdot.spr";
-    }
+	// laser dot sprite used
+	const string& get_laserdot() const
+	{
+		return "sprites/laserdot.spr";
+	}
 
-    // Animation used when LaserToggle is called
-    uint get_laser_animation()
-    {
-        return 0;
-    }
+	// Animation used when LaserToggle is called
+	uint get_laser_animation()
+	{
+		return 0;
+	}
 
-    const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
-    {
-        weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, this.hands_group + 1, weapon.pev.iuser1 );
+	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, this.hands_group + 1, weapon.pev.iuser1 );
 
-        return ASWeaponConfig::WeaponBody( player, weapon, character );
-    }
+		return ASWeaponConfig::WeaponBody( player, weapon, character );
+	}
 
-    // Called when the laser is enabled or disabled
-    void LaserUpdate( bool active, CBasePlayer@ player, CBasePlayerWeapon@ weapon )
-    {
-        if( active )
-        {
-            g_SoundSystem.EmitSoundDyn( player.edict(), SOUND_CHANNEL::CHAN_WEAPON, "weapons/desert_eagle_sight.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
-            player.pev.weaponmodel = this.player_model_laser;
-        }
-        else
-        {
-            g_SoundSystem.EmitSoundDyn( player.edict(), SOUND_CHANNEL::CHAN_WEAPON, "weapons/desert_eagle_sight2.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
+	// Called when the laser is enabled or disabled
+	void LaserUpdate( bool active, CBasePlayer@ player, CBasePlayerWeapon@ weapon )
+	{
+		if( active )
+		{
+			g_SoundSystem.EmitSoundDyn( player.edict(), SOUND_CHANNEL::CHAN_WEAPON, "weapons/desert_eagle_sight.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
+			player.pev.weaponmodel = this.player_model_laser;
+		}
+		else
+		{
+			g_SoundSystem.EmitSoundDyn( player.edict(), SOUND_CHANNEL::CHAN_WEAPON, "weapons/desert_eagle_sight2.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
 
-            if( player.m_hActiveItem.IsValid() && player.m_hActiveItem.GetEntity() is weapon )
-                player.pev.weaponmodel = this.player_model;
-        }
-    }
+			if( player.m_hActiveItem.IsValid() && player.m_hActiveItem.GetEntity() is weapon )
+				player.pev.weaponmodel = this.player_model;
+		}
+	}
 
-    // Toggle laser and sets cooldown based on type
-    void SetCooldown( bool is_trained_personal, AttackType type, CBasePlayerWeapon@ weapon, CBasePlayer@ player )
-    {
-        float cooldown = this.GetCooldown( is_trained_personal, type );
+	// Toggle laser and sets cooldown based on type
+	void SetCooldown( bool is_trained_personal, AttackType type, CBasePlayerWeapon@ weapon, CBasePlayer@ player )
+	{
+		float cooldown = this.GetCooldown( is_trained_personal, type );
 
-        if( weapon.pev.iuser1 != 0 )
-        {
-            cooldown *= this.laser_cooldown;
-        }
+		if( weapon.pev.iuser1 != 0 )
+		{
+			cooldown *= this.laser_cooldown;
+		}
 
-        weapons::SetCooldown( weapon, player, cooldown );
-    }
+		weapons::SetCooldown( weapon, player, cooldown );
+	}
 
-    void LaserToggle( bool is_trained_personal, AttackType type, CBasePlayerWeapon@ weapon, CBasePlayer@ player )
-    {
-        weapon.pev.iuser1 = ( weapon.pev.iuser1 == 1 ? 0 : 1 );
-        SetCooldown( is_trained_personal, type, weapon, player );
-        weapon.SendWeaponAnim( this.laser_animation, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
-    }
+	void LaserToggle( bool is_trained_personal, AttackType type, CBasePlayerWeapon@ weapon, CBasePlayer@ player )
+	{
+		weapon.pev.iuser1 = ( weapon.pev.iuser1 == 1 ? 0 : 1 );
+		SetCooldown( is_trained_personal, type, weapon, player );
+		weapon.SendWeaponAnim( this.laser_animation, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
+	}
 
-    void ForceLaserOff( CBasePlayer@ player, CBasePlayerWeapon@ weapon )
-    {
-        weapon.pev.iuser1 = 0;
+	void ForceLaserOff( CBasePlayer@ player, CBasePlayerWeapon@ weapon )
+	{
+		weapon.pev.iuser1 = 0;
 
-        CBaseEntity@ laser = null;
-        Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
+		CBaseEntity@ laser = null;
+		Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( handle !is null && ( @laser = handle.toEntity ) !is null && ( laser.pev.effects & EF_NODRAW ) == 0 )
-        {
-            laser.pev.effects |= EF_NODRAW;
-            laser.pev.renderamt = 0;
-            LaserUpdate( false, player, weapon );
-        }
-    }
+		if( handle !is null && ( @laser = handle.toEntity ) !is null && ( laser.pev.effects & EF_NODRAW ) == 0 )
+		{
+			laser.pev.effects |= EF_NODRAW;
+			laser.pev.renderamt = 0;
+			LaserUpdate( false, player, weapon );
+		}
+	}
 
-    // Call BTS_FireWeapon::Accuracy and pass the result in. returns a modified accuracy cone based on laser spot
-    float LaserAccuracy( float cone, CBasePlayerWeapon@ weapon )
-    {
-        if( weapon.pev.iuser1 == 0 )
-        {
-            cone *= this.laser_accuracy;
-        }
+	// Call BTS_FireWeapon::Accuracy and pass the result in. returns a modified accuracy cone based on laser spot
+	float LaserAccuracy( float cone, CBasePlayerWeapon@ weapon )
+	{
+		if( weapon.pev.iuser1 == 0 )
+		{
+			cone *= this.laser_accuracy;
+		}
 
-        return cone;
-    }
+		return cone;
+	}
 
-    void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
-    {
-        ASWeaponConfig::WeaponHolster( player, weapon, character );
+	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		ASWeaponConfig::WeaponHolster( player, weapon, character );
 
-        if( weapon.pev.iuser1 != 1 )
-            return;
+		if( weapon.pev.iuser1 != 1 )
+			return;
 
-        CBaseEntity@ laser = null;
-        Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
+		CBaseEntity@ laser = null;
+		Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( handle !is null && ( @laser = handle.toEntity ) !is null && ( laser.pev.effects & EF_NODRAW ) == 0 )
-        {
-            laser.pev.effects |= EF_NODRAW;
-            LaserUpdate( false, player, weapon );
-        }
-    }
+		if( handle !is null && ( @laser = handle.toEntity ) !is null && ( laser.pev.effects & EF_NODRAW ) == 0 )
+		{
+			laser.pev.effects |= EF_NODRAW;
+			LaserUpdate( false, player, weapon );
+		}
+	}
 
-    void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
-    {
-        ASWeaponConfig::WeaponDeploy( player, weapon, character );
-        weapon.pev.iuser1 = 1;
-        weapon.pev.fuser1 = g_Engine.time + this.deploy_time;
-    }
+	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		ASWeaponConfig::WeaponDeploy( player, weapon, character );
+		weapon.pev.iuser1 = 1;
+		weapon.pev.fuser1 = g_Engine.time + this.deploy_time;
+	}
 
-    void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
-    {
-        ASWeaponConfig::PlayerThink( player, weapon, character );
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		ASWeaponConfig::PlayerThink( player, weapon, character );
 
-        CBaseEntity@ laser = null;
-        Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
+		CBaseEntity@ laser = null;
+		Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( handle is null || ( @laser = handle.toEntity ) is null )
-            return;
+		if( handle is null || ( @laser = handle.toEntity ) is null )
+			return;
 
-        entvars_t@ laserVars = laser.pev;
+		entvars_t@ laserVars = laser.pev;
 
-        if( laserVars.model != this.laserdot )
-        {
-            g_EntityFuncs.SetModel( laser, this.laserdot );
-        }
+		if( laserVars.model != this.laserdot )
+		{
+			g_EntityFuncs.SetModel( laser, this.laserdot );
+		}
 
-        if( weapon.pev.iuser1 == 1 )
-        {
-            if( weapon.m_fInReload )
-            {
-                if( ( laserVars.effects & EF_NODRAW ) == 0 )
-                {
-                    laserVars.effects |= EF_NODRAW;
-                    LaserUpdate( false, player, weapon );
-                }
-                return;
-            }
+		if( weapon.pev.iuser1 == 1 )
+		{
+			if( weapon.m_fInReload )
+			{
+				if( ( laserVars.effects & EF_NODRAW ) == 0 )
+				{
+					laserVars.effects |= EF_NODRAW;
+					LaserUpdate( false, player, weapon );
+				}
+				return;
+			}
 
-            if( g_Engine.time < weapon.pev.fuser1 )
-            {
-                return;
-            }
+			if( g_Engine.time < weapon.pev.fuser1 )
+			{
+				return;
+			}
 
-            if( ( laserVars.effects & EF_NODRAW ) != 0 )
-            {
-                laserVars.effects &= ~EF_NODRAW;
-                laserVars.renderamt = 0;
-                LaserUpdate( true, player, weapon );
-            }
+			if( ( laserVars.effects & EF_NODRAW ) != 0 )
+			{
+				laserVars.effects &= ~EF_NODRAW;
+				laserVars.renderamt = 0;
+				LaserUpdate( true, player, weapon );
+			}
 
-            // Gradual turn on
-            if( laserVars.renderamt < 255 )
-            {
-                laserVars.renderamt += 5;
-            }
+			// Gradual turn on
+			if( laserVars.renderamt < 255 )
+			{
+				laserVars.renderamt += 5;
+			}
 
-            laserVars.scale = this.laser_size;
+			laserVars.scale = this.laser_size;
 
-            Math.MakeVectors( player.pev.v_angle );
-            Vector vecSrc = player.GetGunPosition();
-            Vector vecEnd = vecSrc + ( g_Engine.v_forward * 8192 );
+			Math.MakeVectors( player.pev.v_angle );
+			Vector vecSrc = player.GetGunPosition();
+			Vector vecEnd = vecSrc + ( g_Engine.v_forward * 8192 );
 
-            TraceResult tr;
-            g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
-            g_EntityFuncs.SetOrigin( laser, tr.vecEndPos );
-            return;
-        }
+			TraceResult tr;
+			g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
+			g_EntityFuncs.SetOrigin( laser, tr.vecEndPos );
+			return;
+		}
 
-        if( ( laserVars.effects & EF_NODRAW ) == 0 )
-        {
-            laserVars.effects |= EF_NODRAW;
-            LaserUpdate( false, player, weapon );
-        }
-    }
+		if( ( laserVars.effects & EF_NODRAW ) == 0 )
+		{
+			laserVars.effects |= EF_NODRAW;
+			LaserUpdate( false, player, weapon );
+		}
+	}
 
-    const string GetSchema() const override
-    {
-        return """{
-            "type": "object",
-            "unevaluatedProperties": false,
-            "title": "Weapon config",
-            "description": "weapon-related gameplay modifiers.",
-            "allOf":
-            [
-                "ASWeaponConfig",
-                "ASWeaponLaserConfig"
-            ],
-            "properties":
-            {
-            }
-        }""";
-    }
+	const string GetSchema() const override
+	{
+		return """{
+			"type": "object",
+			"unevaluatedProperties": false,
+			"title": "Weapon config",
+			"description": "weapon-related gameplay modifiers.",
+			"allOf":
+			[
+				"ASWeaponConfig",
+				"ASWeaponLaserConfig"
+			],
+			"properties":
+			{
+			}
+		}""";
+	}
 
-    void Precache() override
-    {
-        g_Game.PrecacheModel( this.player_model_laser );
-        g_Game.PrecacheModel( this.laserdot );
+	void Precache() override
+	{
+		g_Game.PrecacheModel( this.player_model_laser );
+		g_Game.PrecacheModel( this.laserdot );
 
-        g_SoundSystem.PrecacheSound( "weapons/desert_eagle_sight.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/desert_eagle_sight2.wav" );
+		g_SoundSystem.PrecacheSound( "weapons/desert_eagle_sight.wav" );
+		g_SoundSystem.PrecacheSound( "weapons/desert_eagle_sight2.wav" );
 
-        ASWeaponConfig::Precache();
-    }
+		ASWeaponConfig::Precache();
+	}
 
-    bool Register( meta_api::json::v2::json@ config ) override
-    {
-        this.laser_accuracy = float( config[ "laser_accuracy" ] );
-        this.laser_cooldown = float( config[ "laser_cooldown" ] );
-        this.laser_size = float( config[ "laser_size" ] );
+	bool Register( meta_api::json::v2::json@ config ) override
+	{
+		this.laser_accuracy = float( config[ "laser_accuracy" ] );
+		this.laser_cooldown = float( config[ "laser_cooldown" ] );
+		this.laser_size = float( config[ "laser_size" ] );
 
-        return ASWeaponConfig::Register( config );
-    }
+		return ASWeaponConfig::Register( config );
+	}
 }

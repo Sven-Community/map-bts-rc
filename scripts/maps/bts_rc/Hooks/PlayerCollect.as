@@ -17,55 +17,55 @@
 
 namespace Hooks
 {
-    HookReturnCode PlayerCollect( CBaseEntity@ pickup, CBaseEntity@ other )
-    {
-        if( pickup is null || other is null || gpDynamicEquipment.Locked )
-            return HOOK_CONTINUE;
+	HookReturnCode PlayerCollect( CBaseEntity@ pickup, CBaseEntity@ other )
+	{
+		if( pickup is null || other is null || gpDynamicEquipment.Locked )
+			return HOOK_CONTINUE;
 
-        auto player = cast<CBasePlayer@>(other);
+		auto player = cast<CBasePlayer@>(other);
 
-        CBasePlayerWeapon@ weapon = cast<CBasePlayerWeapon@>(pickup);
+		CBasePlayerWeapon@ weapon = cast<CBasePlayerWeapon@>(pickup);
 
-        if( player is null || weapon is null )
-            return HOOK_CONTINUE;
+		if( player is null || weapon is null )
+			return HOOK_CONTINUE;
 
-        ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( weapon.GetClassname() );
+		ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( weapon.GetClassname() );
 
-        // We assume weaponConfig is not null.
-        // If it is null then is a third party weapon.
-        // the map is not designed to have other weapons than ours.
-        // I don't have time to redesign this nor i care.
-        if( weaponConfig is null )
-        {
-            player.RemovePlayerItem( weapon );
-            return HOOK_CONTINUE;
-        }
+		// We assume weaponConfig is not null.
+		// If it is null then is a third party weapon.
+		// the map is not designed to have other weapons than ours.
+		// I don't have time to redesign this nor i care.
+		if( weaponConfig is null )
+		{
+			player.RemovePlayerItem( weapon );
+			return HOOK_CONTINUE;
+		}
 
-        int primaryAmmo = g_PlayerFuncs.GetAmmoIndex( weapon.pszAmmo1() );
-        if( primaryAmmo != WEAPON_NOCLIP )
-            player.SetMaxAmmo( primaryAmmo, weaponConfig.primary_maxammo );
+		int primaryAmmo = g_PlayerFuncs.GetAmmoIndex( weapon.pszAmmo1() );
+		if( primaryAmmo != WEAPON_NOCLIP )
+			player.SetMaxAmmo( primaryAmmo, weaponConfig.primary_maxammo );
 
-        int secondaryAmmo = g_PlayerFuncs.GetAmmoIndex( weapon.pszAmmo2() );
-        if( secondaryAmmo != WEAPON_NOCLIP )
-            player.SetMaxAmmo( secondaryAmmo, weaponConfig.secondary_maxammo );
+		int secondaryAmmo = g_PlayerFuncs.GetAmmoIndex( weapon.pszAmmo2() );
+		if( secondaryAmmo != WEAPON_NOCLIP )
+			player.SetMaxAmmo( secondaryAmmo, weaponConfig.secondary_maxammo );
 
-        if( !weaponConfig.IsCustomWeapon() )
-        {
-            NetworkMessage message( MSG_ONE, NetworkMessages::WeaponList, player.edict() );
-                message.WriteString( weaponConfig.GetName() );
-                message.WriteByte( weapon.m_iPrimaryAmmoType );
-                message.WriteLong( weaponConfig.primary_maxammo );
-                message.WriteByte( weapon.m_iSecondaryAmmoType );
-                message.WriteLong( weaponConfig.secondary_maxammo );
-                message.WriteByte( weaponConfig.slot );
-                message.WriteByte( weaponConfig.position );
-                message.WriteShort( weapon.m_iId );
-                message.WriteByte( weaponConfig.flags );
-            message.End();
-        }
+		if( !weaponConfig.IsCustomWeapon() )
+		{
+			NetworkMessage message( MSG_ONE, NetworkMessages::WeaponList, player.edict() );
+				message.WriteString( weaponConfig.GetName() );
+				message.WriteByte( weapon.m_iPrimaryAmmoType );
+				message.WriteLong( weaponConfig.primary_maxammo );
+				message.WriteByte( weapon.m_iSecondaryAmmoType );
+				message.WriteLong( weaponConfig.secondary_maxammo );
+				message.WriteByte( weaponConfig.slot );
+				message.WriteByte( weaponConfig.position );
+				message.WriteShort( weapon.m_iId );
+				message.WriteByte( weaponConfig.flags );
+			message.End();
+		}
 
-        weaponConfig.WeaponEquiped( player, weapon, GetCharacter( player ) );
+		weaponConfig.WeaponEquiped( player, weapon, GetCharacter( player ) );
 
-        return HOOK_CONTINUE;
-    }
+		return HOOK_CONTINUE;
+	}
 }

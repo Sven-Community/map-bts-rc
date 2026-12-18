@@ -17,130 +17,130 @@
 
 final class ASWeaponUziSDConfig : ASWeaponConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_uzisd";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_uzisd";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_uzisd.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_uzisd.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_uzisd.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_uzisd.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_uzisd.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_uzisd.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "mp5";
-    }
+	const string& get_animation_extension() override
+	{
+		return "mp5";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "9mm";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "9mm";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_uziclip";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_uziclip";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponUziSDAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponUziSDAnim::Draw;
+	}
 
-    void Precache() override
-    {
-        g_SoundSystem.PrecacheSound( "weapons/pl_gun2.wav" );
-        ASWeaponConfig::Precache();
-    }
+	void Precache() override
+	{
+		g_SoundSystem.PrecacheSound( "weapons/pl_gun2.wav" );
+		ASWeaponConfig::Precache();
+	}
 
-    const uint8 get_hands_group() override
-    {
-        return 2;
-    }
+	const uint8 get_hands_group() override
+	{
+		return 2;
+	}
 }
 
 ASWeaponUziSDConfig gpWeaponUziSDConfig;
 
 enum WeaponUziSDAnim
 {
-    Idle1 = 0,
-    Idle2,
-    Idle3,
-    Reload,
-    Draw,
-    Shoot,
-    Draw2,
-    Hhhhh,
-    AkimboPull,
-    AkimboIdle,
-    AkimboReloadRight,
-    AkimboReloadLeft,
-    AkimboReloadBoth,
-    AkimboShootLeft,
-    AkimboShootRight,
-    AkimboShootBoth,
-    AkimboDeploy
+	Idle1 = 0,
+	Idle2,
+	Idle3,
+	Reload,
+	Draw,
+	Shoot,
+	Draw2,
+	Hhhhh,
+	AkimboPull,
+	AkimboIdle,
+	AkimboReloadRight,
+	AkimboReloadLeft,
+	AkimboReloadBoth,
+	AkimboShootLeft,
+	AkimboShootRight,
+	AkimboShootBoth,
+	AkimboDeploy
 };
 
 class weapon_bts_uzisd : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponUziSDConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponUziSDConfig;
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+	}
 
-    void PrimaryAttack()
-    {
-        CBasePlayer@ player = this.owner;
+	void PrimaryAttack()
+	{
+		CBasePlayer@ player = this.owner;
 
-        bool isTrainedPersonal = util::IsTrainedPersonal( player );
-        this.SetCooldown( isTrainedPersonal, AttackType::Primary );
+		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		this.SetCooldown( isTrainedPersonal, AttackType::Primary );
 
-        if( self.m_iClip <= 0 )
-            return;
+		if( self.m_iClip <= 0 )
+			return;
 
-        // In Uzi SD we play weapons/pl_gun2.wav at full volume, and bts_rc/weapons/uzi_fire1.wav at 0.3f volume!
-        bullet.Weapon( this )
-            .Sound( "weapons/pl_gun2.wav", Math.RandomFloat( 0.92f, 1.0f ), 98 + Math.RandomLong( 0, 3 ), QUIET_GUN_VOLUME )
-            .Shell( models::shell )
-            .Flash( 0, false )
-            .Animation( WeaponUziSDAnim::Shoot )
-        .Fire();
-        PlaySound( "bts_rc/weapons/uzi_fire1.wav", 0.3f, 98 + Math.RandomLong( 0, 3 ) );
+		// In Uzi SD we play weapons/pl_gun2.wav at full volume, and bts_rc/weapons/uzi_fire1.wav at 0.3f volume!
+		bullet.Weapon( this )
+			.Sound( "weapons/pl_gun2.wav", Math.RandomFloat( 0.92f, 1.0f ), 98 + Math.RandomLong( 0, 3 ), QUIET_GUN_VOLUME )
+			.Shell( models::shell )
+			.Flash( 0, false )
+			.Animation( WeaponUziSDAnim::Shoot )
+		.Fire();
+		PlaySound( "bts_rc/weapons/uzi_fire1.wav", 0.3f, 98 + Math.RandomLong( 0, 3 ) );
 
-        self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
-    }
+		self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
+	}
 
-    float Idle() override
-    {
-        switch( Math.RandomLong( 0, 2 ) )
-        {
-            case 0:
-                PlayAnim( WeaponUziSDAnim::Idle1 );
-                break;
-            case 1:
-                PlayAnim( WeaponUziSDAnim::Idle2 );
-                break;
-            default:
-                PlayAnim( WeaponUziSDAnim::Idle3 );
-                break;
-        }
+	float Idle() override
+	{
+		switch( Math.RandomLong( 0, 2 ) )
+		{
+			case 0:
+				PlayAnim( WeaponUziSDAnim::Idle1 );
+				break;
+			case 1:
+				PlayAnim( WeaponUziSDAnim::Idle2 );
+				break;
+			default:
+				PlayAnim( WeaponUziSDAnim::Idle3 );
+				break;
+		}
 
-        return Math.RandomFloat( 7.0f, 9.0f );
-    }
+		return Math.RandomFloat( 7.0f, 9.0f );
+	}
 }

@@ -21,131 +21,131 @@
 
 final class ASZombieUncrabConfig : IConfigurable
 {
-    const string& GetName() const override {
-        return "zombie_uncrab";
-    }
+	const string& GetName() const override {
+		return "zombie_uncrab";
+	}
 
-    const string GetSchema() const override {
-        return """{
-            "type": "object",
-            "unevaluatedProperties": false,
-            "description": "Controls headcrab detachment behavior from zombies.",
-            "allOf":
-            [
-                "IConfigurable"
-            ],
-            "properties":
-            {
-                "track_health":
-                {
-                    "type": "boolean",
-                    "description": "If true, spawning depends on damage dealt. Otherwise always spawns with full health"
-                }
-            }
-        }""";
-    }
+	const string GetSchema() const override {
+		return """{
+			"type": "object",
+			"unevaluatedProperties": false,
+			"description": "Controls headcrab detachment behavior from zombies.",
+			"allOf":
+			[
+				"IConfigurable"
+			],
+			"properties":
+			{
+				"track_health":
+				{
+					"type": "boolean",
+					"description": "If true, spawning depends on damage dealt. Otherwise always spawns with full health"
+				}
+			}
+		}""";
+	}
 
-    bool m_TrackHealth;
+	bool m_TrackHealth;
 
-    const bool get_TrackHealth() const {
-        return this.m_TrackHealth;
-    }
+	const bool get_TrackHealth() const {
+		return this.m_TrackHealth;
+	}
 
-    bool Register( meta_api::json::v2::json@ config ) override
-    {
-        if( !bool( config[ "active" ] ) )
-            return false;
+	bool Register( meta_api::json::v2::json@ config ) override
+	{
+		if( !bool( config[ "active" ] ) )
+			return false;
 
-        if( g_MapConfig.MapLoading )
-            @gpZombieUncrab = this;
+		if( g_MapConfig.MapLoading )
+			@gpZombieUncrab = this;
 
-        this.m_TrackHealth = bool( config[ "track_health" ] );
+		this.m_TrackHealth = bool( config[ "track_health" ] );
 
-        return true;
-    }
+		return true;
+	}
 
-    bool IsValid( CBaseEntity@ zombie )
-    {
-        if( zombie is null )
-            return false;
+	bool IsValid( CBaseEntity@ zombie )
+	{
+		if( zombie is null )
+			return false;
 
-        // "Prisoner" flag on test map zombies
-        if( gpMap == MAP::TEST_CHAMBER && ( zombie.pev.spawnflags & 16 ) != 0 )
-            return false;
+		// "Prisoner" flag on test map zombies
+		if( gpMap == MAP::TEST_CHAMBER && ( zombie.pev.spawnflags & 16 ) != 0 )
+			return false;
 
-        string classname = zombie.GetClassname();
+		string classname = zombie.GetClassname();
 
-        if( "monster_zombie" != classname
-        && "monster_gonome" != classname
-        && "monster_zombie_soldier" != classname
-        && "monster_zombie_barney" != classname )
-            return false;
+		if( "monster_zombie" != classname
+		&& "monster_gonome" != classname
+		&& "monster_zombie_soldier" != classname
+		&& "monster_zombie_barney" != classname )
+			return false;
 
-        return true;
-    }
+		return true;
+	}
 
-    void RelocateHeadcrab( EHandle entity, float height, float headcrab_damage )
-    {
-        if( !entity.IsValid() )
-            return;
+	void RelocateHeadcrab( EHandle entity, float height, float headcrab_damage )
+	{
+		if( !entity.IsValid() )
+			return;
 
-        auto headcrab = cast<CBaseMonster@>( entity.GetEntity() );
+		auto headcrab = cast<CBaseMonster@>( entity.GetEntity() );
 
-        if( headcrab is null )
-            return;
+		if( headcrab is null )
+			return;
 
-        // Jump sequence
-        headcrab.pev.sequence = 10;
+		// Jump sequence
+		headcrab.pev.sequence = 10;
 
-        headcrab.pev.flags &= ~FL_ONGROUND;
-        headcrab.pev.origin.z = height;
-        g_EntityFuncs.SetOrigin( headcrab, headcrab.pev.origin );
+		headcrab.pev.flags &= ~FL_ONGROUND;
+		headcrab.pev.origin.z = height;
+		g_EntityFuncs.SetOrigin( headcrab, headcrab.pev.origin );
 
-        // Damage headcrab based on how much damage the zombie got on the headcrab
-        if( headcrab_damage > 0.0 )
-            headcrab.TakeDamage( null, null, headcrab_damage, ( DMG_GENERIC | DMG_NEVERGIB ) );
+		// Damage headcrab based on how much damage the zombie got on the headcrab
+		if( headcrab_damage > 0.0 )
+			headcrab.TakeDamage( null, null, headcrab_damage, ( DMG_GENERIC | DMG_NEVERGIB ) );
 
-        headcrab.pev.velocity.x = Math.RandomFloat( -50, 50 );
-        headcrab.pev.velocity.y = Math.RandomFloat( -50, 50 );
-        headcrab.pev.velocity.z = Math.RandomFloat( 50, 150 );
-    }
+		headcrab.pev.velocity.x = Math.RandomFloat( -50, 50 );
+		headcrab.pev.velocity.y = Math.RandomFloat( -50, 50 );
+		headcrab.pev.velocity.z = Math.RandomFloat( 50, 150 );
+	}
 
-    CBaseEntity@ Create( CBaseMonster@ monster, CBaseEntity@ attacker, int gib, dictionary@ data )
-    {
-        if( !this.IsValid( monster ) || !Server::FreeEdicts(1) )
-            return null;
+	CBaseEntity@ Create( CBaseMonster@ monster, CBaseEntity@ attacker, int gib, dictionary@ data )
+	{
+		if( !this.IsValid( monster ) || !Server::FreeEdicts(1) )
+			return null;
 
-        float headcrab_damage = 0.0f;
+		float headcrab_damage = 0.0f;
 
-        // Check if the stored received damage is less than a headcrab's HP
-        if( this.m_TrackHealth )
-            headcrab_damage = float( data[ "headcrab_damage" ] );
+		// Check if the stored received damage is less than a headcrab's HP
+		if( this.m_TrackHealth )
+			headcrab_damage = float( data[ "headcrab_damage" ] );
 
-        monster.SetBodygroup( 1, 1 );
+		monster.SetBodygroup( 1, 1 );
 
-        if( gib != GIB_ALWAYS )
-        {
-            // If the monster hasn't been gibed then make sure it supports the "no crab" bodygroup
-            if( monster.GetBodygroup( 1 ) != 1 )
-                return null;
-        }
+		if( gib != GIB_ALWAYS )
+		{
+			// If the monster hasn't been gibed then make sure it supports the "no crab" bodygroup
+			if( monster.GetBodygroup( 1 ) != 1 )
+				return null;
+		}
 
-        Vector origin, angles;
-        monster.GetAttachment( ( monster.GetClassname() == "monster_gonome" ? 1 : 0 ), origin, angles );
+		Vector origin, angles;
+		monster.GetAttachment( ( monster.GetClassname() == "monster_gonome" ? 1 : 0 ), origin, angles );
 
-        auto headcrab = g_EntityFuncs.Create( "monster_headcrab", origin, monster.pev.angles, false, monster.edict() );
+		auto headcrab = g_EntityFuncs.Create( "monster_headcrab", origin, monster.pev.angles, false, monster.edict() );
 
-        if( headcrab is null )
-            return null;
+		if( headcrab is null )
+			return null;
 
-        Hooks::SquadmakerSpawn( monster, headcrab );
+		Hooks::SquadmakerSpawn( monster, headcrab );
 
-        // Make crab think earlier so it does drop to floor before relocate is called
-        headcrab.pev.nextthink = g_Engine.time;
-        g_Scheduler.SetTimeout( @this, "RelocateHeadcrab", 0.05f, EHandle(headcrab), origin.z, headcrab_damage );
+		// Make crab think earlier so it does drop to floor before relocate is called
+		headcrab.pev.nextthink = g_Engine.time;
+		g_Scheduler.SetTimeout( @this, "RelocateHeadcrab", 0.05f, EHandle(headcrab), origin.z, headcrab_damage );
 
-        return @headcrab;
-    }
+		return @headcrab;
+	}
 }
 
 ASZombieUncrabConfig@ gpZombieUncrab = null;

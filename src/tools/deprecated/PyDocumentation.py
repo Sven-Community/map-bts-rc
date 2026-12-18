@@ -5,113 +5,113 @@ from main import *
 
 class PyDocumentation( PyTest ):
 
-    def Build( self ) -> bool:
+	def Build( self ) -> bool:
 
-        def loadSchemaObject() -> dict:
-            schemaPath: str = os.path.join( gpWorkspace, "scripts", "maps", "bts_rc", "schema.json" );
-            with open( schemaPath, "r", encoding="utf-8" ) as file:
-                return json.load( file );
-            self.Log( "Error: Couldn't open {}", schemaPath );
-            sys.exit(1);
+		def loadSchemaObject() -> dict:
+			schemaPath: str = os.path.join( gpWorkspace, "scripts", "maps", "bts_rc", "schema.json" );
+			with open( schemaPath, "r", encoding="utf-8" ) as file:
+				return json.load( file );
+			self.Log( "Error: Couldn't open {}", schemaPath );
+			sys.exit(1);
 
-        # supports only internal refs (#/$defs/...)
-        def resolveSchemaRef( schema: dict, ref: str ) -> dict:
-            refNormalized: str = ref.strip( "#/" );
-            refParts: list[str] = refNormalized.split( "/" );
-            node: dict = schema
-            for p in refParts:
-                node = node[p];
-            return node;
+		# supports only internal refs (#/$defs/...)
+		def resolveSchemaRef( schema: dict, ref: str ) -> dict:
+			refNormalized: str = ref.strip( "#/" );
+			refParts: list[str] = refNormalized.split( "/" );
+			node: dict = schema
+			for p in refParts:
+				node = node[p];
+			return node;
 
-        def buildRow( name: str, fullname: str, prop: dict, is_pattern: Optional[bool] = False )-> dict:
-            return {
-                "name": name,
-                "fullname": fullname,
-                "type": prop.get( "type", "object" ),
-                "description": prop.get( "description", gpEmptyString ),
-                "default": prop.get( "default", gpEmptyString ),
-                "pattern": is_pattern
-            };
+		def buildRow( name: str, fullname: str, prop: dict, is_pattern: Optional[bool] = False )-> dict:
+			return {
+				"name": name,
+				"fullname": fullname,
+				"type": prop.get( "type", "object" ),
+				"description": prop.get( "description", gpEmptyString ),
+				"default": prop.get( "default", gpEmptyString ),
+				"pattern": is_pattern
+			};
 
-        def extractSchemaProperties( schema, root, path: Optional[str] = gpEmptyString ):
+		def extractSchemaProperties( schema, root, path: Optional[str] = gpEmptyString ):
 
-            rows: list[dict] = [];
+			rows: list[dict] = [];
 
-            props: dict = schema.get( "properties", { } );
+			props: dict = schema.get( "properties", { } );
 
-            if "additionalProperties" in schema:
-                additionalProperties: dict = schema.get( "additionalProperties" );
-                props[ "additionalProperties" ] = additionalProperties;
+			if "additionalProperties" in schema:
+				additionalProperties: dict = schema.get( "additionalProperties" );
+				props[ "additionalProperties" ] = additionalProperties;
 
-            for name, prop in props.items():
+			for name, prop in props.items():
 
-                objType: str = prop.get( "type" );
+				objType: str = prop.get( "type" );
 
-                formatedName = name;
+				formatedName = name;
 
-                if name == "additionalProperties":
-                    formatedName = f"<span class=\"prop-separator\">[</span>{objType}<span class=\"prop-separator\">]</span>";
+				if name == "additionalProperties":
+					formatedName = f"<span class=\"prop-separator\">[</span>{objType}<span class=\"prop-separator\">]</span>";
 
-                if path:
-                    full_path = f"<span class=\"prop-object\">{path}</span><span class=\"prop-separator\">-></span>{formatedName}";
-                else:
-                    full_path = formatedName;
+				if path:
+					full_path = f"<span class=\"prop-object\">{path}</span><span class=\"prop-separator\">-></span>{formatedName}";
+				else:
+					full_path = formatedName;
 
-                rows.append( buildRow( name, full_path, prop ) );
+				rows.append( buildRow( name, full_path, prop ) );
 
-                # recursion
-                if objType == "object":
-                    rows += extractSchemaProperties( prop, root, full_path );
+				# recursion
+				if objType == "object":
+					rows += extractSchemaProperties( prop, root, full_path );
 
-                if "$ref" in prop:
-                    ref_obj: dict = resolveSchemaRef( root, prop[ "$ref" ] );
-                    rows += extractSchemaProperties( ref_obj, root, full_path );
+				if "$ref" in prop:
+					ref_obj: dict = resolveSchemaRef( root, prop[ "$ref" ] );
+					rows += extractSchemaProperties( ref_obj, root, full_path );
 
-            return rows;
+			return rows;
 
-        def generateHTML( rows ):
-            html: list[str] = [];
+		def generateHTML( rows ):
+			html: list[str] = [];
 
-            html.append("""
+			html.append("""
 <table class="schema-table">
 <thead>
 <tr>
-    <th>Name</th>
-    <th>Type</th>
-    <th>Description</th>
+	<th>Name</th>
+	<th>Type</th>
+	<th>Description</th>
 </tr>
 </thead>
 <tbody>
 """ );
 
-            for r in rows:
-                html.append(f"""
+			for r in rows:
+				html.append(f"""
 <tr class="schema-row" data-description="{r['description']}">
-    <td>
-        <span class="prop-name" data-copy="{r['name']}">
-            {r['fullname']}
-        </span>
-    </td>
-    <td>{r['type']}</td>
-    <td>{r['description']}</td>
+	<td>
+		<span class="prop-name" data-copy="{r['name']}">
+			{r['fullname']}
+		</span>
+	</td>
+	<td>{r['type']}</td>
+	<td>{r['description']}</td>
 </tr>
 """ );
 
-            html.append("</tbody></table>")
+			html.append("</tbody></table>")
 
-            return "\n".join(html)
+			return "\n".join(html)
 
-        schema = loadSchemaObject();
+		schema = loadSchemaObject();
 
-        rows = extractSchemaProperties( schema, schema )
-        html = generateHTML(rows)
+		rows = extractSchemaProperties( schema, schema )
+		html = generateHTML(rows)
 
-        documentationPath: str = os.path.join( gpWorkspace, "docs", "configuration.html" );
+		documentationPath: str = os.path.join( gpWorkspace, "docs", "configuration.html" );
 
-        documentationFile = pathlib.Path( documentationPath );
+		documentationFile = pathlib.Path( documentationPath );
 
-        documentationFile.write_text( html, encoding="utf-8" );
+		documentationFile.write_text( html, encoding="utf-8" );
 
-        self.Log( "Generated documentation at {}", documentationPath.replace( gpWorkspace, "" ) );
+		self.Log( "Generated documentation at {}", documentationPath.replace( gpWorkspace, "" ) );
 
-        return True;
+		return True;

@@ -20,63 +20,63 @@ funcdef CBaseEntity@ PlayerEntityList_NewEntityCallback( CBasePlayer@ );
 // Auxiliary class to store a entity of your choice for each player
 class PlayerEntityList
 {
-    protected
-        array<Handle@> m_Entities( g_Engine.maxClients );
+	protected
+		array<Handle@> m_Entities( g_Engine.maxClients );
 
-    protected
-        PlayerEntityList_NewEntityCallback@ m_CreateCallback;
+	protected
+		PlayerEntityList_NewEntityCallback@ m_CreateCallback;
 
-    // Set the callback used when the system wants to initialize a new entity.
-    PlayerEntityList@ SetCallbackInitialization( PlayerEntityList_NewEntityCallback@ pfn )
-    {
-        @this.m_CreateCallback = pfn;
-        return this;
-    }
+	// Set the callback used when the system wants to initialize a new entity.
+	PlayerEntityList@ SetCallbackInitialization( PlayerEntityList_NewEntityCallback@ pfn )
+	{
+		@this.m_CreateCallback = pfn;
+		return this;
+	}
 
-    PlayerEntityList() {}
+	PlayerEntityList() {}
 
-    PlayerEntityList( PlayerEntityList_NewEntityCallback@ pfn )
-    {
-        this.SetCallbackInitialization( pfn );
-    }
+	PlayerEntityList( PlayerEntityList_NewEntityCallback@ pfn )
+	{
+		this.SetCallbackInitialization( pfn );
+	}
 
-    const array<Handle@>@ get_Entities() const property
-    {
-        return @this.m_Entities;
-    }
+	const array<Handle@>@ get_Entities() const property
+	{
+		return @this.m_Entities;
+	}
 
-    Handle@ opIndex( int player ) const
-    {
-        if( player < 0 || player >= int(this.m_Entities.length()) )
-            return null;
+	Handle@ opIndex( int player ) const
+	{
+		if( player < 0 || player >= int(this.m_Entities.length()) )
+			return null;
 
-        return this.opIndex( g_PlayerFuncs.FindPlayerByIndex( player ) );
-    }
+		return this.opIndex( g_PlayerFuncs.FindPlayerByIndex( player ) );
+	}
 
-    // Get the entity corresponding to the given player.
-    Handle@ opIndex( CBasePlayer@ player ) const
-    {
-        if( player is null )
-            return null;
+	// Get the entity corresponding to the given player.
+	Handle@ opIndex( CBasePlayer@ player ) const
+	{
+		if( player is null )
+			return null;
 
-        int index = player.entindex() - 1;
+		int index = player.entindex() - 1;
 
-        Handle@ entity = this.m_Entities[ index ];
+		Handle@ entity = this.m_Entities[ index ];
 
-        if( ( entity is null || !entity.Valid ) && this.m_CreateCallback !is null )
-        {
-            @this.m_Entities[ index ] = Handle( this.m_CreateCallback( player ) );
-        }
+		if( ( entity is null || !entity.Valid ) && this.m_CreateCallback !is null )
+		{
+			@this.m_Entities[ index ] = Handle( this.m_CreateCallback( player ) );
+		}
 
-        return entity;
-    }
+		return entity;
+	}
 
-    // Get the entity corresponding to the given player.
-    Handle@ opIndex( CBaseEntity@ player ) const
-    {
-        if( player is null || !player.IsPlayer() )
-            return null;
+	// Get the entity corresponding to the given player.
+	Handle@ opIndex( CBaseEntity@ player ) const
+	{
+		if( player is null || !player.IsPlayer() )
+			return null;
 
-        return this.opIndex( cast<CBasePlayer@>( player ) );
-    }
+		return this.opIndex( cast<CBasePlayer@>( player ) );
+	}
 }

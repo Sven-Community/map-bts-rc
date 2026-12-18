@@ -1,287 +1,287 @@
 {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "unevaluatedProperties": false,
-    "required":
-    [
-        "captions"
-    ],
-    "allOf":
-    [
-        {
-            "$ref": "#/$defs/shared"
-        }
-    ],
-    "properties":
-    {
-        "$schema":
-        {
-            "type": "string",
-            "description": "Reference to the JSON schema file used for validation and editor hinting."
-        },
-        "music":
-        {
-            "type": "string",
-            "description": "Music to play when there is not a specific difficulty music defined."
-        },
-        "music_0":
-        {
-            "type": "string",
-            "description": "Music to play when difficulty is 0."
-        },
-        "music_1":
-        {
-            "type": "string",
-            "description": "Music to play when difficulty is 1."
-        },
-        "music_2":
-        {
-            "type": "string",
-            "description": "Music to play when difficulty is 2."
-        },
-        "music_3":
-        {
-            "type": "string",
-            "description": "Music to play when difficulty is 3."
-        },
-        "music_4":
-        {
-            "type": "string",
-            "description": "Music to play when difficulty is 4."
-        },
-        "music_5":
-        {
-            "type": "string",
-            "description": "Music to play when difficulty is 5."
-        },
-        "captions":
-        {
-            "type": "array",
-            "description": "Ordered captions. The AngelScript JSON V1 parser exposes the array entries as numeric dictionary keys.",
-            "items":
-            {
-                "type": "object",
-                "description": "One caption parsed into an ASCaption. Caption properties persist until explicitly changed by a later entry; message, target, and delay are cleared for every new entry.",
-                "unevaluatedProperties": false,
-                "allOf":
-                [
-                    {
-                        "$ref": "#/$defs/shared"
-                    }
-                ],
-                "required":
-                [
-                    "message"
-                ],
-                "properties":
-                {
-                    "shared": { "$ref": "#/$defs/shared" },
-                    "message":
-                    {
-                        "type": "string",
-                        "description": "Text displayed to players. Use escaped newline characters (\\n) for line breaks."
-                    },
-                    "scroll":
-                    {
-                        "type": "boolean",
-                        "description": "When true, the caption uses scrolling HUD mode. When false, it uses normal HUD text timing."
-                    },
-                    "x":
-                    {
-                        "type": "number",
-                        "description": "Horizontal HUD position for non-scrolling captions. -1.0 centers the text."
-                    },
-                    "y":
-                    {
-                        "type": "number",
-                        "description": "Vertical HUD position for non-scrolling captions. -1.0 centers the text."
-                    },
-                    "fadeintime":
-                    {
-                        "type": "number",
-                        "description": "Fade-in duration in seconds for non-scrolling captions."
-                    },
-                    "fadeouttime":
-                    {
-                        "type": "number",
-                        "description": "Fade-out duration in seconds for non-scrolling captions."
-                    },
-                    "holdtime":
-                    {
-                        "type": "number",
-                        "description": "Time in seconds that a non-scrolling caption remains visible."
-                    },
-                    "fxtime":
-                    {
-                        "type": "number",
-                        "description": "HUD effect timing in seconds for non-scrolling captions."
-                    },
-                    "effect":
-                    {
-                        "type": "integer",
-                        "description": "HUD text effect used by non-scrolling captions."
-                    },
-                    "rgb":
-                    {
-                        "type": "array",
-                        "description": "Primary text color.",
-                        "prefixItems":
-                        [
-                            {
-                                "type": "integer",
-                                "description": "Red",
-                                "minimum": 0,
-                                "maximum": 255
-                            },
-                            {
-                                "type": "integer",
-                                "description": "Green",
-                                "minimum": 0,
-                                "maximum": 255
-                            },
-                            {
-                                "type": "integer",
-                                "description": "Blue",
-                                "minimum": 0,
-                                "maximum": 255
-                            }
-                        ],
-                        "items": false
-                    },
-                    "rgb2":
-                    {
-                        "type": "array",
-                        "description": "Secondary text color for non-scrolling captions.",
-                        "prefixItems":
-                        [
-                            {
-                                "type": "integer",
-                                "description": "Red",
-                                "minimum": 0,
-                                "maximum": 255
-                            },
-                            {
-                                "type": "integer",
-                                "description": "Green",
-                                "minimum": 0,
-                                "maximum": 255
-                            },
-                            {
-                                "type": "integer",
-                                "description": "Blue",
-                                "minimum": 0,
-                                "maximum": 255
-                            }
-                        ],
-                        "items": false
-                    },
-                    "scroll_rate":
-                    {
-                        "type": "number",
-                        "description": "Vertical position change applied on each scrolling update."
-                    },
-                    "scroll_think":
-                    {
-                        "type": "number",
-                        "description": "Scrolling update interval in seconds."
-                    }
-                }
-            }
-        }
-    },
-    "$defs":
-    {
-        "shared":
-        {
-            "type": "object",
-            "properties":
-            {
-                "screen_fadetime":
-                {
-                    "type": "number",
-                    "description": "Hold time duration for screen fade."
-                },
-                "screen_fadein":
-                {
-                    "type": "number",
-                    "description": "Fade in time duration for screen fade."
-                },
-                "screen_fadeout":
-                {
-                    "type": "number",
-                    "description": "Fade out time duration for screen fade."
-                },
-                "target":
-                {
-                    "type": "string",
-                    "description": "Target to fire when there is not a specific difficulty target defined."
-                },
-                "delay":
-                {
-                    "type": "number",
-                    "description": "Delay in seconds before firing 'target'"
-                },
-                "target_0":
-                {
-                    "type": "string",
-                    "description": "Target to fire when difficulty is 0."
-                },
-                "delay_0":
-                {
-                    "type": "number",
-                    "description": "Delay in seconds before firing 'target_0'"
-                },
-                "target_1":
-                {
-                    "type": "string",
-                    "description": "Target to fire when difficulty is 1."
-                },
-                "delay_1":
-                {
-                    "type": "number",
-                    "description": "Delay in seconds before firing 'target_1'"
-                },
-                "target_2":
-                {
-                    "type": "string",
-                    "description": "Target to fire when difficulty is 2."
-                },
-                "delay_2":
-                {
-                    "type": "number",
-                    "description": "Delay in seconds before firing 'target_2'"
-                },
-                "target_3":
-                {
-                    "type": "string",
-                    "description": "Target to fire when difficulty is 3."
-                },
-                "delay_3":
-                {
-                    "type": "number",
-                    "description": "Delay in seconds before firing 'target_3'"
-                },
-                "target_4":
-                {
-                    "type": "string",
-                    "description": "Target to fire when difficulty is 4."
-                },
-                "delay_4":
-                {
-                    "type": "number",
-                    "description": "Delay in seconds before firing 'target_4'"
-                },
-                "target_5":
-                {
-                    "type": "string",
-                    "description": "Target to fire when difficulty is 5."
-                },
-                "delay_5":
-                {
-                    "type": "number",
-                    "description": "Delay in seconds before firing 'target_5'"
-                }
-            }
-        }
-    }
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"unevaluatedProperties": false,
+	"required":
+	[
+		"captions"
+	],
+	"allOf":
+	[
+		{
+			"$ref": "#/$defs/shared"
+		}
+	],
+	"properties":
+	{
+		"$schema":
+		{
+			"type": "string",
+			"description": "Reference to the JSON schema file used for validation and editor hinting."
+		},
+		"music":
+		{
+			"type": "string",
+			"description": "Music to play when there is not a specific difficulty music defined."
+		},
+		"music_0":
+		{
+			"type": "string",
+			"description": "Music to play when difficulty is 0."
+		},
+		"music_1":
+		{
+			"type": "string",
+			"description": "Music to play when difficulty is 1."
+		},
+		"music_2":
+		{
+			"type": "string",
+			"description": "Music to play when difficulty is 2."
+		},
+		"music_3":
+		{
+			"type": "string",
+			"description": "Music to play when difficulty is 3."
+		},
+		"music_4":
+		{
+			"type": "string",
+			"description": "Music to play when difficulty is 4."
+		},
+		"music_5":
+		{
+			"type": "string",
+			"description": "Music to play when difficulty is 5."
+		},
+		"captions":
+		{
+			"type": "array",
+			"description": "Ordered captions. The AngelScript JSON V1 parser exposes the array entries as numeric dictionary keys.",
+			"items":
+			{
+				"type": "object",
+				"description": "One caption parsed into an ASCaption. Caption properties persist until explicitly changed by a later entry; message, target, and delay are cleared for every new entry.",
+				"unevaluatedProperties": false,
+				"allOf":
+				[
+					{
+						"$ref": "#/$defs/shared"
+					}
+				],
+				"required":
+				[
+					"message"
+				],
+				"properties":
+				{
+					"shared": { "$ref": "#/$defs/shared" },
+					"message":
+					{
+						"type": "string",
+						"description": "Text displayed to players. Use escaped newline characters (\\n) for line breaks."
+					},
+					"scroll":
+					{
+						"type": "boolean",
+						"description": "When true, the caption uses scrolling HUD mode. When false, it uses normal HUD text timing."
+					},
+					"x":
+					{
+						"type": "number",
+						"description": "Horizontal HUD position for non-scrolling captions. -1.0 centers the text."
+					},
+					"y":
+					{
+						"type": "number",
+						"description": "Vertical HUD position for non-scrolling captions. -1.0 centers the text."
+					},
+					"fadeintime":
+					{
+						"type": "number",
+						"description": "Fade-in duration in seconds for non-scrolling captions."
+					},
+					"fadeouttime":
+					{
+						"type": "number",
+						"description": "Fade-out duration in seconds for non-scrolling captions."
+					},
+					"holdtime":
+					{
+						"type": "number",
+						"description": "Time in seconds that a non-scrolling caption remains visible."
+					},
+					"fxtime":
+					{
+						"type": "number",
+						"description": "HUD effect timing in seconds for non-scrolling captions."
+					},
+					"effect":
+					{
+						"type": "integer",
+						"description": "HUD text effect used by non-scrolling captions."
+					},
+					"rgb":
+					{
+						"type": "array",
+						"description": "Primary text color.",
+						"prefixItems":
+						[
+							{
+								"type": "integer",
+								"description": "Red",
+								"minimum": 0,
+								"maximum": 255
+							},
+							{
+								"type": "integer",
+								"description": "Green",
+								"minimum": 0,
+								"maximum": 255
+							},
+							{
+								"type": "integer",
+								"description": "Blue",
+								"minimum": 0,
+								"maximum": 255
+							}
+						],
+						"items": false
+					},
+					"rgb2":
+					{
+						"type": "array",
+						"description": "Secondary text color for non-scrolling captions.",
+						"prefixItems":
+						[
+							{
+								"type": "integer",
+								"description": "Red",
+								"minimum": 0,
+								"maximum": 255
+							},
+							{
+								"type": "integer",
+								"description": "Green",
+								"minimum": 0,
+								"maximum": 255
+							},
+							{
+								"type": "integer",
+								"description": "Blue",
+								"minimum": 0,
+								"maximum": 255
+							}
+						],
+						"items": false
+					},
+					"scroll_rate":
+					{
+						"type": "number",
+						"description": "Vertical position change applied on each scrolling update."
+					},
+					"scroll_think":
+					{
+						"type": "number",
+						"description": "Scrolling update interval in seconds."
+					}
+				}
+			}
+		}
+	},
+	"$defs":
+	{
+		"shared":
+		{
+			"type": "object",
+			"properties":
+			{
+				"screen_fadetime":
+				{
+					"type": "number",
+					"description": "Hold time duration for screen fade."
+				},
+				"screen_fadein":
+				{
+					"type": "number",
+					"description": "Fade in time duration for screen fade."
+				},
+				"screen_fadeout":
+				{
+					"type": "number",
+					"description": "Fade out time duration for screen fade."
+				},
+				"target":
+				{
+					"type": "string",
+					"description": "Target to fire when there is not a specific difficulty target defined."
+				},
+				"delay":
+				{
+					"type": "number",
+					"description": "Delay in seconds before firing 'target'"
+				},
+				"target_0":
+				{
+					"type": "string",
+					"description": "Target to fire when difficulty is 0."
+				},
+				"delay_0":
+				{
+					"type": "number",
+					"description": "Delay in seconds before firing 'target_0'"
+				},
+				"target_1":
+				{
+					"type": "string",
+					"description": "Target to fire when difficulty is 1."
+				},
+				"delay_1":
+				{
+					"type": "number",
+					"description": "Delay in seconds before firing 'target_1'"
+				},
+				"target_2":
+				{
+					"type": "string",
+					"description": "Target to fire when difficulty is 2."
+				},
+				"delay_2":
+				{
+					"type": "number",
+					"description": "Delay in seconds before firing 'target_2'"
+				},
+				"target_3":
+				{
+					"type": "string",
+					"description": "Target to fire when difficulty is 3."
+				},
+				"delay_3":
+				{
+					"type": "number",
+					"description": "Delay in seconds before firing 'target_3'"
+				},
+				"target_4":
+				{
+					"type": "string",
+					"description": "Target to fire when difficulty is 4."
+				},
+				"delay_4":
+				{
+					"type": "number",
+					"description": "Delay in seconds before firing 'target_4'"
+				},
+				"target_5":
+				{
+					"type": "string",
+					"description": "Target to fire when difficulty is 5."
+				},
+				"delay_5":
+				{
+					"type": "number",
+					"description": "Delay in seconds before firing 'target_5'"
+				}
+			}
+		}
+	}
 }

@@ -17,47 +17,47 @@
 
 namespace Hooks
 {
-    void SquadmakerSpawn( CBaseMonster@ squad, CBaseEntity@ entity ) // disable-line W118
-    {
-        if( entity is null )
-            return;
+	void SquadmakerSpawn( CBaseMonster@ squad, CBaseEntity@ entity ) // disable-line W118
+	{
+		if( entity is null )
+			return;
 
-        auto ckv = squad.GetCustomKeyvalues();
+		auto ckv = squad.GetCustomKeyvalues();
 
-        // Get squadmaker custom keyvalues and pass them to childs
-        {
-            auto@ customKeyValues = CustomKeyValues::GetCustomKeyvalues();
-            const uint length = customKeyValues.length();
+		// Get squadmaker custom keyvalues and pass them to childs
+		{
+			auto@ customKeyValues = CustomKeyValues::GetCustomKeyvalues();
+			const uint length = customKeyValues.length();
 
-            for( uint ui = 0; ui < length; ui++ )
-            {
-                const CustomKeyValues@ copyKeyvalues = customKeyValues[ui];
-                copyKeyvalues.CopyOver( ckv, entity );
-            }
-        }
+			for( uint ui = 0; ui < length; ui++ )
+			{
+				const CustomKeyValues@ copyKeyvalues = customKeyValues[ui];
+				copyKeyvalues.CopyOver( ckv, entity );
+			}
+		}
 
-        EntityOverriden::Register( entity, cast<CBaseMonster@>(entity) );
+		EntityOverriden::Register( entity, cast<CBaseMonster@>(entity) );
 
-        // Swap a specific squadmaker to a random location.
-        if( ckv.GetKeyvalue( "$i_randomize_squad" ).GetInteger() == 1 )
-        {
-            if( squad !is null || !g_EntityFuncs.IsValidEntity( squad.pev.owner ) )
-            {
-                if( g_Logger.get() !is null && g_Logger.get().error.active )
-                    g_Logger.get().error( "Failed to swap squad at {} Null squadmaker", { entity.pev.origin.ToString() } );
-                return;
-            }
+		// Swap a specific squadmaker to a random location.
+		if( ckv.GetKeyvalue( "$i_randomize_squad" ).GetInteger() == 1 )
+		{
+			if( squad !is null || !g_EntityFuncs.IsValidEntity( squad.pev.owner ) )
+			{
+				if( g_Logger.get() !is null && g_Logger.get().error.active )
+					g_Logger.get().error( "Failed to swap squad at {} Null squadmaker", { entity.pev.origin.ToString() } );
+				return;
+			}
 
-            CBaseEntity@ owner_spot = g_EntityFuncs.Instance( squad.pev.owner );
+			CBaseEntity@ owner_spot = g_EntityFuncs.Instance( squad.pev.owner );
 
-            if( owner_spot is null )
-            {
-                if( g_Logger.get() !is null && g_Logger.get().error.active )
-                    g_Logger.get().error( "Failed to swap squad at {} Null squadmaker's owner (randomizer entity)", { entity.pev.origin.ToString() } );
-                return;
-            }
+			if( owner_spot is null )
+			{
+				if( g_Logger.get() !is null && g_Logger.get().error.active )
+					g_Logger.get().error( "Failed to swap squad at {} Null squadmaker's owner (randomizer entity)", { entity.pev.origin.ToString() } );
+				return;
+			}
 
-            owner_spot.Use( null, null, USE_TOGGLE ); // Do not change USE_TYPE input.
-        }
-    }
+			owner_spot.Use( null, null, USE_TOGGLE ); // Do not change USE_TYPE input.
+		}
+	}
 }

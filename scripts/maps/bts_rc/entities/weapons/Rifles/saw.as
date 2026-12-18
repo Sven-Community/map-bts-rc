@@ -17,195 +17,195 @@
 
 final class ASWeaponSawConfig : ASWeaponConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_saw";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_saw";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_saw.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_saw.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_saw.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_saw.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_saw.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_saw.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "saw";
-    }
+	const string& get_animation_extension() override
+	{
+		return "saw";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "556";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "556";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_556";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_556";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponSawAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponSawAnim::Draw;
+	}
 
-    void Precache() override
-    {
-        g_Game.PrecacheModel( "models/saw_link.mdl" );
-        ASWeaponConfig::Precache();
-    }
+	void Precache() override
+	{
+		g_Game.PrecacheModel( "models/saw_link.mdl" );
+		ASWeaponConfig::Precache();
+	}
 }
 
 ASWeaponSawConfig gpWeaponSawConfig;
 
 enum WeaponSawAnim
 {
-    SlowIdle = 0,
-    Idle,
-    ReloadStart,
-    ReloadEnd,
-    Holster,
-    Draw,
-    Shoot1,
-    Shoot2,
-    Shoot3
+	SlowIdle = 0,
+	Idle,
+	ReloadStart,
+	ReloadEnd,
+	Holster,
+	Draw,
+	Shoot1,
+	Shoot2,
+	Shoot3
 };
 
 class weapon_bts_saw : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponSawConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponSawConfig;
+	}
 
-    private bool m_bAlternatingEject = false;
-    private int m_iTracerCount = 0;
-    private bool m_bFixBeltAfterReload = false;
-    private int m_iLink = 0;
+	private bool m_bAlternatingEject = false;
+	private int m_iTracerCount = 0;
+	private bool m_bFixBeltAfterReload = false;
+	private int m_iLink = 0;
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-        pev.scale = 0.8;
-        m_iLink = g_Game.PrecacheModel( "models/saw_link.mdl" );
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+		pev.scale = 0.8;
+		m_iLink = g_Game.PrecacheModel( "models/saw_link.mdl" );
+	}
 
-    void Holster( int skiplocal = 0 )
-    {
-        BaseClass.Holster( skiplocal );
-    }
+	void Holster( int skiplocal = 0 )
+	{
+		BaseClass.Holster( skiplocal );
+	}
 
-    void Reload() override
-    {
-        if( self.m_iClip == config.max_clip || this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 || self.m_flNextPrimaryAttack > g_Engine.time )
-            return;
+	void Reload() override
+	{
+		if( self.m_iClip == config.max_clip || this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 || self.m_flNextPrimaryAttack > g_Engine.time )
+			return;
 
-        self.DefaultReload( config.max_clip, WeaponSawAnim::ReloadStart, config.reload_time, this.body );
+		self.DefaultReload( config.max_clip, WeaponSawAnim::ReloadStart, config.reload_time, this.body );
 
-        if( !self.m_fInReload )
-            return;
+		if( !self.m_fInReload )
+			return;
 
-        m_bFixBeltAfterReload = true;
-        self.m_flTimeWeaponIdle = g_Engine.time + config.reload_time;
-        PlaySound( "bts_rc/weapons/saw_reload.wav", VOL_NORM );
-        StartSchedule( g_Scheduler.SetTimeout( @this, "FinishAnim", 1.33f ) );
-        BaseClass.Reload();
-    }
+		m_bFixBeltAfterReload = true;
+		self.m_flTimeWeaponIdle = g_Engine.time + config.reload_time;
+		PlaySound( "bts_rc/weapons/saw_reload.wav", VOL_NORM );
+		StartSchedule( g_Scheduler.SetTimeout( @this, "FinishAnim", 1.33f ) );
+		BaseClass.Reload();
+	}
 
-    void ItemPostFrame()
-    {
-        BaseClass.ItemPostFrame();
+	void ItemPostFrame()
+	{
+		BaseClass.ItemPostFrame();
 
-        if( m_bFixBeltAfterReload && !self.m_fInReload )
-        {
-            m_bFixBeltAfterReload = false;
-            RecalculateBody( self.m_iClip );
-            PlayAnim( this.owner.pev.weaponanim );
-        }
+		if( m_bFixBeltAfterReload && !self.m_fInReload )
+		{
+			m_bFixBeltAfterReload = false;
+			RecalculateBody( self.m_iClip );
+			PlayAnim( this.owner.pev.weaponanim );
+		}
 
-        if( this.owner.pev.sequence == 172 || this.owner.pev.sequence == 176 )
-            this.owner.pev.framerate = 2.0f;
-    }
+		if( this.owner.pev.sequence == 172 || this.owner.pev.sequence == 176 )
+			this.owner.pev.framerate = 2.0f;
+	}
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        bool isTrainedPersonal = util::IsTrainedPersonal( player );
-        this.SetCooldown( isTrainedPersonal, type );
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		this.SetCooldown( isTrainedPersonal, type );
 
-        switch( type )
-        {
-            case AttackType::Tertiary:
-            case AttackType::Secondary:
-                return;
-        }
+		switch( type )
+		{
+			case AttackType::Tertiary:
+			case AttackType::Secondary:
+				return;
+		}
 
-        if( player.pev.waterlevel == WATERLEVEL_HEAD || self.m_iClip <= 0 )
-            return;
+		if( player.pev.waterlevel == WATERLEVEL_HEAD || self.m_iClip <= 0 )
+			return;
 
-        m_bAlternatingEject = !m_bAlternatingEject;
+		m_bAlternatingEject = !m_bAlternatingEject;
 
-        bullet.Weapon( this )
-            .Sound( "bts_rc/weapons/gun_fire4.wav", VOL_NORM, 94 + Math.RandomLong( 0, 15 ) )
-            .Shell( m_bAlternatingEject ? m_iLink : models::saw_shell )
-            .Tracer( ( m_iTracerCount++ % 2 ) == 0 )
-            .Animation( Math.RandomLong( WeaponSawAnim::Shoot1, WeaponSawAnim::Shoot3 ) )
-        .Fire();
+		bullet.Weapon( this )
+			.Sound( "bts_rc/weapons/gun_fire4.wav", VOL_NORM, 94 + Math.RandomLong( 0, 15 ) )
+			.Shell( m_bAlternatingEject ? m_iLink : models::saw_shell )
+			.Tracer( ( m_iTracerCount++ % 2 ) == 0 )
+			.Animation( Math.RandomLong( WeaponSawAnim::Shoot1, WeaponSawAnim::Shoot3 ) )
+		.Fire();
 
-        RecalculateBody( self.m_iClip );
+		RecalculateBody( self.m_iClip );
 
-        self.m_flTimeWeaponIdle = g_Engine.time + 0.2f;
+		self.m_flTimeWeaponIdle = g_Engine.time + 0.2f;
 
-        if( g_WeaponsConfig.m249_knockback )
-        {
-            const float flZVel = player.pev.velocity.z;
-            Vector vecInvPushDir = g_Engine.v_forward * ( isTrainedPersonal ? 10.0f : 20.0f );
-            player.pev.velocity = player.pev.velocity - vecInvPushDir;
-            player.pev.velocity.z = flZVel * 1.15f;
-        }
-    }
+		if( g_WeaponsConfig.m249_knockback )
+		{
+			const float flZVel = player.pev.velocity.z;
+			Vector vecInvPushDir = g_Engine.v_forward * ( isTrainedPersonal ? 10.0f : 20.0f );
+			player.pev.velocity = player.pev.velocity - vecInvPushDir;
+			player.pev.velocity.z = flZVel * 1.15f;
+		}
+	}
 
-    private void RecalculateBody( int iClip )
-    {
-        if( iClip <= 0 )
-        {
-            this.bodygroup( 2, 8 );
-        }
-        else if( iClip < 8 )
-        {
-            this.bodygroup( 2, 9 - iClip );
-        }
-        else
-        {
-            this.bodygroup( 2, 0 );
-        }
-    }
+	private void RecalculateBody( int iClip )
+	{
+		if( iClip <= 0 )
+		{
+			this.bodygroup( 2, 8 );
+		}
+		else if( iClip < 8 )
+		{
+			this.bodygroup( 2, 9 - iClip );
+		}
+		else
+		{
+			this.bodygroup( 2, 0 );
+		}
+	}
 
-    void FinishAnim()
-    {
-        PlayAnim( WeaponSawAnim::ReloadEnd, PLAYER_ANIM::PLAYER_RELOAD );
-        PlaySound( "bts_rc/weapons/saw_reload2.wav", VOL_NORM, 94 + Math.RandomLong( 0, 15 ) );
-    }
+	void FinishAnim()
+	{
+		PlayAnim( WeaponSawAnim::ReloadEnd, PLAYER_ANIM::PLAYER_RELOAD );
+		PlaySound( "bts_rc/weapons/saw_reload2.wav", VOL_NORM, 94 + Math.RandomLong( 0, 15 ) );
+	}
 
-    float Idle() override
-    {
-        const float flNextIdle = Math.RandomFloat( 0.0f, 1.0f );
-        if( flNextIdle <= 0.95f )
-        {
-            PlayAnim( WeaponSawAnim::SlowIdle );
-            return 5.0f;
-        }
-        else
-        {
-            PlayAnim( WeaponSawAnim::Idle );
-            return 6.16f;
-        }
-    }
+	float Idle() override
+	{
+		const float flNextIdle = Math.RandomFloat( 0.0f, 1.0f );
+		if( flNextIdle <= 0.95f )
+		{
+			PlayAnim( WeaponSawAnim::SlowIdle );
+			return 5.0f;
+		}
+		else
+		{
+			PlayAnim( WeaponSawAnim::Idle );
+			return 6.16f;
+		}
+	}
 }

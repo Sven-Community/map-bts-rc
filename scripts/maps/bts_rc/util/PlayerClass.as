@@ -17,85 +17,85 @@
 
 namespace util
 {
-    /// Is the player wearing a Hazard suit?
-    bool IsHazard( CBaseEntity@ player )
-    {
-        auto character = GetCharacter(player);
-        return ( character !is null && character.IsHazard );
-    }
+	/// Is the player wearing a Hazard suit?
+	bool IsHazard( CBaseEntity@ player )
+	{
+		auto character = GetCharacter(player);
+		return ( character !is null && character.IsHazard );
+	}
 
-    /// Is the player wearing a HEV suit?
-    bool IsHEV( CBaseEntity@ player )
-    {
-        auto character = GetCharacter(player);
-        return ( character !is null && character.IsHEV );
-    }
+	/// Is the player wearing a HEV suit?
+	bool IsHEV( CBaseEntity@ player )
+	{
+		auto character = GetCharacter(player);
+		return ( character !is null && character.IsHEV );
+	}
 
-    /// Is this role a weapon-trained one?
-    bool IsTrainedClass( const Classification&in classify )
-    {
-        return ( classify == Classification::Security || classify == Classification::Operative );
-    }
+	/// Is this role a weapon-trained one?
+	bool IsTrainedClass( const Classification&in classify )
+	{
+		return ( classify == Classification::Security || classify == Classification::Operative );
+	}
 
-    /// Is the player a weapon-trained personal? Based on the role of the player (the one behind a HEV / Hazard suit)
-    bool IsTrainedPersonal( CBaseEntity@ player )
-    {
-        if( player is null )
-            return false;
+	/// Is the player a weapon-trained personal? Based on the role of the player (the one behind a HEV / Hazard suit)
+	bool IsTrainedPersonal( CBaseEntity@ player )
+	{
+		if( player is null )
+			return false;
 
-        dictionary@ data = player.GetUserData();
+		dictionary@ data = player.GetUserData();
 
-        // Forced by the "trained" test command
-        bool forced;
+		// Forced by the "trained" test command
+		bool forced;
 
-        if( data !is null && data.get( "trained_override", forced ) )
-            return forced;
+		if( data !is null && data.get( "trained_override", forced ) )
+			return forced;
 
-        return IsTrainedClass( GetBaseClass( player ) );
-    }
+		return IsTrainedClass( GetBaseClass( player ) );
+	}
 
-    /// Get the player class
-    const Classification GetClass( CBasePlayer@ player )
-    {
-        if( player !is null )
-        {
-            auto character = GetCharacter(player);
+	/// Get the player class
+	const Classification GetClass( CBasePlayer@ player )
+	{
+		if( player !is null )
+		{
+			auto character = GetCharacter(player);
 
-            if( character !is null )
-            {
-                return character.Classify;
-            }
-        }
+			if( character !is null )
+			{
+				return character.Classify;
+			}
+		}
 
-        return Classification::Unset;
-    }
+		return Classification::Unset;
+	}
 
-    /// Get the player class
-    const Classification GetClass( CBaseEntity@ player )
-    {
-        return GetClass( cast<CBasePlayer@>(player) );
-    }
+	/// Get the player class
+	const Classification GetClass( CBaseEntity@ player )
+	{
+		return GetClass( cast<CBasePlayer@>(player) );
+	}
 
-    /// Get the role of the player. Same as GetClass, except a player wearing a HEV / Hazard suit
-    /// gives the role he had before putting it on (a Scientist in a HEV suit is still a Scientist).
-    const Classification GetBaseClass( CBasePlayer @player )
-    {
-        if( player !is null )
-        {
-            int baseClass;
-            dictionary @data = player.GetUserData();
+	/// Get the role of the player. Same as GetClass, except a player wearing a HEV / Hazard suit
+	/// gives the role he had before putting it on (a Scientist in a HEV suit is still a Scientist).
+	const Classification GetBaseClass( CBasePlayer @player )
+	{
+		if( player !is null )
+		{
+			int baseClass;
+			dictionary @data = player.GetUserData();
 
-            if( data !is null && data.get( "base_class", baseClass ) )
-                return Classification( baseClass );
-        }
+			if( data !is null && data.get( "base_class", baseClass ) )
+				return Classification( baseClass );
+		}
 
-        return GetClass(player);
-    }
+		return GetClass(player);
+	}
 
-    /// Get the role of the player. Same as GetClass, except a player wearing a HEV / Hazard suit
-    /// gives the role he had before putting it on (a Scientist in a HEV suit is still a Scientist).
-    const Classification GetBaseClass(CBaseEntity @player)
-    {
-        return GetBaseClass(cast<CBasePlayer @>(player));
-    }
+	/// Get the role of the player. Same as GetClass, except a player wearing a HEV / Hazard suit
+	/// gives the role he had before putting it on (a Scientist in a HEV suit is still a Scientist).
+	const Classification GetBaseClass(CBaseEntity @player)
+	{
+		return GetBaseClass(cast<CBasePlayer @>(player));
+	}
 }

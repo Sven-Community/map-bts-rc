@@ -15,55 +15,55 @@ from Tests.Base import *;
 
 class CheckJSONValidation( IBuilder ):
 
-    m_DefaultConfig: Path = Path( Builder.Workspace(), "scripts", "maps", "bts_rc", "default_config.json" );
+	m_DefaultConfig: Path = Path( Builder.Workspace(), "scripts", "maps", "bts_rc", "default_config.json" );
 
-    def Build( self ) -> bool:
+	def Build( self ) -> bool:
 
-        parsed: dict = None;
+		parsed: dict = None;
 
-        try:
-            with open( self.m_DefaultConfig, "r" ) as fStream:
-                parsed = json.load( fStream );
+		try:
+			with open( self.m_DefaultConfig, "r" ) as fStream:
+				parsed = json.load( fStream );
 
-        except json.JSONDecodeError as e:
-            self.Log( "{} > invalid JSON: scripts/maps/bts_rc/default_config.json at line {}:{}", e.msg, e.lineno, e.colno );
-            return False;
+		except json.JSONDecodeError as e:
+			self.Log( "{} > invalid JSON: scripts/maps/bts_rc/default_config.json at line {}:{}", e.msg, e.lineno, e.colno );
+			return False;
 
-        try:
-            with open( os.path.join( Builder.Workspace(), "docs", "schema.json" ), "r" ) as fStream:
-                jsonschema.validate( instance=parsed, schema=json.load( fStream ) );
-        except jsonschema.ValidationError as e:
-            self.Log( "invalid JSON: scripts/maps/bts_rc/default_config.json at {}\n{}", e.json_path, e.message );
-            return False;
+		try:
+			with open( os.path.join( Builder.Workspace(), "docs", "schema.json" ), "r" ) as fStream:
+				jsonschema.validate( instance=parsed, schema=json.load( fStream ) );
+		except jsonschema.ValidationError as e:
+			self.Log( "invalid JSON: scripts/maps/bts_rc/default_config.json at {}\n{}", e.json_path, e.message );
+			return False;
 
-        for script in Builder.Scripts():
+		for script in Builder.Scripts():
 
-            if not ( "const string __GetDefaultConfig__()" in script.Content ):
-                continue;
+			if not ( "const string __GetDefaultConfig__()" in script.Content ):
+				continue;
 
-            if Builder.Type() == BuildType.Release:
-                script.Content = script.Content.replace( "scripts/maps/bts_rc/default_config.json", json.dumps( parsed, separators=( ",", ":" ) ) );
-                return True;
+			if Builder.Type() == BuildType.Release:
+				script.Content = script.Content.replace( "scripts/maps/bts_rc/default_config.json", json.dumps( parsed, separators=( ",", ":" ) ) );
+				return True;
 
-            def sortRecursive( obj: dict | list ) -> dict | list:
-                if isinstance( obj, dict ):
-                    return { k: sortRecursive( obj[k] ) for k in sorted( obj ) };
-                else:
-                    return obj
+			def sortRecursive( obj: dict | list ) -> dict | list:
+				if isinstance( obj, dict ):
+					return { k: sortRecursive( obj[k] ) for k in sorted( obj ) };
+				else:
+					return obj
 
-            oldSerialized = json.dumps( parsed, indent=4 );
-            newSerialized = json.dumps( sortRecursive(parsed), indent=4 );
+			oldSerialized = json.dumps( parsed, indent=4 );
+			newSerialized = json.dumps( sortRecursive(parsed), indent=4 );
 
-            if( oldSerialized != newSerialized ):
+			if( oldSerialized != newSerialized ):
 
-                if Builder.Type() == BuildType.Local:
-                    with open( self.m_DefaultConfig, "w" ) as fStream:
-                        fStream.write( newSerialized + '\n' );
-                    self.Log( "Sorted & formated {}", self.m_DefaultConfig.relative_to( Builder.Workspace() ) );
-                elif Builder.Type() == BuildType.Check:
-                    self.Log( "Un-formated {} Execute src/main.py to format files.", self.m_DefaultConfig.relative_to( Builder.Workspace() ) );
-                return False;
+				if Builder.Type() == BuildType.Local:
+					with open( self.m_DefaultConfig, "w" ) as fStream:
+						fStream.write( newSerialized + '\n' );
+					self.Log( "Sorted & formated {}", self.m_DefaultConfig.relative_to( Builder.Workspace() ) );
+				elif Builder.Type() == BuildType.Check:
+					self.Log( "Un-formated {} Execute src/main.py to format files.", self.m_DefaultConfig.relative_to( Builder.Workspace() ) );
+				return False;
 
-        return True;
+		return True;
 
 CheckJSONValidation();

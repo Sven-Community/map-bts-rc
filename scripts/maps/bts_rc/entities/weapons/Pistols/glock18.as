@@ -17,149 +17,149 @@
 
 final class ASWeaponGlock18Config : ASWeaponConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_glock18";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_glock18";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_glock18.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_glock18.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_glock18.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_glock18.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_glock18.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_glock18.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "onehanded";
-    }
+	const string& get_animation_extension() override
+	{
+		return "onehanded";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "9mm";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "9mm";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_9mmclip";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_9mmclip";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponGlock18Anim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponGlock18Anim::Draw;
+	}
 }
 
 ASWeaponGlock18Config gpWeaponGlock18Config;
 
 enum WeaponGlock18Anim
 {
-    Idle1 = 0,
-    Idle2,
-    Idle3,
-    Shoot,
-    ShootEmpty,
-    Reload,
-    ReloadEmpty,
-    Draw,
-    Holster,
-    AddSilencer
+	Idle1 = 0,
+	Idle2,
+	Idle3,
+	Shoot,
+	ShootEmpty,
+	Reload,
+	ReloadEmpty,
+	Draw,
+	Holster,
+	AddSilencer
 };
 
 enum Glock18Mode
 {
-    SemiAuto = 0,
-    FullAuto
+	SemiAuto = 0,
+	FullAuto
 }
 
 class weapon_bts_glock18 : BTS_FireWeapon // disable-line W120
 {
-    private Glock18Mode m_iFireMode = Glock18Mode::SemiAuto;
+	private Glock18Mode m_iFireMode = Glock18Mode::SemiAuto;
 
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponGlock18Config;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponGlock18Config;
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-        m_iFireMode = Glock18Mode::SemiAuto;
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+		m_iFireMode = Glock18Mode::SemiAuto;
+	}
 
-    float Idle() override
-    {
-        switch( Math.RandomLong( 0, 3 ) )
-        {
-            case 0:
-                PlayAnim( WeaponGlock18Anim::Idle1 );
-                break;
-            case 1:
-                PlayAnim( WeaponGlock18Anim::Idle2 );
-                break;
-            default:
-                PlayAnim( WeaponGlock18Anim::Idle3 );
-                break;
-        }
-        return Math.RandomFloat( 6.0f, 8.0f );
-    }
+	float Idle() override
+	{
+		switch( Math.RandomLong( 0, 3 ) )
+		{
+			case 0:
+				PlayAnim( WeaponGlock18Anim::Idle1 );
+				break;
+			case 1:
+				PlayAnim( WeaponGlock18Anim::Idle2 );
+				break;
+			default:
+				PlayAnim( WeaponGlock18Anim::Idle3 );
+				break;
+		}
+		return Math.RandomFloat( 6.0f, 8.0f );
+	}
 
-    void ToggleFireMode()
-    {
-        if( m_iFireMode == Glock18Mode::SemiAuto )
-        {
-            m_iFireMode = Glock18Mode::FullAuto;
-            g_EngineFuncs.ClientPrintf( this.owner, print_center, " Full-Auto\n" );
-            PlaySound( "hlclassic/weapons/reload2.wav", 0.8f, 112 );
-        }
-        else
-        {
-            m_iFireMode = Glock18Mode::SemiAuto;
-            g_EngineFuncs.ClientPrintf( this.owner, print_center, " Semi-Auto\n" );
-            PlaySound( "hlclassic/weapons/reload2.wav", 0.8f, 98 );
-        }
-        PlayAnim( WeaponGlock18Anim::AddSilencer );
-        self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 5.0f, 10.0f );
-        weapons::SetCooldown( self, this.owner, 0.5f );
-    }
+	void ToggleFireMode()
+	{
+		if( m_iFireMode == Glock18Mode::SemiAuto )
+		{
+			m_iFireMode = Glock18Mode::FullAuto;
+			g_EngineFuncs.ClientPrintf( this.owner, print_center, " Full-Auto\n" );
+			PlaySound( "hlclassic/weapons/reload2.wav", 0.8f, 112 );
+		}
+		else
+		{
+			m_iFireMode = Glock18Mode::SemiAuto;
+			g_EngineFuncs.ClientPrintf( this.owner, print_center, " Semi-Auto\n" );
+			PlaySound( "hlclassic/weapons/reload2.wav", 0.8f, 98 );
+		}
+		PlayAnim( WeaponGlock18Anim::AddSilencer );
+		self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 5.0f, 10.0f );
+		weapons::SetCooldown( self, this.owner, 0.5f );
+	}
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        if( type == AttackType::Tertiary )
-            return;
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		if( type == AttackType::Tertiary )
+			return;
 
-        bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		bool isTrainedPersonal = util::IsTrainedPersonal( player );
 
-        this.SetCooldown( isTrainedPersonal, type );
+		this.SetCooldown( isTrainedPersonal, type );
 
-        if( type == AttackType::Secondary )
-        {
-            ToggleFireMode();
-            return;
-        }
+		if( type == AttackType::Secondary )
+		{
+			ToggleFireMode();
+			return;
+		}
 
-        if( self.m_iClip <= 0 )
-            return;
+		if( self.m_iClip <= 0 )
+			return;
 
-        uint8 anim = self.m_iClip > 1 ? WeaponGlock18Anim::Shoot : WeaponGlock18Anim::ShootEmpty;
+		uint8 anim = self.m_iClip > 1 ? WeaponGlock18Anim::Shoot : WeaponGlock18Anim::ShootEmpty;
 
-        bullet.Weapon( this )
-            .Sound( "bts_rc/weapons/glock18_fire1.wav", Math.RandomFloat( 0.92f, 1.0f ) )
-            .Shell( models::shell )
-            .Animation( anim )
-            .Type( ( m_iFireMode == Glock18Mode::SemiAuto ? AttackType::Primary : AttackType::Secondary ) )
-            .AmmoFrom( AttackType::Primary )
-        .Fire();
+		bullet.Weapon( this )
+			.Sound( "bts_rc/weapons/glock18_fire1.wav", Math.RandomFloat( 0.92f, 1.0f ) )
+			.Shell( models::shell )
+			.Animation( anim )
+			.Type( ( m_iFireMode == Glock18Mode::SemiAuto ? AttackType::Primary : AttackType::Secondary ) )
+			.AmmoFrom( AttackType::Primary )
+		.Fire();
 
-        weapons::SetCooldown( self, player, ( m_iFireMode == Glock18Mode::SemiAuto ? 0.3f : 0.0625f ) );
-        self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
-    }
+		weapons::SetCooldown( self, player, ( m_iFireMode == Glock18Mode::SemiAuto ? 0.3f : 0.0625f ) );
+		self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
+	}
 }

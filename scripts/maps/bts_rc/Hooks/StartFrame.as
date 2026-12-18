@@ -17,30 +17,30 @@
 
 namespace Hooks
 {
-    final class CASStartFrame : ScriptBaseEntity
-    {
-        void Spawn()
-        {
-            self.pev.movetype = MOVETYPE_NONE;
-            self.pev.solid = SOLID_NOT;
-            self.pev.nextthink = g_Engine.time;
-        }
+	final class CASStartFrame : ScriptBaseEntity
+	{
+		void Spawn()
+		{
+			self.pev.movetype = MOVETYPE_NONE;
+			self.pev.solid = SOLID_NOT;
+			self.pev.nextthink = g_Engine.time;
+		}
 
-        void Think()
-        {
-            uint length = EntityOverriden::gpEntityOverriden.length();
+		void Think()
+		{
+			uint length = EntityOverriden::gpEntityOverriden.length();
 
-            for( uint ui = 0; ui < length; ui++ )
-            {
-                EntityOverriden@ overrider = EntityOverriden::gpEntityOverriden[ui];
+			for( uint ui = 0; ui < length; ui++ )
+			{
+				EntityOverriden@ overrider = EntityOverriden::gpEntityOverriden[ui];
 
-                if( overrider !is null && overrider.ShouldThink() )
-                {
-                    overrider.Think();
-                }
-            }
+				if( overrider !is null && overrider.ShouldThink() )
+				{
+					overrider.Think();
+				}
+			}
 
-            self.pev.nextthink = g_Engine.time;
-        }
-    }
+			self.pev.nextthink = g_Engine.time;
+		}
+	}
 }

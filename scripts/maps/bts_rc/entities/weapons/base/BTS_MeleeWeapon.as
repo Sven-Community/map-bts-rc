@@ -17,20 +17,20 @@
 
 abstract class BTS_MeleeWeapon : BTS_Weapon
 {
-    // Amount of swings in a raw
-    int m_iSwing = 0;
+	// Amount of swings in a raw
+	int m_iSwing = 0;
 
 //    bool m_IsSecondary = false;
 
-    // Set weapon cooldown
-    void SetCooldown( bool is_trained_personal, bool miss, AttackType type )
-    {
-        weapons::SetCooldown( self, this.owner, config.GetCooldown( is_trained_personal, type, miss ) );
-    }
+	// Set weapon cooldown
+	void SetCooldown( bool is_trained_personal, bool miss, AttackType type )
+	{
+		weapons::SetCooldown( self, this.owner, config.GetCooldown( is_trained_personal, type, miss ) );
+	}
 
-    // Hit ahead. return whatever it was a hit or a miss. automatically damages the target with config data
-    bool Hit( TraceResult&out tr, AttackType type, CBaseEntity@&out hit, bool Shove = false )
-    {
-        return weapons::Hit( self, this.owner, tr, type, hit, config, Shove );
-    }
+	// Hit ahead. return whatever it was a hit or a miss. automatically damages the target with config data
+	bool Hit( TraceResult&out tr, AttackType type, CBaseEntity@&out hit, bool Shove = false )
+	{
+		return weapons::Hit( self, this.owner, tr, type, hit, config, Shove );
+	}
 }
