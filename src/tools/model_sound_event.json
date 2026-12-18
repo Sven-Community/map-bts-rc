@@ -1,349 +1,1900 @@
 {
-    "models/bts_rc/furniture/construction.mdl": [
-        "bts_rc/construction/con_gears.ogg"
-    ],
-    "models/bts_rc/monsters/agrunt.mdl": [
-        "bts_rc/agrunt/ag_pissed.wav"
-    ],
-    "models/bts_rc/monsters/baby_voltigore.mdl": [
-        "bts_rc/stepsounds/bvoltigore_footstep1.wav",
-        "bts_rc/stepsounds/bvoltigore_footstep2.wav",
-        "bts_rc/stepsounds/bvoltigore_footstep3.wav"
-    ],
-    "models/bts_rc/monsters/bullsquid.mdl": [
-        "bts_rc/stepsounds/bull_step2.wav",
-        "bts_rc/stepsounds/bull_step1.wav",
-        "bts_rc/stepsounds/bull_step3.wav",
-        "bts_rc/stepsounds/bull_step4.wav"
-    ],
-    "models/bts_rc/monsters/chumtoad.mdl": [
-        "bts_rc/stepsounds/chum_step.wav",
-        "bts_rc/stepsounds/chum_ow.wav",
-        "bts_rc/stepsounds/chum_slam.wav",
-        "bts_rc/stepsounds/chum_attk.wav"
-    ],
-    "models/bts_rc/monsters/gonome.mdl": [
-        "bts_rc/stepsounds/gonome_step1.wav",
-        "bts_rc/stepsounds/gonome_step2.wav",
-        "bts_rc/stepsounds/gonome_step3.wav",
-        "bts_rc/stepsounds/gonome_step4.wav"
-    ],
-    "models/bts_rc/monsters/gonome_alt.mdl": [
-        "bts_rc/stepsounds/gonome_step1.wav",
-        "bts_rc/stepsounds/gonome_step2.wav",
-        "bts_rc/stepsounds/gonome_step3.wav",
-        "bts_rc/stepsounds/gonome_step4.wav"
-    ],
-    "models/bts_rc/monsters/gonome_barney.mdl": [
-        "bts_rc/stepsounds/gonome_step1.wav",
-        "bts_rc/stepsounds/gonome_step2.wav",
-        "bts_rc/stepsounds/gonome_step3.wav",
-        "bts_rc/stepsounds/gonome_step4.wav"
-    ],
-    "models/bts_rc/monsters/gonome_blackops.mdl": [
-        "bts_rc/stepsounds/gonome_step1.wav",
-        "bts_rc/stepsounds/gonome_step2.wav",
-        "bts_rc/stepsounds/gonome_step3.wav",
-        "bts_rc/stepsounds/gonome_step4.wav"
-    ],
-    "models/bts_rc/monsters/gonome_hev.mdl": [
-        "bts_rc/gonome_hev/gonome_step1.ogg",
-        "bts_rc/gonome_hev/gonome_step2.ogg",
-        "bts_rc/gonome_hev/gonome_idle2.ogg",
-        "bts_rc/gonome_hev/gonome_eat.ogg",
-        "bts_rc/gonome_hev/gonome_melee1.ogg",
-        "bts_rc/gonome_hev/gonome_melee2.ogg",
-        "bts_rc/gonome_hev/gonome_throw.ogg",
-        "bts_rc/gonome_hev/gonome_death2.ogg",
-        "bts_rc/gonome_hev/gonome_death3.ogg",
-        "bts_rc/gonome_hev/gonome_death4.ogg",
-        "bts_rc/gonome_hev/gonome_pain4.ogg",
-        "bts_rc/gonome_hev/gonome_pain3.ogg",
-        "bts_rc/gonome_hev/gonome_pain2.ogg"
-    ],
-    "models/bts_rc/monsters/gonome_soldier.mdl": [
-        "bts_rc/stepsounds/gonome_step1.wav",
-        "bts_rc/stepsounds/gonome_step2.wav",
-        "bts_rc/stepsounds/gonome_step3.wav",
-        "bts_rc/stepsounds/gonome_step4.wav"
-    ],
-    "models/bts_rc/monsters/gonome_worker.mdl": [
-        "bts_rc/stepsounds/gonome_step1.wav",
-        "bts_rc/stepsounds/gonome_step2.wav",
-        "bts_rc/stepsounds/gonome_step3.wav",
-        "bts_rc/stepsounds/gonome_step4.wav"
-    ],
-    "models/bts_rc/monsters/headcrab.mdl": [
-        "bts_rc/stepsounds/crab_step1.wav",
-        "bts_rc/stepsounds/crab_step2.wav",
-        "bts_rc/stepsounds/crab_step3.wav",
-        "bts_rc/stepsounds/crab_step4.wav"
-    ],
-    "models/bts_rc/monsters/hgrunt.mdl": [
-        "bts_rc/fgrunt/hg_m203.wav",
-        "bts_rc/fgrunt/hg_m203_alt.wav",
-        "bts_rc/weapons/grenade_pinpull.wav",
-        "bts_rc/weapons/grenade_throw1.wav"
-    ],
-    "models/bts_rc/monsters/hgrunt_alt.mdl": [
-        "bts_rc/weapons/grenade_pinpull.wav",
-        "bts_rc/weapons/grenade_throw1.wav"
-    ],
-    "models/bts_rc/monsters/hgrunt_m4.mdl": [
-        "bts_rc/weapons/grenade_pinpull.wav",
-        "bts_rc/weapons/grenade_throw1.wav"
-    ],
-    "models/bts_rc/monsters/hgrunt_medic.mdl": [
-        "bts_rc/fgrunt/medic_give_shot.wav"
-    ],
-    "models/bts_rc/monsters/hgrunt_torch.mdl": [
-        "bts_rc/weapons/grenade_pinpull.wav",
-        "bts_rc/weapons/grenade_throw1.wav",
-        "bts_rc/fgrunt/torch_cut.wav"
-    ],
-    "models/bts_rc/monsters/hgrunt_torch2.mdl": [
-        "bts_rc/weapons/grenade_pinpull.wav",
-        "bts_rc/weapons/grenade_throw1.wav",
-        "bts_rc/fgrunt/torch_cut.wav"
-    ],
-    "models/bts_rc/monsters/houndeye.mdl": [
-        "bts_rc/stepsounds/hound_step2.wav",
-        "bts_rc/stepsounds/hound_step3.wav",
-        "bts_rc/stepsounds/hound_step4.wav",
-        "bts_rc/stepsounds/hound_step1.wav"
-    ],
-    "models/bts_rc/monsters/hwrgrunt.mdl": [
-        "bts_rc/rgrunt/rg_step1.wav",
-        "bts_rc/rgrunt/rg_step2.wav",
-        "bts_rc/rgrunt/rb_death1.wav",
-        "bts_rc/rgrunt/rb_death2.wav"
-    ],
-    "models/bts_rc/monsters/islave.mdl": [
-        "bts_rc/stepsounds/aslave_step1.wav",
-        "bts_rc/stepsounds/aslave_step2.wav"
-    ],
-    "models/bts_rc/monsters/massn.mdl": [
-        "bts_rc/ops/ops_idle3.ogg"
-    ],
-    "models/bts_rc/monsters/massn_medic.mdl": [
-        "bts_rc/ops/ops_idle1.ogg",
-        "bts_rc/fgrunt/medic_give_shot.wav"
-    ],
-    "models/bts_rc/monsters/massn_opfor.mdl": [
-        "bts_rc/ops/ops_idle1.ogg",
-        "bts_rc/ops/ops_alert1.ogg"
-    ],
-    "models/bts_rc/monsters/panthereye.mdl": [
-        "bts_rc/panthereye/pe_idle2.wav",
-        "bts_rc/panthereye/pe_alert3.wav",
-        "bts_rc/stepsounds/panther_step1.wav",
-        "bts_rc/stepsounds/panther_step2.wav",
-        "bts_rc/panthereye/pe_scratch.wav",
-        "bts_rc/panthereye/pe_idle1.wav",
-        "bts_rc/stepsounds/panther_step3.wav",
-        "bts_rc/stepsounds/panther_step4.wav",
-        "bts_rc/stepsounds/panther_stealth.wav",
-        "bts_rc/panthereye/pe_moan2.wav",
-        "bts_rc/panthereye/pe_moan.wav"
-    ],
-    "models/bts_rc/monsters/parasite.mdl": [
-        "bts_rc/stepsounds/parasite_step1.wav",
-        "bts_rc/stepsounds/parasite_step3.wav",
-        "bts_rc/stepsounds/parasite_step4.wav"
-    ],
-    "models/bts_rc/monsters/pit_drone.mdl": [
-        "bts_rc/stepsounds/pd_step1.wav",
-        "bts_rc/stepsounds/pd_step4.wav",
-        "bts_rc/stepsounds/pd_step2.wav",
-        "bts_rc/stepsounds/pd_step3.wav"
-    ],
-    "models/bts_rc/monsters/rgrunt.mdl": [
-        "bts_rc/rgrunt/rg_step1.wav",
-        "bts_rc/rgrunt/rg_step2.wav"
-    ],
-    "models/bts_rc/monsters/rgrunt_opfor.mdl": [
-        "bts_rc/rgrunt/rg_step1.wav",
-        "bts_rc/rgrunt/rg_step2.wav"
-    ],
-    "models/bts_rc/monsters/robothwgrunt.mdl": [
-        "bts_rc/rgrunt/rhw_idle2.wav",
-        "bts_rc/rgrunt/rbhw_step1.wav",
-        "bts_rc/rgrunt/rbhw_step2.wav",
-        "bts_rc/rgrunt/rbhw_shield.wav",
-        "bts_rc/rgrunt/rbhw_shield2.wav",
-        "bts_rc/rgrunt/rb_alert2.wav",
-        "bts_rc/sentry/tu_die3.wav",
-        "bts_rc/sentry/tu_die2.wav",
-        "bts_rc/rgrunt/rb_activate.wav",
-        "bts_rc/rgrunt/rbhw_deploy.wav",
-        "bts_rc/sentry/tu_ping.wav",
-        "bts_rc/rgrunt/rbhw_inbound.wav",
-        "bts_rc/rgrunt/rbhw_melee1.wav",
-        "bts_rc/rgrunt/rbhw_shield_smash.ogg"
-    ],
-    "models/bts_rc/monsters/scientist_alt2.mdl": [
-        "bts_rc/scientist/sci_upgradehint.ogg"
-    ],
-    "models/bts_rc/monsters/scientist_big.mdl": [
-        "bts_rc/scientist/test1.wav"
-    ],
-    "models/bts_rc/monsters/scientist_classic.mdl": [
-        "bts_rc/scientist/test1.wav"
-    ],
-    "models/bts_rc/monsters/snapbug.mdl": [
-        "bts_rc/stepsounds/crab_step2.wav",
-        "bts_rc/stepsounds/crab_step3.wav",
-        "bts_rc/stepsounds/crab_step1.wav",
-        "bts_rc/stepsounds/crab_step4.wav"
-    ],
-    "models/bts_rc/monsters/strooper.mdl": [
-        "bts_rc/stepsounds/shock_step1.wav",
-        "bts_rc/stepsounds/shock_step2.wav",
-        "bts_rc/stepsounds/shock_step3.wav",
-        "bts_rc/stepsounds/shock_step4.wav"
-    ],
-    "models/bts_rc/monsters/zombie_hev.mdl": [
-        "bts_rc/zombie_hev/zo_death1.wav",
-        "bts_rc/zombie_hev/zo_death3.wav",
-        "bts_rc/zombie_hev/zo_death2.wav"
-    ],
-    "models/bts_rc/monsters/zombie_hev2.mdl": [
-        "bts_rc/zombie_hev/zo_death1.wav",
-        "bts_rc/zombie_hev/zo_death3.wav",
-        "bts_rc/zombie_hev/zo_death2.wav"
-    ],
-    "models/bts_rc/weapons/v_9mmargl.mdl": [
-        "bts_rc/weapons/m203_open.wav",
-        "bts_rc/weapons/m203_shell.wav",
-        "bts_rc/weapons/m203_in.wav",
-        "bts_rc/weapons/m203_close.wav",
-        "bts_rc/weapons/mp5_clipout.wav",
-        "bts_rc/weapons/mp5_in.wav",
-        "bts_rc/weapons/mp5_slap.wav",
-        "bts_rc/weapons/mp5_draw2.wav",
-        "bts_rc/weapons/mp5_draw.wav"
-    ],
-    "models/bts_rc/weapons/v_9mmhandgun.mdl": [
-        "bts_rc/weapons/9mm_cock2.wav"
-    ],
-    "models/bts_rc/weapons/v_9mmhandgunsd.mdl": [
-        "bts_rc/weapons/9mm_cock2.wav"
-    ],
-    "models/bts_rc/weapons/v_beretta.mdl": [
-        "bts_rc/items/9mmclip2.wav",
-        "bts_rc/items/9mmclip1.wav",
-        "bts_rc/items/9mmcock3.wav",
-        "bts_rc/weapons/beretta_draw.wav"
-    ],
-    "models/bts_rc/weapons/v_crossbow.mdl": [
-        "bts_rc/weapons/xbow_fidget2.wav",
-        "bts_rc/weapons/xbow_bolt.wav",
-        "bts_rc/weapons/xbow_draw2.wav",
-        "bts_rc/weapons/m4_cliprelease1.wav",
-        "bts_rc/weapons/xbow_magready.wav",
-        "bts_rc/weapons/xbow_magin.wav",
-        "bts_rc/weapons/mp5_draw.wav",
-        "bts_rc/weapons/iron_in.wav",
-        "bts_rc/weapons/iron_out.wav"
-    ],
-    "models/bts_rc/weapons/v_desert_eagle.mdl": [
-        "bts_rc/weapons/desert_eagle_reload.wav",
-        "bts_rc/items/9mmcock3.wav"
-    ],
-    "models/bts_rc/weapons/v_flare.mdl": [
-        "bts_rc/weapons/flare_pinpull.wav"
-    ],
-    "models/bts_rc/weapons/v_flaregun.mdl": [
-        "bts_rc/weapons/flaregun_shellout.wav",
-        "bts_rc/weapons/flaregun_shellin.wav",
-        "bts_rc/weapons/flaregun_draw.wav"
-    ],
-    "models/bts_rc/weapons/v_glock17f.mdl": [
-        "bts_rc/weapons/9mm_cock2.wav"
-    ],
-    "models/bts_rc/weapons/v_glock18.mdl": [
-        "bts_rc/weapons/9mm_cock2.wav",
-        "bts_rc/weapons/9mm_clipout.wav",
-        "bts_rc/weapons/9mm_clip.wav",
-        "bts_rc/weapons/9mm_in.wav",
-        "bts_rc/weapons/9mm_cock1.wav",
-        "bts_rc/weapons/9mm_draw.wav"
-    ],
-    "models/bts_rc/weapons/v_grenade.mdl": [
-        "bts_rc/weapons/fidget_3.wav",
-        "bts_rc/weapons/grenade_pinpull.wav"
-    ],
-    "models/bts_rc/weapons/v_m4.mdl": [
-        "bts_rc/weapons/fidget_3.wav",
-        "bts_rc/weapons/fidget_4.wav",
-        "bts_rc/weapons/fidget_2.wav",
-        "bts_rc/weapons/m4_cliprelease1.wav",
-        "bts_rc/weapons/mp5_draw.wav",
-        "bts_rc/weapons/m4_clipinsert1.wav",
-        "bts_rc/weapons/m4_clic1.wav"
-    ],
-    "models/bts_rc/weapons/v_m40a1.mdl": [
-        "bts_rc/weapons/fidget_2.wav",
-        "bts_rc/weapons/sniper_bolt1.wav",
-        "bts_rc/weapons/sniper_bolt2.wav",
-        "bts_rc/weapons/sniper_reload_first_seq.wav",
-        "bts_rc/weapons/iron_in.wav",
-        "bts_rc/weapons/iron_out.wav"
-    ],
-    "models/bts_rc/weapons/v_m4sd.mdl": [
-        "bts_rc/weapons/fidget_3.wav",
-        "bts_rc/weapons/fidget_4.wav",
-        "bts_rc/weapons/fidget_2.wav",
-        "bts_rc/weapons/m4_cliprelease1.wav",
-        "bts_rc/weapons/mp5_draw.wav",
-        "bts_rc/weapons/m4_clipinsert1.wav",
-        "bts_rc/weapons/m4_clic1.wav"
-    ],
-    "models/bts_rc/weapons/v_m79.mdl": [
-        "bts_rc/weapons/m79_open.wav",
-        "bts_rc/weapons/m79_shellout.wav",
-        "bts_rc/weapons/m79_shellin.wav",
-        "bts_rc/weapons/m79_close.wav",
-        "bts_rc/weapons/m79_aimon.wav"
-    ],
-    "models/bts_rc/weapons/v_samr.mdl": [
-        "bts_rc/weapons/fidget_4.wav",
-        "bts_rc/weapons/fidget_2.wav",
-        "bts_rc/weapons/m4_cliprelease1.wav",
-        "bts_rc/weapons/mp5_draw.wav",
-        "bts_rc/weapons/m4_clipinsert1.wav",
-        "bts_rc/weapons/mp5_slap.wav",
-        "bts_rc/weapons/fidget_3.wav",
-        "bts_rc/weapons/iron_in.wav",
-        "bts_rc/weapons/iron_out.wav"
-    ],
-    "models/bts_rc/weapons/v_saw.mdl": [
-        "bts_rc/weapons/fidget_3.wav",
-        "bts_rc/weapons/fidget_4.wav"
-    ],
-    "models/bts_rc/weapons/v_sawsd.mdl": [
-        "bts_rc/weapons/fidget_3.wav",
-        "bts_rc/weapons/fidget_4.wav"
-    ],
-    "models/bts_rc/weapons/v_sbshotgun.mdl": [
-        "bts_rc/weapons/fidget_3.wav",
-        "bts_rc/weapons/fidget_4.wav"
-    ],
-    "models/bts_rc/weapons/v_sw637.mdl": [
-        "bts_rc/weapons/sw_cylinder_open.wav",
-        "bts_rc/weapons/sw_bullet_insert_1.wav",
-        "bts_rc/weapons/sw_cylinder_close.wav"
-    ],
-    "models/bts_rc/weapons/v_uzi.mdl": [
-        "bts_rc/items/9mmclip2.wav",
-        "bts_rc/items/9mmclip1.wav",
-        "bts_rc/weapons/9mm_cock1.wav",
-        "bts_rc/weapons/9mm_cock2.wav"
-    ],
-    "models/bts_rc/weapons/v_uzisd.mdl": [
-        "bts_rc/items/9mmclip2.wav",
-        "bts_rc/items/9mmclip1.wav",
-        "bts_rc/weapons/9mm_cock1.wav",
-        "bts_rc/weapons/9mm_cock2.wav"
-    ]
+    "models/bts_rc/monsters/agrunt.mdl": {
+        "custom": [
+            "bts_rc/agrunt/ag_pissed.wav"
+        ],
+        "all": [
+            "bts_rc/agrunt/ag_pissed.wav",
+            "agrunt/ag_alert3.wav",
+            "agrunt/ag_pain1.wav",
+            "agrunt/ag_idle5.wav",
+            "common/bodydrop1.wav",
+            "common/bodydrop3.wav",
+            "agrunt/ag_die2.wav",
+            "common/bodydrop2.wav",
+            "common/bodydrop4.wav",
+            "weapons/bullet_hit1.wav",
+            "weapons/bullet_hit2.wav",
+            "agrunt/ag_alert1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/baby_voltigore.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/bvoltigore_footstep1.wav",
+            "bts_rc/stepsounds/bvoltigore_footstep2.wav",
+            "bts_rc/stepsounds/bvoltigore_footstep3.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/bvoltigore_footstep1.wav",
+            "bts_rc/stepsounds/bvoltigore_footstep2.wav",
+            "bts_rc/stepsounds/bvoltigore_footstep3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/barney.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "barney/ba_pain1.wav",
+            "debris/bustflesh1.wav",
+            "items/cliprelease1.wav",
+            "items/clipinsert1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/barney_alt.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "debris/bustflesh1.wav",
+            "items/cliprelease1.wav",
+            "items/clipinsert1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/barney_alt2.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "debris/bustflesh1.wav",
+            "items/cliprelease1.wav",
+            "items/clipinsert1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/barney_alt3.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "barney/ba_pain1.wav",
+            "debris/bustflesh1.wav",
+            "barney/ba_ht06_02.wav",
+            "barney/ba_ht08_01.wav"
+        ]
+    },
+    "models/bts_rc/monsters/barney_hd.mdl": {
+        "custom": [],
+        "all": [
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "barney/ba_pain1.wav",
+            "debris/bustflesh1.wav",
+            "items/cliprelease1.wav",
+            "items/clipinsert1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/bullsquid.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/bull_step2.wav",
+            "bts_rc/stepsounds/bull_step1.wav",
+            "bts_rc/stepsounds/bull_step3.wav",
+            "bts_rc/stepsounds/bull_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/bull_step2.wav",
+            "bts_rc/stepsounds/bull_step1.wav",
+            "bts_rc/stepsounds/bull_step3.wav",
+            "bts_rc/stepsounds/bull_step4.wav",
+            "bullchicken/bc_idle3.wav",
+            "bullchicken/bc_idle1.wav",
+            "bullchicken/bc_attackgrowl3.wav",
+            "bullchicken/bc_attackgrowl2.wav",
+            "debris/bustflesh2.wav"
+        ]
+    },
+    "models/bts_rc/monsters/chumtoad.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/chum_step.wav",
+            "bts_rc/stepsounds/chum_ow.wav",
+            "bts_rc/stepsounds/chum_slam.wav",
+            "bts_rc/stepsounds/chum_attk.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/chum_step.wav",
+            "bts_rc/stepsounds/chum_ow.wav",
+            "bts_rc/stepsounds/chum_slam.wav",
+            "bts_rc/stepsounds/chum_attk.wav"
+        ]
+    },
+    "models/bts_rc/monsters/construction.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/gonome.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav",
+            "gonome/gonome_idle1.wav",
+            "gonome/gonome_eat.wav",
+            "gonome/gonome_melee1.wav",
+            "gonome/gonome_melee2.wav",
+            "gonome/gonome_jumpattack.wav",
+            "gonome/gonome_death2.wav",
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "gonome/gonome_death3.wav",
+            "gonome/gonome_death4.wav",
+            "gonome/gonome_pain4.wav",
+            "gonome/gonome_pain1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/gonome_alt.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav",
+            "gonome/gonome_idle1.wav",
+            "gonome/gonome_eat.wav",
+            "gonome/gonome_melee1.wav",
+            "gonome/gonome_melee2.wav",
+            "gonome/gonome_jumpattack.wav",
+            "gonome/gonome_death2.wav",
+            "common/bodydrop3.wav",
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "gonome/gonome_death3.wav",
+            "common/bodydrop1.wav",
+            "gonome/gonome_death4.wav",
+            "common/bodydrop2.wav",
+            "gonome/gonome_pain4.wav",
+            "gonome/gonome_pain1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/gonome_barney.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav",
+            "gonome/gonome_idle1.wav",
+            "gonome/gonome_eat.wav",
+            "gonome/gonome_melee1.wav",
+            "gonome/gonome_melee2.wav",
+            "gonome/gonome_jumpattack.wav",
+            "gonome/gonome_death2.wav",
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "gonome/gonome_death3.wav",
+            "gonome/gonome_death4.wav",
+            "gonome/gonome_pain4.wav",
+            "gonome/gonome_pain1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/gonome_blackops.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav",
+            "gonome/gonome_idle1.wav",
+            "gonome/gonome_eat.wav",
+            "gonome/gonome_melee1.wav",
+            "gonome/gonome_melee2.wav",
+            "gonome/gonome_jumpattack.wav",
+            "gonome/gonome_death2.wav",
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "gonome/gonome_death3.wav",
+            "gonome/gonome_death4.wav",
+            "gonome/gonome_pain4.wav",
+            "gonome/gonome_pain1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/gonome_hev.mdl": {
+        "custom": [
+            "bts_rc/gonome_hev/gonome_step1.ogg",
+            "bts_rc/gonome_hev/gonome_step2.ogg",
+            "bts_rc/gonome_hev/gonome_idle2.ogg",
+            "bts_rc/gonome_hev/gonome_eat.ogg",
+            "bts_rc/gonome_hev/gonome_melee1.ogg",
+            "bts_rc/gonome_hev/gonome_melee2.ogg",
+            "bts_rc/gonome_hev/gonome_throw.ogg",
+            "bts_rc/gonome_hev/gonome_death2.ogg",
+            "bts_rc/gonome_hev/gonome_death3.ogg",
+            "bts_rc/gonome_hev/gonome_death4.ogg",
+            "bts_rc/gonome_hev/gonome_pain4.ogg",
+            "bts_rc/gonome_hev/gonome_pain3.ogg",
+            "bts_rc/gonome_hev/gonome_pain2.ogg"
+        ],
+        "all": [
+            "bts_rc/gonome_hev/gonome_step1.ogg",
+            "bts_rc/gonome_hev/gonome_step2.ogg",
+            "bts_rc/gonome_hev/gonome_idle2.ogg",
+            "fvox/hiss.wav",
+            "fvox/boop.wav",
+            "bts_rc/gonome_hev/gonome_eat.ogg",
+            "gonome/gonome_eat.wav",
+            "bts_rc/gonome_hev/gonome_melee1.ogg",
+            "bts_rc/gonome_hev/gonome_melee2.ogg",
+            "bts_rc/gonome_hev/gonome_throw.ogg",
+            "gonome/gonome_jumpattack.wav",
+            "bts_rc/gonome_hev/gonome_death2.ogg",
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "bts_rc/gonome_hev/gonome_death3.ogg",
+            "bts_rc/gonome_hev/gonome_death4.ogg",
+            "bts_rc/gonome_hev/gonome_pain4.ogg",
+            "bts_rc/gonome_hev/gonome_pain3.ogg",
+            "bts_rc/gonome_hev/gonome_pain2.ogg"
+        ]
+    },
+    "models/bts_rc/monsters/gonome_soldier.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav",
+            "gonome/gonome_idle1.wav",
+            "gonome/gonome_eat.wav",
+            "gonome/gonome_melee1.wav",
+            "gonome/gonome_melee2.wav",
+            "gonome/gonome_jumpattack.wav",
+            "gonome/gonome_death2.wav",
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "gonome/gonome_death3.wav",
+            "gonome/gonome_death4.wav",
+            "gonome/gonome_pain4.wav",
+            "gonome/gonome_pain1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/gonome_worker.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/gonome_step1.wav",
+            "bts_rc/stepsounds/gonome_step2.wav",
+            "bts_rc/stepsounds/gonome_step3.wav",
+            "bts_rc/stepsounds/gonome_step4.wav",
+            "gonome/gonome_idle1.wav",
+            "gonome/gonome_eat.wav",
+            "gonome/gonome_melee1.wav",
+            "gonome/gonome_melee2.wav",
+            "gonome/gonome_jumpattack.wav",
+            "gonome/gonome_death2.wav",
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "gonome/gonome_death3.wav",
+            "gonome/gonome_death4.wav",
+            "gonome/gonome_pain4.wav",
+            "gonome/gonome_pain1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/headcrab.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/crab_step1.wav",
+            "bts_rc/stepsounds/crab_step2.wav",
+            "bts_rc/stepsounds/crab_step3.wav",
+            "bts_rc/stepsounds/crab_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/crab_step1.wav",
+            "bts_rc/stepsounds/crab_step2.wav",
+            "bts_rc/stepsounds/crab_step3.wav",
+            "bts_rc/stepsounds/crab_step4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt.mdl": {
+        "custom": [
+            "bts_rc/fgrunt/hg_m203.wav",
+            "bts_rc/fgrunt/hg_m203_alt.wav",
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav"
+        ],
+        "all": [
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots4.wav",
+            "hgrunt/_comma.wav",
+            "bts_rc/fgrunt/hg_m203.wav",
+            "bts_rc/fgrunt/hg_m203_alt.wav",
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav",
+            "hgrunt/gr_die3.wav",
+            "hgrunt/gr_die1.wav",
+            "hgrunt/gr_pain4.wav",
+            "hgrunt/gr_die2.wav",
+            "debris/bustflesh1.wav",
+            "weapons/electro4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt_alt.mdl": {
+        "custom": [
+            "bts_rc/fgrunt/hg_m203.wav",
+            "bts_rc/fgrunt/hg_m203_alt.wav",
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav"
+        ],
+        "all": [
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots4.wav",
+            "hgrunt/_comma.wav",
+            "bts_rc/fgrunt/hg_m203.wav",
+            "bts_rc/fgrunt/hg_m203_alt.wav",
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav",
+            "hgrunt/gr_die3.wav",
+            "hgrunt/gr_die1.wav",
+            "hgrunt/gr_pain4.wav",
+            "hgrunt/gr_die2.wav",
+            "debris/bustflesh1.wav",
+            "weapons/electro4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt_m4.mdl": {
+        "custom": [
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav"
+        ],
+        "all": [
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "hgrunt/_comma.wav",
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav",
+            "hgrunt/gr_die1.wav",
+            "hgrunt/gr_pain4.wav",
+            "hgrunt/gr_die2.wav",
+            "debris/bustflesh1.wav",
+            "weapons/electro4.wav",
+            "player/boots4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt_medic.mdl": {
+        "custom": [
+            "bts_rc/fgrunt/medic_give_shot.wav"
+        ],
+        "all": [
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "common/npc_step1.wav",
+            "common/npc_step4.wav",
+            "fgrunt/down.wav",
+            "bts_rc/fgrunt/medic_give_shot.wav",
+            "fgrunt/death3.wav",
+            "fgrunt/of2a5_fg03.wav",
+            "fgrunt/nohealth.wav",
+            "player/boots4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt_opfor.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "fgrunt/down.wav",
+            "fgrunt/take.wav",
+            "fgrunt/grenade.wav",
+            "hgrunt/_comma.wav",
+            "fgrunt/death5.wav",
+            "player/boots4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt_opfor_alt.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "fgrunt/down.wav",
+            "fgrunt/take.wav",
+            "fgrunt/grenade.wav",
+            "hgrunt/_comma.wav",
+            "fgrunt/death5.wav",
+            "player/boots4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt_torch.mdl": {
+        "custom": [
+            "bts_rc/fgrunt/torch_build.wav",
+            "bts_rc/items/repair_snd4.wav",
+            "bts_rc/fgrunt/torch_cut.wav"
+        ],
+        "all": [
+            "player/boots2.wav",
+            "player/boots1.wav",
+            "fgrunt/down.wav",
+            "fgrunt/move.wav",
+            "player/boots4.wav",
+            "fgrunt/death2.wav",
+            "bts_rc/fgrunt/torch_build.wav",
+            "bts_rc/items/repair_snd4.wav",
+            "fgrunt/torch_light.wav",
+            "bts_rc/fgrunt/torch_cut.wav",
+            "player/boots3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hgrunt_torch2.mdl": {
+        "custom": [
+            "bts_rc/fgrunt/torch_build.wav",
+            "bts_rc/items/repair_snd4.wav",
+            "bts_rc/fgrunt/torch_cut.wav"
+        ],
+        "all": [
+            "player/boots2.wav",
+            "player/boots1.wav",
+            "fgrunt/down.wav",
+            "fgrunt/move.wav",
+            "player/boots4.wav",
+            "fgrunt/death2.wav",
+            "bts_rc/fgrunt/torch_build.wav",
+            "bts_rc/items/repair_snd4.wav",
+            "fgrunt/torch_light.wav",
+            "bts_rc/fgrunt/torch_cut.wav",
+            "player/boots3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/houndeye.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/hound_step2.wav",
+            "bts_rc/stepsounds/hound_step3.wav",
+            "bts_rc/stepsounds/hound_step4.wav",
+            "bts_rc/stepsounds/hound_step1.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/hound_step2.wav",
+            "bts_rc/stepsounds/hound_step3.wav",
+            "bts_rc/stepsounds/hound_step4.wav",
+            "bts_rc/stepsounds/hound_step1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/hwgrunt.mdl": {
+        "custom": [],
+        "all": [
+            "hgrunt/gr_idle3.wav",
+            "player/boots2.wav",
+            "player/boots1.wav",
+            "player/boots3.wav",
+            "common/bodydrop1.wav",
+            "common/bodydrop2.wav",
+            "common/bodydrop3.wav",
+            "common/bodydrop4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/islave.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/aslave_step1.wav",
+            "bts_rc/stepsounds/aslave_step2.wav"
+        ],
+        "all": [
+            "aslave/slv_word8.wav",
+            "bts_rc/stepsounds/aslave_step1.wav",
+            "bts_rc/stepsounds/aslave_step2.wav",
+            "common/bodydrop2.wav",
+            "player/pl_jumpland2.wav",
+            "aslave/slv_pain2.wav",
+            "common/bodydrop4.wav",
+            "aslave/slv_alert1.wav",
+            "common/bodydrop1.wav",
+            "player/pl_fallpain1.wav",
+            "common/bodydrop3.wav",
+            "aslave/slv_word5.wav",
+            "aslave/slv_word7.wav",
+            "aslave/slv_word3.wav",
+            "aslave/slv_word4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/maintenance.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "barney/ba_pain1.wav",
+            "debris/bustflesh1.wav",
+            "barney/ba_ht06_02.wav",
+            "barney/ba_ht08_01.wav"
+        ]
+    },
+    "models/bts_rc/monsters/maintenance2.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "barney/ba_pain1.wav",
+            "debris/bustflesh1.wav",
+            "barney/ba_ht06_02.wav",
+            "barney/ba_ht08_01.wav"
+        ]
+    },
+    "models/bts_rc/monsters/massn.mdl": {
+        "custom": [
+            "bts_rc/ops/ops_idle3.ogg"
+        ],
+        "all": [
+            "bts_rc/ops/ops_idle3.ogg",
+            "items/cliprelease1.wav",
+            "items/clipinsert1.wav",
+            "hgrunt/gr_die1.wav",
+            "hgrunt/gr_pain4.wav",
+            "hgrunt/gr_die2.wav"
+        ]
+    },
+    "models/bts_rc/monsters/massn_medic.mdl": {
+        "custom": [
+            "bts_rc/ops/ops_idle1.ogg",
+            "bts_rc/fgrunt/medic_give_shot.wav"
+        ],
+        "all": [
+            "bts_rc/ops/ops_idle1.ogg",
+            "bts_rc/fgrunt/medic_give_shot.wav"
+        ]
+    },
+    "models/bts_rc/monsters/massn_opfor.mdl": {
+        "custom": [
+            "bts_rc/ops/ops_idle1.ogg",
+            "bts_rc/ops/ops_alert1.ogg"
+        ],
+        "all": [
+            "bts_rc/ops/ops_idle1.ogg",
+            "bts_rc/ops/ops_alert1.ogg"
+        ]
+    },
+    "models/bts_rc/monsters/otis.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "otis/candy.wav",
+            "misc/spark3.wav",
+            "misc/spark4.wav",
+            "otis/stupidmachines.wav",
+            "misc/spark1.wav",
+            "misc/metal5.wav"
+        ]
+    },
+    "models/bts_rc/monsters/otis2.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/blip1.wav",
+            "weapons/electro4.wav",
+            "barney/ba_pain2.wav",
+            "otis/candy.wav",
+            "misc/spark3.wav",
+            "misc/spark4.wav",
+            "otis/stupidmachines.wav",
+            "misc/spark1.wav",
+            "misc/metal5.wav"
+        ]
+    },
+    "models/bts_rc/monsters/panthereye.mdl": {
+        "custom": [
+            "bts_rc/panthereye/pe_idle2.wav",
+            "bts_rc/panthereye/pe_alert3.wav",
+            "bts_rc/stepsounds/panther_step1.wav",
+            "bts_rc/stepsounds/panther_step2.wav",
+            "bts_rc/panthereye/pe_scratch.wav",
+            "bts_rc/panthereye/pe_idle1.wav",
+            "bts_rc/stepsounds/panther_step3.wav",
+            "bts_rc/stepsounds/panther_step4.wav",
+            "bts_rc/stepsounds/panther_stealth.wav",
+            "bts_rc/panthereye/pe_moan2.wav",
+            "bts_rc/panthereye/pe_moan.wav",
+            "bts_rc/panthereye/pe_pain1.wav",
+            "bts_rc/panthereye/pe_idle4.wav"
+        ],
+        "all": [
+            "bts_rc/panthereye/pe_idle2.wav",
+            "bts_rc/panthereye/pe_alert3.wav",
+            "bts_rc/stepsounds/panther_step1.wav",
+            "bts_rc/stepsounds/panther_step2.wav",
+            "bts_rc/panthereye/pe_scratch.wav",
+            "bts_rc/panthereye/pe_idle1.wav",
+            "bts_rc/stepsounds/panther_step3.wav",
+            "bts_rc/stepsounds/panther_step4.wav",
+            "bts_rc/stepsounds/panther_stealth.wav",
+            "bts_rc/panthereye/pe_moan2.wav",
+            "common/bodydrop1.wav",
+            "bts_rc/panthereye/pe_moan.wav",
+            "common/bodydrop2.wav",
+            "zombie/claw_strike1.wav",
+            "barnacle/bcl_chew1.wav",
+            "zombie/claw_strike2.wav",
+            "barnacle/bcl_chew3.wav",
+            "bts_rc/panthereye/pe_pain1.wav",
+            "bts_rc/panthereye/pe_idle4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/parasite.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/parasite_step1.wav",
+            "bts_rc/stepsounds/parasite_step3.wav",
+            "bts_rc/stepsounds/parasite_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/parasite_step1.wav",
+            "bts_rc/stepsounds/parasite_step3.wav",
+            "bts_rc/stepsounds/parasite_step4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/pit_drone.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/pd_step1.wav",
+            "bts_rc/stepsounds/pd_step4.wav",
+            "bts_rc/stepsounds/pd_step2.wav",
+            "bts_rc/stepsounds/pd_step3.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/pd_step1.wav",
+            "bts_rc/stepsounds/pd_step4.wav",
+            "bts_rc/stepsounds/pd_step2.wav",
+            "bts_rc/stepsounds/pd_step3.wav",
+            "pitdrone/pit_drone_melee_attack1.wav",
+            "pitdrone/pit_drone_melee_attack2.wav",
+            "pitdrone/pit_drone_attack_spike1.wav",
+            "pitdrone/pit_drone_eat.wav",
+            "pitdrone/pit_drone_communicate2.wav",
+            "pitdrone/pit_drone_die1.wav",
+            "pitdrone/pit_drone_die2.wav",
+            "pitdrone/pit_drone_die3.wav",
+            "pitdrone/pit_drone_hunt3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/rgrunt.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/rg_step1.wav",
+            "bts_rc/stepsounds/rg_run1.wav",
+            "bts_rc/stepsounds/rg_step2.wav",
+            "bts_rc/stepsounds/rg_step3.wav",
+            "bts_rc/stepsounds/rg_run2.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/rg_step1.wav",
+            "bts_rc/stepsounds/rg_run1.wav",
+            "bts_rc/stepsounds/rg_step2.wav",
+            "bts_rc/stepsounds/rg_step3.wav",
+            "debris/metal5.wav",
+            "debris/bustmetal2.wav",
+            "debris/impact_crete.wav",
+            "items/cliprelease1.wav",
+            "items/clipinsert1.wav",
+            "weapons/reload1.wav",
+            "weapons/reload3.wav",
+            "weapons/scock1.wav",
+            "bts_rc/stepsounds/rg_run2.wav",
+            "hgrunt/gr_die1.wav",
+            "hgrunt/gr_pain4.wav",
+            "hgrunt/gr_die2.wav",
+            "debris/bustflesh1.wav",
+            "weapons/electro4.wav",
+            "vox/dadeda.wav"
+        ]
+    },
+    "models/bts_rc/monsters/rgrunt_opfor.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/rg_step1.wav",
+            "bts_rc/stepsounds/rg_run1.wav",
+            "bts_rc/stepsounds/rg_step2.wav",
+            "bts_rc/stepsounds/rg_step3.wav",
+            "bts_rc/stepsounds/rg_run2.wav",
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/rg_step1.wav",
+            "bts_rc/stepsounds/rg_run1.wav",
+            "bts_rc/stepsounds/rg_step2.wav",
+            "bts_rc/stepsounds/rg_step3.wav",
+            "bts_rc/stepsounds/rg_run2.wav",
+            "debris/metal5.wav",
+            "debris/bustmetal2.wav",
+            "debris/impact_crete.wav",
+            "vox/buzwarn.wav",
+            "vox/alert.wav",
+            "vox/woop.wav",
+            "bts_rc/weapons/grenade_pinpull.wav",
+            "bts_rc/weapons/grenade_throw1.wav",
+            "vox/dadeda.wav"
+        ]
+    },
+    "models/bts_rc/monsters/robothwgrunt.mdl": {
+        "custom": [
+            "bts_rc/rgrunt/rhw_idle2.wav",
+            "bts_rc/rgrunt/rbhw_step1.wav",
+            "bts_rc/rgrunt/rbhw_step2.wav",
+            "bts_rc/rgrunt/rbhw_shield.wav",
+            "bts_rc/rgrunt/rbhw_shield2.wav",
+            "bts_rc/rgrunt/rb_alert2.wav",
+            "bts_rc/sentry/tu_die3.wav",
+            "bts_rc/sentry/tu_die2.wav",
+            "bts_rc/rgrunt/rb_activate.wav",
+            "bts_rc/rgrunt/rbhw_deploy.wav",
+            "bts_rc/sentry/tu_ping.wav",
+            "bts_rc/rgrunt/rbhw_inbound.wav",
+            "bts_rc/rgrunt/rbhw_melee1.wav",
+            "bts_rc/rgrunt/rbhw_shield_smash.ogg"
+        ],
+        "all": [
+            "bts_rc/rgrunt/rhw_idle2.wav",
+            "bts_rc/rgrunt/rbhw_step1.wav",
+            "bts_rc/rgrunt/rbhw_step2.wav",
+            "bts_rc/rgrunt/rbhw_shield.wav",
+            "bts_rc/rgrunt/rbhw_shield2.wav",
+            "bts_rc/rgrunt/rb_alert2.wav",
+            "debris/metal2.wav",
+            "bts_rc/sentry/tu_die3.wav",
+            "debris/metal3.wav",
+            "debris/bustmetal2.wav",
+            "bts_rc/sentry/tu_die2.wav",
+            "debris/metal1.wav",
+            "bts_rc/rgrunt/rb_activate.wav",
+            "bts_rc/rgrunt/rbhw_deploy.wav",
+            "bts_rc/sentry/tu_ping.wav",
+            "bts_rc/rgrunt/rbhw_inbound.wav",
+            "debris/bustconcrete1.wav",
+            "bts_rc/rgrunt/rbhw_melee1.wav",
+            "zombie/claw_miss2.wav",
+            "bts_rc/rgrunt/rbhw_shield_smash.ogg",
+            "tentacle/te_strike1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "scientist/scream08.wav",
+            "scientist/scream05.wav",
+            "scientist/needsleep.wav",
+            "scientist/survival.wav",
+            "scientist/sci_pain5.wav",
+            "scientist/bodydrop1.wav",
+            "scientist/c1a2_sci_dangling.wav",
+            "scientist/scream3.wav",
+            "scientist/scream10.wav",
+            "common/bodydrop1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_alt.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "scientist/needsleep.wav",
+            "scientist/survival.wav",
+            "scientist/sci_pain5.wav",
+            "scientist/bodydrop1.wav",
+            "scientist/c1a2_sci_dangling.wav",
+            "scientist/scream3.wav",
+            "scientist/scream10.wav",
+            "common/bodydrop1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_alt2.mdl": {
+        "custom": [
+            "bts_rc/scientist/sci_upgradehint.ogg"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "bts_rc/scientist/sci_upgradehint.ogg",
+            "scientist/needsleep.wav",
+            "scientist/survival.wav",
+            "scientist/sci_pain5.wav",
+            "scientist/bodydrop1.wav",
+            "scientist/c1a2_sci_dangling.wav",
+            "scientist/scream3.wav",
+            "scientist/scream10.wav",
+            "common/bodydrop1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_big.mdl": {
+        "custom": [
+            "bts_rc/scientist/test1.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "scientist/scream08.wav",
+            "scientist/scream05.wav",
+            "scientist/weartie.wav",
+            "buttons/blip1.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/latchunlocked1.wav",
+            "scientist/c1a0_sci_stayback.wav",
+            "scientist/c1a0_sci_catscream.wav",
+            "scientist/sci_dragoff.wav",
+            "player/pl_metal1.wav",
+            "player/pl_metal2.wav",
+            "player/pl_metal4.wav",
+            "buttons/latchlocked2.wav",
+            "buttons/latchlocked1.wav",
+            "scientist/c1a2_sci_darkroom.wav",
+            "scientist/scream3.wav",
+            "scientist/c1a2_sci_dangling.wav",
+            "bts_rc/scientist/test1.wav",
+            "scientist/sci_pain4.wav",
+            "scientist/scream02.wav",
+            "scientist/c1a4_sci_tent.wav",
+            "buttons/blip2.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_classic.mdl": {
+        "custom": [
+            "bts_rc/scientist/test1.wav"
+        ],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "scientist/scream08.wav",
+            "scientist/scream05.wav",
+            "scientist/weartie.wav",
+            "buttons/blip1.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/latchunlocked1.wav",
+            "scientist/c1a0_sci_stayback.wav",
+            "scientist/c1a0_sci_catscream.wav",
+            "scientist/sci_dragoff.wav",
+            "player/pl_metal1.wav",
+            "player/pl_metal2.wav",
+            "player/pl_metal4.wav",
+            "buttons/latchlocked2.wav",
+            "buttons/latchlocked1.wav",
+            "scientist/c1a2_sci_darkroom.wav",
+            "scientist/scream3.wav",
+            "scientist/c1a2_sci_dangling.wav",
+            "bts_rc/scientist/test1.wav",
+            "scientist/sci_pain4.wav",
+            "scientist/scream02.wav",
+            "scientist/c1a4_sci_tent.wav",
+            "buttons/blip2.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_deadbody_v1.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_hd.mdl": {
+        "custom": [],
+        "all": [
+            "scientist/weartie.wav",
+            "buttons/blip1.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/latchunlocked1.wav",
+            "scientist/c1a0_sci_stayback.wav",
+            "scientist/c1a0_sci_catscream.wav",
+            "scientist/sci_dragoff.wav",
+            "player/pl_metal1.wav",
+            "player/pl_metal2.wav",
+            "player/pl_metal4.wav",
+            "buttons/latchlocked2.wav",
+            "buttons/latchlocked1.wav",
+            "scientist/c1a2_sci_darkroom.wav",
+            "scientist/scream3.wav",
+            "scientist/c1a2_sci_dangling.wav",
+            "scientist/c1a4_sci_rocket.wav",
+            "scientist/sci_pain3.wav",
+            "scientist/scream02.wav",
+            "scientist/c1a4_sci_tent.wav",
+            "scientist/sci_pain4.wav",
+            "buttons/blip2.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_hd2.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "scientist/needsleep.wav",
+            "scientist/survival.wav",
+            "scientist/sci_pain5.wav",
+            "scientist/bodydrop1.wav",
+            "scientist/c1a2_sci_dangling.wav",
+            "scientist/scream3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/scientist_hd3.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "scientist/weartie.wav",
+            "buttons/blip1.wav",
+            "buttons/latchunlocked2.wav",
+            "buttons/latchunlocked1.wav",
+            "scientist/c1a0_sci_stayback.wav",
+            "scientist/c1a0_sci_catscream.wav",
+            "buttons/latchlocked2.wav",
+            "buttons/latchlocked1.wav",
+            "scientist/c1a2_sci_darkroom.wav",
+            "scientist/c1a4_sci_rocket.wav",
+            "scientist/sci_pain3.wav",
+            "buttons/blip2.wav",
+            "buttons/lightswitch2.wav",
+            "buttons/blip3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/snapbug.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/crab_step2.wav",
+            "bts_rc/stepsounds/crab_step3.wav",
+            "bts_rc/stepsounds/crab_step1.wav",
+            "bts_rc/stepsounds/crab_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/crab_step2.wav",
+            "bts_rc/stepsounds/crab_step3.wav",
+            "bts_rc/stepsounds/crab_step1.wav",
+            "bts_rc/stepsounds/crab_step4.wav"
+        ]
+    },
+    "models/bts_rc/monsters/strooper.mdl": {
+        "custom": [
+            "bts_rc/stepsounds/shock_step1.wav",
+            "bts_rc/stepsounds/shock_step2.wav",
+            "bts_rc/stepsounds/shock_step3.wav",
+            "bts_rc/stepsounds/shock_step4.wav"
+        ],
+        "all": [
+            "bts_rc/stepsounds/shock_step1.wav",
+            "bts_rc/stepsounds/shock_step2.wav",
+            "bts_rc/stepsounds/shock_step3.wav",
+            "bts_rc/stepsounds/shock_step4.wav",
+            "shocktrooper/kur.wav",
+            "shocktrooper/ka.wav",
+            "shocktrooper/shock_trooper_pain3.wav",
+            "player/pl_jumpland2.wav",
+            "player/pl_fallpain1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/voltigore.mdl": {
+        "custom": [],
+        "all": [
+            "voltigore/voltigore_footstep1.wav",
+            "voltigore/voltigore_footstep2.wav",
+            "voltigore/voltigore_footstep3.wav",
+            "voltigore/voltigore_run_grunt1.wav",
+            "voltigore/voltigore_run_grunt2.wav",
+            "voltigore/voltigore_attack_melee1.wav",
+            "voltigore/voltigore_attack_melee2.wav",
+            "voltigore/voltigore_eat.wav",
+            "voltigore/voltigore_communicate3.wav",
+            "voltigore/voltigore_attack_shock.wav",
+            "voltigore/voltigore_pain1.wav",
+            "voltigore/voltigore_pain2.wav",
+            "voltigore/voltigore_die1.wav",
+            "voltigore/voltigore_die2.wav",
+            "voltigore/voltigore_die3.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_alt.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_barney.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_barney2.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_barney3.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_barney_alt.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_blackops.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav",
+            "hlclassic/weapons/pl_gun2.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_blackops2.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_blackops3.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_cleansuit.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_construction.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_construction2.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_construction_alt.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_construction_gus.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_construction_welder.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "zombie/claw_strike3.wav",
+            "zombie/zo_attack1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_curvy.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_engineer.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "zombie/claw_strike3.wav",
+            "zombie/zo_attack1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_gus.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_hev.mdl": {
+        "custom": [
+            "bts_rc/zombie_hev/zo_death1.wav",
+            "bts_rc/zombie_hev/zo_death3.wav",
+            "bts_rc/zombie_hev/zo_death2.wav"
+        ],
+        "all": [
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "player/boots4.wav",
+            "player/boots3.wav",
+            "fvox/hev_damage.wav",
+            "fvox/buzz.wav",
+            "buttons/spark6.wav",
+            "fvox/alert.wav",
+            "buttons/spark1.wav",
+            "buttons/spark2.wav",
+            "buttons/spark3.wav",
+            "fvox/boop.wav",
+            "bts_rc/zombie_hev/zo_death1.wav",
+            "bts_rc/zombie_hev/zo_death3.wav",
+            "bts_rc/zombie_hev/zo_death2.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_hev2.mdl": {
+        "custom": [
+            "bts_rc/zombie_hev/zo_death1.wav",
+            "bts_rc/zombie_hev/zo_death3.wav",
+            "bts_rc/zombie_hev/zo_death2.wav"
+        ],
+        "all": [
+            "fvox/buzz.wav",
+            "fvox/boop.wav",
+            "fvox/hev_damage.wav",
+            "player/boots1.wav",
+            "player/boots2.wav",
+            "player/boots4.wav",
+            "player/boots3.wav",
+            "buttons/spark6.wav",
+            "fvox/alert.wav",
+            "buttons/spark1.wav",
+            "buttons/spark2.wav",
+            "buttons/spark3.wav",
+            "bts_rc/zombie_hev/zo_death1.wav",
+            "bts_rc/zombie_hev/zo_death3.wav",
+            "bts_rc/zombie_hev/zo_death2.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_medic.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "zombie/claw_strike3.wav",
+            "zombie/zo_attack1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_otis.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_parasite.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_soldier.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "zombie/claw_strike3.wav",
+            "zombie/zo_attack1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_soldier2.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "zombie/claw_strike3.wav",
+            "zombie/zo_attack1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_soldier3.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "zombie/claw_strike3.wav",
+            "zombie/zo_attack1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_worker.mdl": {
+        "custom": [],
+        "all": [
+            "common/npc_step1.wav",
+            "common/npc_step3.wav",
+            "common/npc_step2.wav",
+            "common/npc_step4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/monsters/zombie_worker2.mdl": {
+        "custom": [],
+        "all": [
+            "player/boots2.wav",
+            "player/boots3.wav",
+            "player/boots1.wav",
+            "player/boots4.wav",
+            "buttons/latchunlocked1.wav",
+            "debris/bustcrate1.wav"
+        ]
+    },
+    "models/bts_rc/ska/hgrunt.mdl": {
+        "custom": [],
+        "all": [
+            "debris/bustflesh1.wav",
+            "weapons/electro4.wav"
+        ]
+    },
+    "models/bts_rc/ska/hgruntf.mdl": {
+        "custom": [],
+        "all": [
+            "debris/bustflesh1.wav",
+            "weapons/electro4.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_357.mdl": {
+        "custom": [],
+        "all": [
+            "weapons/357_chamberout.wav",
+            "player/pl_shell1.wav",
+            "player/pl_shell2.wav",
+            "player/pl_shell3.wav",
+            "weapons/357_quickloader.wav",
+            "weapons/357_chamberin.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_9mmar.mdl": {
+        "custom": [],
+        "all": [
+            "hlclassic/items/cliprelease1.wav",
+            "hlclassic/items/clipinsert1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_9mmargl.mdl": {
+        "custom": [
+            "bts_rc/weapons/m203_open.wav",
+            "bts_rc/weapons/m203_shell.wav",
+            "bts_rc/weapons/m203_in.wav",
+            "bts_rc/weapons/m203_close.wav",
+            "bts_rc/weapons/mp5_clipout.wav",
+            "bts_rc/weapons/mp5_in.wav",
+            "bts_rc/weapons/mp5_slap.wav",
+            "bts_rc/weapons/mp5_draw2.wav",
+            "bts_rc/weapons/mp5_draw.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/m203_open.wav",
+            "bts_rc/weapons/m203_shell.wav",
+            "bts_rc/weapons/m203_in.wav",
+            "bts_rc/weapons/m203_close.wav",
+            "bts_rc/weapons/mp5_clipout.wav",
+            "bts_rc/weapons/mp5_in.wav",
+            "bts_rc/weapons/mp5_slap.wav",
+            "bts_rc/weapons/mp5_draw2.wav",
+            "bts_rc/weapons/mp5_draw.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_9mmhandgun.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/9mm_cock2.wav",
+            "hlclassic/items/9mmclip2.wav",
+            "hlclassic/items/9mmclip1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_9mmhandgunsd.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/9mm_cock2.wav",
+            "hlclassic/items/9mmclip2.wav",
+            "hlclassic/items/9mmclip1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_beretta.mdl": {
+        "custom": [
+            "bts_rc/items/9mmclip2.wav",
+            "bts_rc/items/9mmclip1.wav",
+            "bts_rc/items/9mmcock3.wav",
+            "bts_rc/weapons/beretta_draw.wav"
+        ],
+        "all": [
+            "bts_rc/items/9mmclip2.wav",
+            "bts_rc/items/9mmclip1.wav",
+            "bts_rc/items/9mmcock3.wav",
+            "items/9mmclip2.wav",
+            "bts_rc/weapons/beretta_draw.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_chemlight.mdl": {
+        "custom": [
+            "bts_rc/weapons/flare_pinpull.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/flare_pinpull.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_crossbow.mdl": {
+        "custom": [
+            "bts_rc/weapons/xbow_fidget2.wav",
+            "bts_rc/weapons/xbow_bolt.wav",
+            "bts_rc/weapons/xbow_draw2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/xbow_magready.wav",
+            "bts_rc/weapons/xbow_magin.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/iron_in.wav",
+            "bts_rc/weapons/iron_out.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/xbow_fidget2.wav",
+            "bts_rc/weapons/xbow_bolt.wav",
+            "bts_rc/weapons/xbow_draw2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/xbow_magready.wav",
+            "bts_rc/weapons/xbow_magin.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/iron_in.wav",
+            "bts_rc/weapons/iron_out.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_desert_eagle.mdl": {
+        "custom": [
+            "bts_rc/weapons/desert_eagle_reload.wav",
+            "bts_rc/items/9mmcock3.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/desert_eagle_reload.wav",
+            "bts_rc/items/9mmcock3.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_flare.mdl": {
+        "custom": [
+            "bts_rc/weapons/flare_pinpull.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/flare_pinpull.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_flaregun.mdl": {
+        "custom": [
+            "bts_rc/weapons/flaregun_shellout.wav",
+            "bts_rc/weapons/flaregun_shellin.wav",
+            "bts_rc/weapons/flaregun_draw.wav"
+        ],
+        "all": [
+            "weapons/357_chamberout.wav",
+            "bts_rc/weapons/flaregun_shellout.wav",
+            "bts_rc/weapons/flaregun_shellin.wav",
+            "weapons/357_chamberin.wav",
+            "bts_rc/weapons/flaregun_draw.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_glock17f.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/9mm_cock2.wav",
+            "hlclassic/items/9mmclip2.wav",
+            "hlclassic/items/9mmclip1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_glock18.mdl": {
+        "custom": [
+            "bts_rc/weapons/9mm_cock2.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_clip.wav",
+            "bts_rc/weapons/9mm_in.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_draw.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/9mm_cock2.wav",
+            "bts_rc/weapons/9mm_clipout.wav",
+            "bts_rc/weapons/9mm_clip.wav",
+            "bts_rc/weapons/9mm_in.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_draw.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_grenade.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/grenade_pinpull.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/grenade_pinpull.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_m16a2.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_m16a2sd.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_m4.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_m40a1.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/sniper_bolt1.wav",
+            "bts_rc/weapons/sniper_bolt2.wav",
+            "bts_rc/weapons/sniper_reload_first_seq.wav",
+            "bts_rc/weapons/iron_in.wav",
+            "bts_rc/weapons/iron_out.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/sniper_bolt1.wav",
+            "bts_rc/weapons/sniper_bolt2.wav",
+            "bts_rc/weapons/sniper_reload_first_seq.wav",
+            "weapons/sniper_reload_second_seq.wav",
+            "bts_rc/weapons/iron_in.wav",
+            "bts_rc/weapons/iron_out.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_m4sd.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/m4_clic1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_m79.mdl": {
+        "custom": [
+            "bts_rc/weapons/m79_open.wav",
+            "bts_rc/weapons/m79_shellout.wav",
+            "bts_rc/weapons/m79_shellin.wav",
+            "bts_rc/weapons/m79_close.wav",
+            "bts_rc/weapons/m79_aimon.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/m79_open.wav",
+            "bts_rc/weapons/m79_shellout.wav",
+            "bts_rc/weapons/m79_shellin.wav",
+            "bts_rc/weapons/m79_close.wav",
+            "bts_rc/weapons/m79_aimon.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_protogauss.mdl": {
+        "custom": [
+            "bts_rc/weapons/gauss_fidget.wav",
+            "bts_rc/weapons/gauss_draw.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/gauss_fidget.wav",
+            "bts_rc/weapons/gauss_draw.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_samr.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/mp5_slap.wav",
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/iron_in.wav",
+            "bts_rc/weapons/iron_out.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_4.wav",
+            "bts_rc/weapons/fidget_2.wav",
+            "bts_rc/weapons/m4_cliprelease1.wav",
+            "bts_rc/weapons/mp5_draw.wav",
+            "bts_rc/weapons/m4_clipinsert1.wav",
+            "bts_rc/weapons/mp5_slap.wav",
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/iron_in.wav",
+            "bts_rc/weapons/iron_out.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_saw.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_sawsd.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_sbshotgun.mdl": {
+        "custom": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav"
+        ],
+        "all": [
+            "bts_rc/weapons/fidget_3.wav",
+            "bts_rc/weapons/fidget_4.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_sw637.mdl": {
+        "custom": [
+            "bts_rc/weapons/sw_cylinder_open.wav",
+            "bts_rc/weapons/sw_bullet_insert_1.wav",
+            "bts_rc/weapons/sw_cylinder_close.wav"
+        ],
+        "all": [
+            "player/pl_shell2.wav",
+            "bts_rc/weapons/sw_cylinder_open.wav",
+            "player/pl_shell1.wav",
+            "bts_rc/weapons/sw_bullet_insert_1.wav",
+            "bts_rc/weapons/sw_cylinder_close.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_uzi.mdl": {
+        "custom": [
+            "bts_rc/items/9mmclip2.wav",
+            "bts_rc/items/9mmclip1.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "bts_rc/items/9mmclip2.wav",
+            "weapons/uzi/akimbo_pull2.wav",
+            "bts_rc/items/9mmclip1.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "weapons/uzi/deploy.wav",
+            "weapons/uzi/deploy1.wav"
+        ]
+    },
+    "models/bts_rc/weapons/v_uzisd.mdl": {
+        "custom": [
+            "bts_rc/items/9mmclip2.wav",
+            "bts_rc/items/9mmclip1.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav"
+        ],
+        "all": [
+            "bts_rc/items/9mmclip2.wav",
+            "weapons/uzi/akimbo_pull2.wav",
+            "bts_rc/items/9mmclip1.wav",
+            "bts_rc/weapons/9mm_cock1.wav",
+            "bts_rc/weapons/9mm_cock2.wav",
+            "weapons/uzi/deploy.wav",
+            "weapons/uzi/deploy1.wav",
+            "weapons/uzi/akimbo_pull1.wav",
+            "weapons/uzi/reload_right1.wav",
+            "weapons/uzi/reload_right2.wav",
+            "weapons/uzi/reload_left1.wav",
+            "weapons/uzi/reload_left2.wav",
+            "weapons/uzi/akimbo_deploy.wav"
+        ]
+    }
 }
