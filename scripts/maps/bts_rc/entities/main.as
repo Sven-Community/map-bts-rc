@@ -18,8 +18,6 @@
 #include "items/main"
 #include "weapons/main"
 
-#include "monsters/custommonsters" //Nero ADDED 2026-01-07 Custom Monsters
-
 #include "monsters/blackops_flashbang"
 #include "monsters/bloodpuddle"
 #include "monsters/engineer_sentry"
@@ -29,7 +27,10 @@
 #include "monsters/robogrunt_boss"
 #include "monsters/robogrunt"
 #include "monsters/snapbug"
+#include "monsters/zombie"
 #include "monsters/zombie_engineer"
+#include "monsters/zombie_grenadier"
+#include "monsters/zombie_gunner"
 #include "monsters/zombie_uncrab"
 
 #include "env_credits"

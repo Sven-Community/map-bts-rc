@@ -2,6 +2,14 @@
 	"spawn_menu":
 	[
 		{
+			"name": "Zombie Grenadier",
+			"classname": "monster_zombie_grenadier"
+		},
+		{
+			"name": "Zombie Gunner",
+			"classname": "monster_zombie_gunner"
+		},
+		{
 			"name": "Snapbug",
 			"classname": "monster_snapbug"
 		},
@@ -14,11 +22,6 @@
 			"name": "Parasite",
 			"$i_parasite": "1",
 			"classname": "monster_headcrab"
-		},
-		{
-			"name": "Zombie Grenadier",
-			"classname": "monster_zombie_grenadier",
-			"model": "models/bts_rc/monsters/robothwgrunt.mdl"
 		},
 		{
 			"name": "Enforcer",

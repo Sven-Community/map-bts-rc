@@ -2378,6 +2378,29 @@
 			0.88
 		]
 	},
+	"monster_zombie_grenadier": {
+		"damage_slash": 25,
+		"flinch_delay": 2.0,
+		"grenade_damage": 125.0,
+		"grenade_drop_maxtime": 0.1,
+		"grenade_timer": 6.0,
+		"grenade_trigger": 80,
+		"health": 120,
+		"npc_trigger": 80
+	},
+	"monster_zombie_gunner": {
+		"damage_slash": 25,
+		"flinch_delay": 2.0,
+		"gun_ammo_max1": 15,
+		"gun_ammo_max2": 17,
+		"gun_damage1": 9,
+		"gun_damage2": 9,
+		"gun_drop_lifetime": 20.0,
+		"gun_random_chance": 40,
+		"health": 120,
+		"npc_dmg_both_slash": 40,
+		"npc_trigger": 80
+	},
 	"parasite": {
 		"monster_headcrab": {
 			"$f_cloud_damage": "10.0",

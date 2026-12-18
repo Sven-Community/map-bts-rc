@@ -175,8 +175,6 @@ void MapInit()
 	if( g_Logger.get() !is null && g_Logger.get().debug.active )
 		g_Logger.get().debug( "Map configuration initialized." );
 
-	btscm::CustomMonsterMapInit(); // Nero ADDED 2026-01-07 Custom Monsters
-
 	if( gpMap == MAP::TEST_CHAMBER )
 	{
 		test_chamber::MapInit();
