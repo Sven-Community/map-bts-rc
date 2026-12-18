@@ -39,10 +39,6 @@ class UpdateTODOList( IBuilder ):
 
 	def Build( self ) -> bool:
 
-		if Builder.Type() == BuildType.Check:
-			self.Log( "TODO.md were modified but never commited checks!" );
-			return False;
-
 		hue: float = ( self.m_TODOCompletion / 100.0 ) * 120.0
 
 		r, g, b = colorsys.hls_to_rgb( hue / 360.0, 0.45, 0.90 );
@@ -93,6 +89,6 @@ class UpdateTODOList( IBuilder ):
 		with open( self.m_TODOPath, "w" ) as fStream:
 			fStream.writelines( [ f"{line}\n" for line in contentLines if line is not None ] );
 
-		return False;
+		return True;
 
 UpdateTODOList();

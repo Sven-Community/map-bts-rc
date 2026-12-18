@@ -1,18 +1,18 @@
-name: Release
+name: CI
 
 on:
+#  pull_request:
+#    branches: [ main ]
   push:
-    branches:
-      - main
-#    paths:
-#      - 'scripts/maps/bts_rc/util/utils.as'
+    branches: [ main ]
 
 permissions:
   contents: write
   packages: write
 
 jobs:
-  release:
+  ci:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
 
     steps:
@@ -20,6 +20,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          ref: ${{ github.head_ref || github.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -31,8 +33,38 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r src/requirements.txt
 
-      - name: Build project
+      - name: Run checks
+        id: check
+        shell: bash
+        run: |
+          set +e
+          python src/main.py --check -webhook "https://discord.com/api/webhooks/${{ secrets.DISCORD_PUSH_ID }}/${{ secrets.DISCORD_PUSH_TOKEN }}" 2>&1 | tee check_output.txt
+          status=${PIPESTATUS[0]}
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit $status
+
+      - name: Commit builder fixes
+        if: steps.check.outcome == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          {
+            echo "Builder update"
+            echo
+            cat check_output.txt
+          } > /tmp/commitmsg.txt
+          git commit -F /tmp/commitmsg.txt
+          git push
+
+      - name: Build release
         id: builder
+        if: steps.check.outcome == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python src/main.py --release -webhook "https://discord.com/api/webhooks/${{ secrets.DISCORD_PUSH_ID }}/${{ secrets.DISCORD_PUSH_TOKEN }}"
 
       - name: Zip project

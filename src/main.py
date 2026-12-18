@@ -83,7 +83,6 @@ def Main() -> tuple[int, int, int]:
 
 			passes += 1;
 			completed.add( builder.Name );
-			builder.Log( "Build success." );
 
 		except Exception:
 			builder.Log( f"throw an exception:" );
@@ -153,12 +152,17 @@ if __name__ == "__main__":
 
 	total = passes + fails + skips;
 
-	Builder.Log( "All done." );
+	if buildType == BuildType.Local:
+		Builder.Log( "All done." );
+
 	Builder.Log( "- Completed: {}", passes );
 	Builder.Log( "- Skiped: {}", skips );
 	Builder.Log( "- Total: {}", total );
 	Builder.Log( "- Completion: {}%", int( ( ( passes + skips ) / total ) * 100 ) );
 	Builder.Log( "- Failed: {}", fails );
+
+	if fails > 0:
+		Builder.Log( ":x: Releases will not be generated due to the listed errors.", fails );
 
 	from os import environ;
 
@@ -169,7 +173,7 @@ if __name__ == "__main__":
 			if sys.platform == "win32" and Builder.Type() == BuildType.Local and "PROMPT" not in environ and not "--githook" in sys.argv:
 				input( "Press enter to continue." );
 
-		case BuildType.Release:
+		case BuildType.Release | BuildType.Check:
 
 			webhook: str | None = Builder.GetWebhook();
 

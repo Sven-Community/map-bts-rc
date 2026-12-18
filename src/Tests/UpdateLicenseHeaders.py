@@ -13,6 +13,9 @@ class UpdateLicenseHeaders( IBuilder ):
 
 	def ShouldBuild( self ) -> bool:
 
+		if Builder.Type() == BuildType.Release:
+			return False;
+
 		licenseHeader: str;
 
 		with open( os.path.join( Builder.Workspace(), "LICENSE.txt" ), "r", encoding="utf-8" ) as fStream:
@@ -55,16 +58,9 @@ class UpdateLicenseHeaders( IBuilder ):
 
 	def Build( self ) -> bool:
 
-		match Builder.Type():
+		for file in self.m_ModifiedFiles:
+			self.Log( "Updated license on file {}", file );
 
-			case BuildType.Check:
-				self.Log( "AngelScript files without license headers! Execute src/main.py to format files." );
-				return False;
-
-			case _:
-				for file in self.m_ModifiedFiles:
-					self.Log( "Updated license on file {}", file );
-
-		return False;
+		return True;
 
 UpdateLicenseHeaders();

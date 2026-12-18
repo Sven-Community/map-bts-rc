@@ -122,7 +122,7 @@ class UpdatePrecaches( IBuilder ):
 				self.Log( "Could not find \"<Precache start>\" comment in angelscript files." );
 				return False;
 
-			case BuildType.Local:
+			case _:
 
 				if( self.m_SortedContent is not None ):
 
@@ -137,9 +137,6 @@ class UpdatePrecaches( IBuilder ):
 						else:
 							self.Log( "Sorted {} alphabetically", self.m_PrecachesPath.relative_to( Builder.Workspace() ) )
 
-			case BuildType.Check:
-				self.Log( "scripts/maps/bts_rc/assets.json were modified but never commited checks!" );
-
 		if( self.m_Duplicates != 0 ):
 
 			self.Log( "Found {} duplicated precaches that are declared in {}", self.m_Duplicates, self.m_PrecachesPath.relative_to( Builder.Workspace() ) );
@@ -147,6 +144,6 @@ class UpdatePrecaches( IBuilder ):
 			for script, line, column, asset in self.m_DuplicateLocations:
 				self.Log( "L{}:{}: {} duplicated precache {}", line, column, script.Path, asset );
 
-		return False;
+		return True;
 
 UpdatePrecaches();

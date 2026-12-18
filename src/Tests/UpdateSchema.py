@@ -23,13 +23,12 @@ class UpdateSchema( IBuilder ):
 
 	def ShouldBuild( self ) -> bool:
 
-		if Builder.Type() != BuildType.Local:
+		if Builder.Type() == BuildType.Release:
 			return False;
 
 		if not self.m_SchemaPath.exists():
 			return False;
 
-		# -TODO Date modify check.
 		if self.m_OldSchemaPath.exists():
 			with open( self.m_OldSchemaPath, "r", encoding="utf-8" ) as fOldSchema:
 				with open( self.m_SchemaPath, "r", encoding="utf-8" ) as fNewSchema:
@@ -43,6 +42,6 @@ class UpdateSchema( IBuilder ):
 			with open( self.m_SchemaPath, "r", encoding="utf-8" ) as fNewSchema:
 				json.dump( json.load( fNewSchema ), fp=fOldSchema, indent='\t' );
 				self.Log( "Updated {}", self.m_OldSchemaPath.relative_to( Builder.Workspace() ) );
-		return False;
+		return True;
 
 UpdateSchema();

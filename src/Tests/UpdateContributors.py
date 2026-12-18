@@ -66,10 +66,6 @@ To modify anyone from the ## contributors section visit docs/assets/credits.json
 
 	def Build( self ) -> bool:
 
-		if Builder.Type() == BuildType.Check:
-			self.Log( "docs/assets/credits.json were modified but never commited checks!" );
-			return False;
-
 		if self.m_AuthorsContent:
 			with open( self.m_AuthorsPath, "w" ) as fStream:
 				fStream.write( self.m_AuthorsContent );

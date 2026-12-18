@@ -56,13 +56,9 @@ class CheckJSONValidation( IBuilder ):
 
 			if( oldSerialized != newSerialized ):
 
-				if Builder.Type() == BuildType.Local:
-					with open( self.m_DefaultConfig, "w" ) as fStream:
-						fStream.write( newSerialized + '\n' );
-					self.Log( "Sorted & formated {}", self.m_DefaultConfig.relative_to( Builder.Workspace() ) );
-				elif Builder.Type() == BuildType.Check:
-					self.Log( "Un-formated {} Execute src/main.py to format files.", self.m_DefaultConfig.relative_to( Builder.Workspace() ) );
-				return False;
+				with open( self.m_DefaultConfig, "w" ) as fStream:
+					fStream.write( newSerialized + '\n' );
+				self.Log( "Sorted & formated {}", self.m_DefaultConfig.relative_to( Builder.Workspace() ) );
 
 		return True;
 
