@@ -73,5 +73,5 @@ for root, _, files in os.walk(modelsDirectory):
 outputJsonPath: str = os.path.join( os.path.dirname( __file__ ), "model_sound_event.json" );
 
 with open( outputJsonPath, 'w', encoding='utf-8' ) as fStream:
-	json.dump( gpResults, fStream, indent=4, ensure_ascii=False );
+	json.dump( gpResults, fStream, indent='	', ensure_ascii=False );
 	print( f"Sounds written to \"{outputJsonPath}\"" );

@@ -51,8 +51,8 @@ class CheckJSONValidation( IBuilder ):
 				else:
 					return obj
 
-			oldSerialized = json.dumps( parsed, indent=4 );
-			newSerialized = json.dumps( sortRecursive(parsed), indent=4 );
+			oldSerialized = json.dumps( parsed, indent='\t' );
+			newSerialized = json.dumps( sortRecursive(parsed), indent='\t' );
 
 			if( oldSerialized != newSerialized ):
 

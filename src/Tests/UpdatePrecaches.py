@@ -49,7 +49,7 @@ class UpdatePrecaches( IBuilder ):
 
 				self.m_Duplicates = 0;
 				self.m_DuplicateLocations = [];
-				self.m_SortedContent = json.dumps( self.m_PrecachesSorted, indent=4 );
+				self.m_SortedContent = json.dumps( self.m_PrecachesSorted, indent='\t' );
 				if content == self.m_SortedContent:
 					self.m_SortedContent = None;
 

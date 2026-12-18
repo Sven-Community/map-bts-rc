@@ -119,4 +119,4 @@ for a, item in entities.items():
 
 open( os.path.join( os.path.dirname(__file__), "output.ent" ), 'w' ).writelines(ent_file);
 open( os.path.join( os.path.dirname(__file__), "output.map" ), 'w' ).writelines(input_map);
-open( os.path.join( os.path.dirname(__file__), "output.json" ), 'w' ).write( json.dumps( entities, indent=4) );
+open( os.path.join( os.path.dirname(__file__), "output.json" ), 'w' ).write( json.dumps( entities, indent='\t') );

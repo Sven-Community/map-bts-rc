@@ -37,7 +37,7 @@ class UpdateContributors( IBuilder ):
 		creditsFixed = [ creditsList[ index[1] ] for index in creditsSorted ];
 
 		if creditsList != creditsFixed:
-			self.m_CreditsContent = json.dumps( creditsFixed, indent=4 ) + "\n";
+			self.m_CreditsContent = json.dumps( creditsFixed, indent='\t' ) + "\n";
 
 		# Apply url markdown
 		for i, contributor in enumerate(creditsFixed):

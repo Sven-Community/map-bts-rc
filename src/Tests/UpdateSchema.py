@@ -41,7 +41,7 @@ class UpdateSchema( IBuilder ):
 
 		with open( self.m_OldSchemaPath, "w", encoding="utf-8" ) as fOldSchema:
 			with open( self.m_SchemaPath, "r", encoding="utf-8" ) as fNewSchema:
-				json.dump( json.load( fNewSchema ), fp=fOldSchema, indent=0 );
+				json.dump( json.load( fNewSchema ), fp=fOldSchema, indent='\t' );
 				self.Log( "Updated {}", self.m_OldSchemaPath.relative_to( Builder.Workspace() ) );
 		return False;
 

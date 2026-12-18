@@ -46,5 +46,5 @@ if len(gpResults) > 0:
 	outputJsonPath: str = os.path.join( os.path.dirname( __file__ ), "unused_assets.json" );
 
 	with open( outputJsonPath, 'w', encoding='utf-8' ) as fStream:
-		json.dump( gpResults, fStream, indent=4, ensure_ascii=False );
+		json.dump( gpResults, fStream, indent='\t', ensure_ascii=False );
 		print( f"Sounds written to \"{outputJsonPath}\"" );

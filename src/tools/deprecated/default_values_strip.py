@@ -47,6 +47,6 @@ for k, v in matched_list.items():
 	value = keyvalues[k]
 	print( f"Stripped {v} keyvalues \"{k}\" \"{value}\"" )
 
-open( os.path.join( os.path.dirname(__file__), "log_striped_lines.json" ), 'w' ).write( json.dumps(matched_list, indent=4) );
+open( os.path.join( os.path.dirname(__file__), "log_striped_lines.json" ), 'w' ).write( json.dumps(matched_list, indent='\t') );
 
 print( "Stripped {} keyvalues in total".format( matched ) )

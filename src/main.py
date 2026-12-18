@@ -1,4 +1,5 @@
 import sys;
+import re;
 from pathlib import Path;
 import traceback;
 
@@ -108,7 +109,7 @@ if __name__ == "__main__":
 			with open( script.AbsolutePath, "r", encoding="utf-8" ) as fStream:
 				content = fStream.read();
 
-			script.Content = script.Content.replace( '\t', "    " );
+			script.Content = re.sub( r"(?m)^(?:    )+", lambda m: "\t" * ( len( m.group( 0 ) ) // 4 ), script.Content );
 
 			if script.Content != content:
 
