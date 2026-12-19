@@ -27,6 +27,7 @@
 		"bts_rc/items/flashlight1.wav",
 		"bts_rc/items/nvg_off.wav",
 		"bts_rc/items/nvg_on.wav",
+		"bts_rc/items/retina_scanner.wav",
 		"bts_rc/items/sprayaid1.wav",
 		"bts_rc/music/bts_rc_checkpoint.ogg",
 		"bts_rc/music/bts_rc_credits.ogg",
@@ -206,6 +207,8 @@
 		"bullchicken/bc_bite1.wav",
 		"bullchicken/bc_bite2.wav",
 		"bullchicken/bc_bite3.wav",
+		"buttons/button2.wav",
+		"buttons/button3.wav",
 		"debris/beamstart4.wav",
 		"debris/beamstart7.wav",
 		"fvox/ammo_depleted.wav",
@@ -266,6 +269,7 @@
 		"sprites/bts_rc/gametitle.spr"
 	],
 	"PrecacheModel": [
+		"models/bts_rc/furniture/w_eyescanner.mdl",
 		"models/bshift/barney_helmet.mdl",
 		"models/bshift/barney_vest.mdl",
 		"models/bts_rc/furniture/lambda.mdl",

@@ -38,6 +38,7 @@
 #include "env_flare"
 #include "env_chemlight"
 #include "entitymaker"
+#include "env_scanner"
 #include "func_bts_recharger"
 #include "func_target"
 #include "info_section"

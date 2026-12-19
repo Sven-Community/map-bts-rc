@@ -7216,13 +7216,25 @@
 @PointClass base(Mandatory, Angles, Appearflags, Targetname) = electro_bolt : "" : "" [ ]
 @PointClass base(Mandatory, Angles, Appearflags, Targetname) = ammo_bts_xbow : "" : "" [ ]
 @PointClass base(Monster) = monster_panthereye : "" : "" [ ]
-@PointClass base(Monster) = monster_zombie_grenadier : "" : "" [ ]
+@PointClass base(Monster) studio("models/bts_rc/monsters/zombie_soldier3.mdl") = monster_zombie_grenadier : "Zombie Grenadier" : "" [ ]
 @PointClass base(Monster) = monster_snapbug : "" : "" [ ]
-@PointClass base(Mandatory, Angles, Appearflags, Targetname) = snapbug : "" : "" [ ]
-@PointClass base(Monster) = monster_zombie_gunner : "" : "" [ ]
-@PointClass base(Mandatory, Angles, Appearflags, Targetname) = zombie_parasite_cloud : "" : "" [ ]
-@PointClass base(Monster) = monster_zombie_parasite : "" : "" [ ]
-@PointClass base(Monster) = monster_parasite : "" : "" [ ]
+@PointClass base(Monster) = monster_zombie_gunner : "Zombie Gunner" : ""
+[
+    weapons(choices) : "Zombie type" : 0 =
+    [
+        0 : "Barney"
+        1 : "Blackops"
+        2 : "Random"
+    ]
+]
+
+@PointClass studio( "models/bts_rc/furniture/w_eyescanner.mdl" ) = env_scanner : "Eye scanner"
+[
+	target(target_destination) : "Target on suscess"
+	message(target_destination) : "Target on stop looking"
+	netname(target_destination) : "Target on no access"
+	health(float) : "Delay before reset (-1 never reset)"
+]
 
 @PointClass base(Mandatory, Angles, Appearflags, Targetname) = env_credits : "credits" [ ]
 
