@@ -119,7 +119,6 @@ final class ASZombieGunner : ASZombieConfig
 		{
 			g_Game.PrecacheModel( "models/bts_rc/monsters/zombie_barney3.mdl" );
 			g_Game.PrecacheModel( "models/bts_rc/monsters/zombie_blackops3.mdl" );
-			g_SoundSystem.PrecacheSound( "hlclassic/weapons/pl_gun2.wav" );
 			g_SoundSystem.PrecacheSound( "weapons/357_cock1.wav" );
 
 			this.m_iShell = g_Game.PrecacheModel( "models/shell.mdl" );

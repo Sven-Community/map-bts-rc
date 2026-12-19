@@ -129,10 +129,7 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
 		g_SoundSystem.PrecacheSound( "bts_rc/weapons/sd_hitbod3.wav" );
 		g_SoundSystem.PrecacheSound( "bts_rc/weapons/sd_hit1.wav" );
 		g_SoundSystem.PrecacheSound( "bts_rc/weapons/sd_hit2.wav" );
-		g_SoundSystem.PrecacheSound( "buttons/blip1.wav" );
 		g_SoundSystem.PrecacheSound( "buttons/button10.wav" );
-		g_SoundSystem.PrecacheSound( "debris/metal1.wav" );
-		g_SoundSystem.PrecacheSound( "debris/metal3.wav" );
 		g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
 		g_Game.PrecacheModel( SD_SENTRY_MODEL );
 		ASWeaponConfig::Precache();
