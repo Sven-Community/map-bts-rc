@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,33 +17,33 @@
 
 class item_bts_skeleton : item_bts_armorvest
 {
-    const string& get_m_Model() override {
-        return "models/bts_rc/items/skeleton_guard.mdl";
-    }
+	const string& get_m_Model() override {
+		return "models/bts_rc/items/skeleton_guard.mdl";
+	}
 
-    bool m_IsEmpty = false;
+	bool m_IsEmpty = false;
 
-    void Precache()
-    {
-        g_Game.PrecacheModel( self, "models/skeleton.mdl" );
-        BTS_Item::Precache();
-    }
+	void Precache()
+	{
+		g_Game.PrecacheModel( self, "models/skeleton.mdl" );
+		BTS_Item::Precache();
+	}
 
-    void Spawn()
-    {
-        BTS_Item::Spawn();
-        self.pev.spawnflags |= 1; // Don't kill
-    }
+	void Spawn()
+	{
+		BTS_Item::Spawn();
+		self.pev.spawnflags |= 1; // Don't kill
+	}
 
-    bool AddAmmo( CBaseEntity@ other )
-    {
-        if( !m_IsEmpty && item_bts_armorvest::AddAmmo( other ) )
-        {
-            m_IsEmpty = true;
-            self.pev.model = "models/skeleton.mdl";
-            g_EntityFuncs.SetModel( self, this.model );
-        }
+	bool AddAmmo( CBaseEntity@ other )
+	{
+		if( !m_IsEmpty && item_bts_armorvest::AddAmmo( other ) )
+		{
+			m_IsEmpty = true;
+			self.pev.model = "models/skeleton.mdl";
+			g_EntityFuncs.SetModel( self, this.model );
+		}
 
-        return false;
-    }
+		return false;
+	}
 }

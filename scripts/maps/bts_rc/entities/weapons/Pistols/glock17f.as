@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,146 +17,143 @@
 
 final class ASWeaponGlock17fConfig : ASWeaponLightConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_glock17f";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_glock17f";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_glock17f.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_glock17f.mdl";
+	}
 
-    const string& get_player_model_flashlight() override
-    {
-        return "models/bts_rc/weapons/p_glock17f_cone.mdl";
-    }
+	const string& get_player_model_flashlight() override
+	{
+		return "models/bts_rc/weapons/p_glock17f_cone.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_glock17f.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_glock17f.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_glock17f.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_glock17f.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "onehanded";
-    }
+	const string& get_animation_extension() override
+	{
+		return "onehanded";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "9mm";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "9mm";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_9mmclip";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_9mmclip";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponGlock17fAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponGlock17fAnim::Draw;
+	}
 
-    const int get_animation_holster() override
-    {
-        return WeaponGlock17fAnim::Holster;
-    }
+	const int get_animation_holster() override
+	{
+		return WeaponGlock17fAnim::Holster;
+	}
 
-    const uint8 get_animation_toggle() override
-    {
-        return WeaponGlock17fAnim::Flash;
-    }
+	const uint8 get_animation_toggle() override
+	{
+		return WeaponGlock17fAnim::Flash;
+	}
 
-    const uint8 get_hands_group() override
-    {
-        return 2;
-    }
+	const uint8 get_hands_group() override
+	{
+		return 2;
+	}
 }
 
 ASWeaponGlock17fConfig gpWeaponGlock17fConfig;
 
 enum WeaponGlock17fAnim
 {
-    Idle1 = 0,
-    Idle2,
-    Idle3,
-    Shoot,
-    ShootEmpty,
-    ReloadEmpty,
-    Reload,
-    Draw,
-    Holster,
-    AddSilencer,
-    Flash
+	Idle1 = 0,
+	Idle2,
+	Idle3,
+	Shoot,
+	ShootEmpty,
+	ReloadEmpty,
+	Reload,
+	Draw,
+	Holster,
+	AddSilencer,
+	Flash
 };
 
 class weapon_bts_glock17f : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponGlock17fConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponGlock17fConfig;
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+	}
 
-    float Idle() override
-    {
-        switch( Math.RandomLong( 0, 3 ) )
-        {
-            case 0:
-                PlayAnim( WeaponGlock17fAnim::Idle1 );
-                break;
-            case 1:
-                PlayAnim( WeaponGlock17fAnim::Idle2 );
-                break;
-            default:
-                PlayAnim( WeaponGlock17fAnim::Idle3 );
-                break;
-        }
-        return Math.RandomFloat( 6.0f, 8.0f );
-    }
+	float Idle() override
+	{
+		switch( Math.RandomLong( 0, 3 ) )
+		{
+			case 0:
+				PlayAnim( WeaponGlock17fAnim::Idle1 );
+				break;
+			case 1:
+				PlayAnim( WeaponGlock17fAnim::Idle2 );
+				break;
+			default:
+				PlayAnim( WeaponGlock17fAnim::Idle3 );
+				break;
+		}
+		return Math.RandomFloat( 6.0f, 8.0f );
+	}
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        switch( type )
-        {
-            case AttackType::Tertiary:
-            case AttackType::Secondary:
-                return;
-        }
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		switch( type )
+		{
+			case AttackType::Tertiary:
+			case AttackType::Secondary:
+				return;
+		}
 
-        bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		bool isTrainedPersonal = util::IsTrainedPersonal( player );
 
-        this.SetCooldown( isTrainedPersonal, type );
+		this.SetCooldown( isTrainedPersonal, type );
 
-        if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
-            return;
-        }
+		if( self.m_iClip <= 0 )
+			return;
 
-        // Wait for player to press attack key
-        if( ( player.m_afButtonPressed & IN_ATTACK ) == 0 )
-        {
-            return;
-        }
+		// Wait for player to press attack key
+		if( ( player.m_afButtonPressed & IN_ATTACK ) == 0 )
+		{
+			return;
+		}
 
-        uint8 anim = self.m_iClip > 1 ? WeaponGlock17fAnim::Shoot : WeaponGlock17fAnim::ShootEmpty;
+		uint8 anim = self.m_iClip > 1 ? WeaponGlock17fAnim::Shoot : WeaponGlock17fAnim::ShootEmpty;
 
-        bullet.Weapon( this )
-            .Sound( "bts_rc/weapons/glock_fire1.wav", Math.RandomFloat( 0.92f, 1.0f ) )
-            .Shell( models::shell )
-            .Animation( anim )
-        .Fire();
+		bullet.Weapon( this )
+			.Sound( "bts_rc/weapons/glock_fire1.wav", Math.RandomFloat( 0.92f, 1.0f ) )
+			.Shell( models::shell )
+			.Animation( anim )
+		.Fire();
 
-        self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
-    }
+		self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
+	}
 }

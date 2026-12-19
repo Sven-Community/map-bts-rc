@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,311 +17,317 @@
 
 namespace item_tracker
 {
-    const float INVENTORY_UPDATE_INTERVAL = 0.5f;
-    const uint MOTD_CHUNK_SIZE = 45;
-
-    const string TRACKED_ITEMS_KEY = "tracked_items";
-    const string INVENTORY_COOLDOWN_KEY = "it_inventorycd";
-    const string MOTD_HOLDING_KEY = "motd_holding";
-    const string MOTD_VERSION_KEY = "motd_update";
-
-    dictionary Items;
-    dictionary gpItemEntities;
-
-    string gpBuffer;
-    int gpBufferVersion = 0;
-    bool gpBufferDirty = true;
-
-    const array<string>@ ValidItemNames =
-    {
-        "GEAR_1",
-        "GEAR_2",
-        "GEAR_3",
-        "GEAR_4",
-        "RETINA_COMPONENT",
-        "VALVE_1",
-        "WAREHOUSE_YARDKEY",
-        "DORMS_CARD_101",
-        "DORMS_CARD_106",
-        "DORMS_CARD_201",
-        "CODES_1",
-        "Blackmesa_Maintenance_Clearance_2",
-        "d5_officekey",
-        "d5_doctorkey",
-        "TORTURED_ARMORY_KEYCARD",
-        "Blackmesa_Security_Clearance_3"
-    };
-
-    string EntityKey( CBaseEntity@ entity )
-    {
-        if( entity !is null )
-            return string( entity.entindex() );
-        return String::EMPTY_STRING;
-    }
-
-    void MarkDirty()
-    {
-        gpBufferVersion++;
-        gpBufferDirty = true;
-    }
-
-    void Reset()
-    {
-        Items.deleteAll();
-        gpItemEntities.deleteAll();
-        gpBuffer = String::EMPTY_STRING;
-        MarkDirty();
-    }
-
-    CItemInventory@ Find( const string&in itemName )
-    {
-        Entity@ entity;
-
-        if( gpItemEntities.get( itemName, @entity ) && entity !is null )
-        {
-            return entity.toItemInventory;
-        }
-
-        return null;
-    }
-
-    void RegisterItem( CItemInventory@ item )
-    {
-        if( item is null )
-            return;
-
-        @gpItemEntities[ EntityKey( item ) ] = Entity( item );
-
-        string itemName = item.m_szItemName;
-        array<string> details = { item.m_szDisplayName, item.m_szDescription };
-        Items[ itemName ] = details;
-
-        if( gpEquipment.m_Logger.get() !is null && g_Logger.get().info.active )
-            gpEquipment.m_Logger.get().info( "Registered inventory item \"{}\" at entity index {}.", { itemName, item.entindex() } );
-    }
-
-    bool IsTrackedItem( CItemInventory@ item )
-    {
-        return ( item !is null && item is Find( EntityKey( item ) ) );
-    }
-
-    void OnPlayerDisconnect( CBasePlayer@ player )
-    {
-        if( player !is null )
-        {
-            dictionary@ data = player.GetUserData();
-            data[ TRACKED_ITEMS_KEY ] = String::EMPTY_STRING;
-        }
-
-        MarkDirty();
-    }
-
-    void UpdateGlobalBuffer()
-    {
-        dictionary bufferList;
+	const float INVENTORY_UPDATE_INTERVAL = 0.5f;
+	const uint MOTD_CHUNK_SIZE = 45;
+
+	const string TRACKED_ITEMS_KEY = "tracked_items";
+	const string INVENTORY_COOLDOWN_KEY = "it_inventorycd";
+	const string MOTD_HOLDING_KEY = "motd_holding";
+	const string MOTD_VERSION_KEY = "motd_update";
+
+	dictionary Items;
+	dictionary gpItemEntities;
+
+	string gpBuffer;
+	int gpBufferVersion = 0;
+	bool gpBufferDirty = true;
+
+	const array<string>@ ValidItemNames =
+	{
+		"GEAR_1",
+		"GEAR_2",
+		"GEAR_3",
+		"GEAR_4",
+		"RETINA_COMPONENT",
+		"VALVE_1",
+		"WAREHOUSE_YARDKEY",
+		"DORMS_CARD_101",
+		"DORMS_CARD_106",
+		"DORMS_CARD_201",
+		"CODES_1",
+		"Blackmesa_Maintenance_Clearance_2",
+		"d5_officekey",
+		"d5_doctorkey",
+		"TORTURED_ARMORY_KEYCARD",
+		"Blackmesa_Security_Clearance_3"
+	};
+
+	string EntityKey( CBaseEntity@ entity )
+	{
+		if( entity !is null )
+			return string( entity.entindex() );
+		return String::EMPTY_STRING;
+	}
+
+	void MarkDirty()
+	{
+		gpBufferVersion++;
+		gpBufferDirty = true;
+	}
+
+	void Reset()
+	{
+		Items.deleteAll();
+		gpItemEntities.deleteAll();
+		gpBuffer = String::EMPTY_STRING;
+		MarkDirty();
+	}
+
+	CItemInventory@ Find( const string&in itemName )
+	{
+		Handle::ItemInventory@ entity;
+
+		if( gpItemEntities.get( itemName, @entity ) && entity !is null )
+		{
+			CItemInventory@ inventory = entity.toItemInventory;
+
+			if( inventory !is null )
+			{
+				return inventory;
+			}
+		}
+
+		return null;
+	}
+
+	void RegisterItem( CItemInventory@ item )
+	{
+		if( item is null )
+			return;
+
+		Handle::ItemInventory@ itemHandle = Handle::ItemInventory( item );
+		@gpItemEntities[ EntityKey( item ) ] = itemHandle;
+
+		string itemName = item.m_szItemName;
+		array<string> details = { item.m_szDisplayName, item.m_szDescription };
+		Items[ itemName ] = details;
+
+		if( gpEquipment.m_Logger.get() !is null && g_Logger.get().info.active )
+			gpEquipment.m_Logger.get().info( "Registered inventory item \"{}\" at entity index {}.", { itemName, item.entindex() } );
+	}
+
+	bool IsTrackedItem( CItemInventory@ item )
+	{
+		return ( item !is null && item is Find( EntityKey( item ) ) );
+	}
+
+	void OnPlayerDisconnect( CBasePlayer@ player )
+	{
+		if( player !is null )
+		{
+			dictionary@ data = player.GetUserData();
+			data[ TRACKED_ITEMS_KEY ] = String::EMPTY_STRING;
+		}
 
-        for( int playerIndex = 1; playerIndex <= g_Engine.maxClients; playerIndex++ )
-        {
-            CBasePlayer@ player = g_PlayerFuncs.FindPlayerByIndex( playerIndex );
+		MarkDirty();
+	}
 
-            if( player is null || !player.IsConnected() )
-                continue;
+	void UpdateGlobalBuffer()
+	{
+		dictionary bufferList;
 
-            dictionary@ data = player.GetUserData();
-            string trackedItems = data.exists( TRACKED_ITEMS_KEY ) ? string( data[ TRACKED_ITEMS_KEY ] ) : String::EMPTY_STRING;
+		for( int playerIndex = 1; playerIndex <= g_Engine.maxClients; playerIndex++ )
+		{
+			CBasePlayer@ player = g_PlayerFuncs.FindPlayerByIndex( playerIndex );
 
-            if( trackedItems.IsEmpty() )
-                continue;
+			if( player is null || !player.IsConnected() )
+				continue;
 
-            array<string>@ storedItems = trackedItems.Split( ";" );
+			dictionary@ data = player.GetUserData();
+			string trackedItems = data.exists( TRACKED_ITEMS_KEY ) ? string( data[ TRACKED_ITEMS_KEY ] ) : String::EMPTY_STRING;
 
-            for( uint itemIndex = 0; itemIndex < storedItems.length(); itemIndex++ )
-            {
-                string name = storedItems[itemIndex];
+			if( trackedItems.IsEmpty() )
+				continue;
 
-                if( name.IsEmpty() )
-                    continue;
+			array<string>@ storedItems = trackedItems.Split( ";" );
 
-                string buffer;
+			for( uint itemIndex = 0; itemIndex < storedItems.length(); itemIndex++ )
+			{
+				string name = storedItems[itemIndex];
 
-                if( !bufferList.get( name, buffer ) )
-                {
-                    array<string>@ details;
+				if( name.IsEmpty() )
+					continue;
 
-                    if( Items.get( name, @details ) && details !is null && details.length() >= 2 )
-                        snprintf( buffer, "Item: %1\nDetails: %2\nHolders:", details[0], details[1] );
-                    else
-                        snprintf( buffer, "Item: %1\nHolders:", name );
-                }
+				string buffer;
 
-                buffer += "\n - " + string( player.pev.netname ) + "\n";
-                bufferList[ name ] = buffer;
-            }
-        }
+				if( !bufferList.get( name, buffer ) )
+				{
+					array<string>@ details;
 
-        array<string> itemNames = bufferList.getKeys();
+					if( Items.get( name, @details ) && details !is null && details.length() >= 2 )
+						snprintf( buffer, "Item: %1\nDetails: %2\nHolders:", details[0], details[1] );
+					else
+						snprintf( buffer, "Item: %1\nHolders:", name );
+				}
 
-        if( itemNames.length() == 0 )
-        {
-            gpBuffer = "There is no player that has currently any item.";
-            return;
-        }
+				buffer += "\n - " + string( player.pev.netname ) + "\n";
+				bufferList[ name ] = buffer;
+			}
+		}
 
-        gpBuffer = "List of players and inventory information\n";
+		array<string> itemNames = bufferList.getKeys();
 
-        for( uint itemIndex = 0; itemIndex < itemNames.length(); itemIndex++ )
-            gpBuffer += "\n" + string( bufferList[ itemNames[itemIndex] ] );
-    }
+		if( itemNames.length() == 0 )
+		{
+			gpBuffer = "There is no player that has currently any item.";
+			return;
+		}
 
-    string SerializeItems( const array<string>@ items )
-    {
-        string serialized;
+		gpBuffer = "List of players and inventory information\n";
 
-        for( uint itemIndex = 0; itemIndex < items.length(); itemIndex++ )
-        {
-            if( items[itemIndex].IsEmpty() )
-                continue;
+		for( uint itemIndex = 0; itemIndex < itemNames.length(); itemIndex++ )
+			gpBuffer += "\n" + string( bufferList[ itemNames[itemIndex] ] );
+	}
 
-            if( !serialized.IsEmpty() )
-                serialized += ";";
+	string SerializeItems( const array<string>@ items )
+	{
+		string serialized;
 
-            serialized += items[itemIndex];
-        }
+		for( uint itemIndex = 0; itemIndex < items.length(); itemIndex++ )
+		{
+			if( items[itemIndex].IsEmpty() )
+				continue;
 
-        return serialized;
-    }
+			if( !serialized.IsEmpty() )
+				serialized += ";";
 
-    void UpdatePlayerInventory( CBasePlayer@ player )
-    {
-        dictionary@ data = player.GetUserData();
-        string trackedItems = data.exists( TRACKED_ITEMS_KEY ) ? string( data[ TRACKED_ITEMS_KEY ] ) : String::EMPTY_STRING;
+			serialized += items[itemIndex];
+		}
 
-        array<string> emptyItems;
-        array<string>@ storedItems = @emptyItems;
+		return serialized;
+	}
 
-        if( !trackedItems.IsEmpty() )
-            @storedItems = trackedItems.Split( ";" );
+	void UpdatePlayerInventory( CBasePlayer@ player )
+	{
+		dictionary@ data = player.GetUserData();
+		string trackedItems = data.exists( TRACKED_ITEMS_KEY ) ? string( data[ TRACKED_ITEMS_KEY ] ) : String::EMPTY_STRING;
 
-        array<string> currentItems;
-        InventoryList@ inventory = player.m_pInventory;
+		array<string> emptyItems;
+		array<string>@ storedItems = @emptyItems;
 
-        while( inventory !is null )
-        {
-            CItemInventory@ item = cast<CItemInventory@>( inventory.hItem.GetEntity() );
-            @inventory = inventory.pNext;
+		if( !trackedItems.IsEmpty() )
+			@storedItems = trackedItems.Split( ";" );
 
-            if( !IsTrackedItem( item ) )
-                continue;
+		array<string> currentItems;
+		InventoryList@ inventory = player.m_pInventory;
 
-            string itemName = item.m_szItemName;
+		while( inventory !is null )
+		{
+			CItemInventory@ item = cast<CItemInventory@>( inventory.hItem.GetEntity() );
+			@inventory = inventory.pNext;
 
-            if( itemName.IsEmpty() || currentItems.find( itemName ) >= 0 )
-                continue;
+			if( !IsTrackedItem( item ) )
+				continue;
 
-            currentItems.insertLast( itemName );
-        }
+			string itemName = item.m_szItemName;
 
-        bool changed = false;
+			if( itemName.IsEmpty() || currentItems.find( itemName ) >= 0 )
+				continue;
 
-        for( uint itemIndex = 0; itemIndex < currentItems.length(); itemIndex++ )
-        {
-            string name = currentItems[itemIndex];
+			currentItems.insertLast( itemName );
+		}
 
-            if( storedItems.find( name ) >= 0 )
-                continue;
+		bool changed = false;
 
-            if( gpEquipment.m_Logger.get() !is null && gpEquipment.m_Logger.get().info.active )
-                gpEquipment.m_Logger.get().info( "Player \"{}\" collected tracked item \"{}\".", { player.pev.netname, name } );
+		for( uint itemIndex = 0; itemIndex < currentItems.length(); itemIndex++ )
+		{
+			string name = currentItems[itemIndex];
 
-            string message;
-            snprintf( message, "[%1] %2: collected %3.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ), name );
-            ChatColor::SayAll( player, ChatColor::Color::Yellow, message );
+			if( storedItems.find( name ) >= 0 )
+				continue;
 
-            storedItems.insertLast( name );
-            changed = true;
-        }
+			if( gpEquipment.m_Logger.get() !is null && gpEquipment.m_Logger.get().info.active )
+				gpEquipment.m_Logger.get().info( "Player \"{}\" collected tracked item \"{}\".", { player.pev.netname, name } );
 
-        for( int itemIndex = int( storedItems.length() ) - 1; itemIndex >= 0; itemIndex-- )
-        {
-            if( currentItems.find( storedItems[itemIndex] ) >= 0 )
-                continue;
+			string message;
+			snprintf( message, "[%1] %2: collected %3.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ), name );
+			ChatColor::SayAll( player, ChatColor::Color::Yellow, message );
 
-            storedItems.removeAt( itemIndex );
-            changed = true;
-        }
+			storedItems.insertLast( name );
+			changed = true;
+		}
 
-        if( !changed )
-            return;
+		for( int itemIndex = int( storedItems.length() ) - 1; itemIndex >= 0; itemIndex-- )
+		{
+			if( currentItems.find( storedItems[itemIndex] ) >= 0 )
+				continue;
 
-        data[ TRACKED_ITEMS_KEY ] = SerializeItems( storedItems );
-        MarkDirty();
-    }
+			storedItems.removeAt( itemIndex );
+			changed = true;
+		}
 
-    void SendBuffer( edict_t@ edict )
-    {
-        uint length = gpBuffer.Length();
-        uint offset = 0;
+		if( !changed )
+			return;
 
-        while( offset < length )
-        {
-            uint chunkLength = offset + MOTD_CHUNK_SIZE > length ? length - offset : MOTD_CHUNK_SIZE;
-            string chunk = gpBuffer.SubString( offset, chunkLength );
-            offset += chunkLength;
+		data[ TRACKED_ITEMS_KEY ] = SerializeItems( storedItems );
+		MarkDirty();
+	}
 
-            NetworkMessage msg( MSG_ONE, NetworkMessages::MOTD, edict );
-                msg.WriteByte( offset >= length ? 1 : 0 );
-                msg.WriteString( chunk );
-            msg.End();
-        }
-    }
+	void SendBuffer( edict_t@ edict )
+	{
+		uint length = gpBuffer.Length();
+		uint offset = 0;
 
-    void Think( CBasePlayer@ player )
-    {
-        if( player is null || !player.IsConnected() )
-            return;
+		while( offset < length )
+		{
+			uint chunkLength = offset + MOTD_CHUNK_SIZE > length ? length - offset : MOTD_CHUNK_SIZE;
+			string chunk = gpBuffer.SubString( offset, chunkLength );
+			offset += chunkLength;
 
-        dictionary@ data = player.GetUserData();
-        float nextInventoryUpdate = data.exists( INVENTORY_COOLDOWN_KEY ) ? float( data[ INVENTORY_COOLDOWN_KEY ] ) : 0.0f;
+			NetworkMessage msg( MSG_ONE, NetworkMessages::MOTD, edict );
+				msg.WriteByte( offset >= length ? 1 : 0 );
+				msg.WriteString( chunk );
+			msg.End();
+		}
+	}
 
-        if( g_Engine.time >= nextInventoryUpdate )
-        {
-            UpdatePlayerInventory( player );
-            data[ INVENTORY_COOLDOWN_KEY ] = g_Engine.time + INVENTORY_UPDATE_INTERVAL;
-        }
+	void Think( CBasePlayer@ player )
+	{
+		if( player is null || !player.IsConnected() )
+			return;
 
-        bool isHolding = ( player.pev.button & IN_USE ) != 0 && ( player.pev.button & IN_RELOAD ) != 0;
-        bool wasHolding = data.exists( MOTD_HOLDING_KEY ) ? bool( data[ MOTD_HOLDING_KEY ] ) : false;
+		dictionary@ data = player.GetUserData();
+		float nextInventoryUpdate = data.exists( INVENTORY_COOLDOWN_KEY ) ? float( data[ INVENTORY_COOLDOWN_KEY ] ) : 0.0f;
 
-        if( isHolding == wasHolding )
-            return;
+		if( g_Engine.time >= nextInventoryUpdate )
+		{
+			UpdatePlayerInventory( player );
+			data[ INVENTORY_COOLDOWN_KEY ] = g_Engine.time + INVENTORY_UPDATE_INTERVAL;
+		}
 
-        data[ MOTD_HOLDING_KEY ] = isHolding;
+		bool isHolding = ( player.pev.button & IN_USE ) != 0 && ( player.pev.button & IN_RELOAD ) != 0;
+		bool wasHolding = data.exists( MOTD_HOLDING_KEY ) ? bool( data[ MOTD_HOLDING_KEY ] ) : false;
 
-        if( !isHolding )
-            return;
+		if( isHolding == wasHolding )
+			return;
 
-        player.pev.button &= ~IN_RELOAD;
-        player.pev.button &= ~IN_USE;
+		data[ MOTD_HOLDING_KEY ] = isHolding;
 
-        int playerMOTDVersion = data.exists( MOTD_VERSION_KEY ) ? int( data[ MOTD_VERSION_KEY ] ) : -1;
-        edict_t@ edict = player.edict();
+		if( !isHolding )
+			return;
 
-        if( playerMOTDVersion != gpBufferVersion )
-        {
-            if( gpBufferDirty )
-            {
-                UpdateGlobalBuffer();
-                gpBufferDirty = false;
-            }
+		player.pev.button &= ~IN_RELOAD;
+		player.pev.button &= ~IN_USE;
 
-            data[ MOTD_VERSION_KEY ] = gpBufferVersion;
-            SendBuffer( edict );
-        }
-        else
-        {
-            NetworkMessage msg( MSG_ONE, NetworkMessages::SVC_STUFFTEXT, edict );
-                msg.WriteString( "servermotd\n" );
-            msg.End();
-        }
-    }
+		int playerMOTDVersion = data.exists( MOTD_VERSION_KEY ) ? int( data[ MOTD_VERSION_KEY ] ) : -1;
+		edict_t@ edict = player.edict();
+
+		if( playerMOTDVersion != gpBufferVersion )
+		{
+			if( gpBufferDirty )
+			{
+				UpdateGlobalBuffer();
+				gpBufferDirty = false;
+			}
+
+			data[ MOTD_VERSION_KEY ] = gpBufferVersion;
+			SendBuffer( edict );
+		}
+		else
+		{
+			NetworkMessage msg( MSG_ONE, NetworkMessages::SVC_STUFFTEXT, edict );
+				msg.WriteString( "servermotd\n" );
+			msg.End();
+		}
+	}
 }

@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -23,150 +23,150 @@
 
 enum WeaponPoolstickAnim
 {
-    Idle1 = 0,
-    Draw,
-    Holster,
-    Attack1Hit,
-    Attack1Miss,
-    Attack2Miss,
-    Attack2Hit,
-    Attack3,
-    Idle2
+	Idle1 = 0,
+	Draw,
+	Holster,
+	Attack1Hit,
+	Attack1Miss,
+	Attack2Miss,
+	Attack2Hit,
+	Attack3,
+	Idle2
 };
 
 final class ASWeaponPoolstickConfig : ASWeaponConfig
 {
-    const string& GetName() const override {
-        return "weapon_bts_poolstick";
-    }
+	const string& GetName() const override {
+		return "weapon_bts_poolstick";
+	}
 
-    const string& get_player_model() override {
-        return "models/bts_rc/weapons/p_poolstick.mdl";
-    }
+	const string& get_player_model() override {
+		return "models/bts_rc/weapons/p_poolstick.mdl";
+	}
 
-    const string& get_world_model() override {
-        return "models/bts_rc/weapons/w_poolstick.mdl";
-    }
+	const string& get_world_model() override {
+		return "models/bts_rc/weapons/w_poolstick.mdl";
+	}
 
-    const string& get_view_model() override {
-        return "models/bts_rc/weapons/v_poolstick.mdl";
-    }
+	const string& get_view_model() override {
+		return "models/bts_rc/weapons/v_poolstick.mdl";
+	}
 
-    const string& get_animation_extension() override {
-        return "crowbar";
-    }
+	const string& get_animation_extension() override {
+		return "crowbar";
+	}
 
-    const uint8 get_animation_draw() override {
-        return WeaponPoolstickAnim::Draw;
-    }
+	const uint8 get_animation_draw() override {
+		return WeaponPoolstickAnim::Draw;
+	}
 
-    void Precache() override
-    {
-        g_SoundSystem.PrecacheSound( "weapons/ps_miss1.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/ps_hit1.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/ps_hit2.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/ps_hit3.wav" );
-        g_SoundSystem.PrecacheSound( "debris/wood1.wav" );
-        g_SoundSystem.PrecacheSound( "debris/wood2.wav" );
-        ASWeaponConfig::Precache();
-    }
+	void Precache() override
+	{
+		g_SoundSystem.PrecacheSound( "weapons/ps_miss1.wav" );
+		g_SoundSystem.PrecacheSound( "weapons/ps_hit1.wav" );
+		g_SoundSystem.PrecacheSound( "weapons/ps_hit2.wav" );
+		g_SoundSystem.PrecacheSound( "weapons/ps_hit3.wav" );
+		g_SoundSystem.PrecacheSound( "debris/wood1.wav" );
+		g_SoundSystem.PrecacheSound( "debris/wood2.wav" );
+		ASWeaponConfig::Precache();
+	}
 }
 
 ASWeaponPoolstickConfig gpWeaponPoolstickConfig;
 
 final class weapon_bts_poolstick : BTS_MeleeWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponPoolstickConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponPoolstickConfig;
+	}
 
-    float Idle() override
-    {
-        auto player = this.owner;
+	float Idle() override
+	{
+		auto player = this.owner;
 
-        float flRand = g_PlayerFuncs.SharedRandomFloat( player.random_seed, 0, 1 );
+		float flRand = g_PlayerFuncs.SharedRandomFloat( player.random_seed, 0, 1 );
 
-        if( flRand <= 0.99 )
-        {
-            PlayAnim( WeaponPoolstickAnim::Idle1 );
-            return g_PlayerFuncs.SharedRandomFloat( player.random_seed, 10, 15 );
-        }
+		if( flRand <= 0.99 )
+		{
+			PlayAnim( WeaponPoolstickAnim::Idle1 );
+			return g_PlayerFuncs.SharedRandomFloat( player.random_seed, 10, 15 );
+		}
 
-        PlayAnim( WeaponPoolstickAnim::Idle2 );
-        return 5.0f;
-    }
+		PlayAnim( WeaponPoolstickAnim::Idle2 );
+		return 5.0f;
+	}
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        switch( type )
-        {
-            case AttackType::Tertiary:
-                return;
-        }
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		switch( type )
+		{
+			case AttackType::Tertiary:
+				return;
+		}
 
-        TraceResult tr;
-        CBaseEntity@ hit = null;
+		TraceResult tr;
+		CBaseEntity@ hit = null;
 
-        bool miss = this.Hit(tr, type, hit);
+		bool miss = this.Hit(tr, type, hit);
 
-        bool is_trained_personal = util::IsTrainedPersonal( player );
+		bool is_trained_personal = util::IsTrainedPersonal( player );
 
-        this.SetCooldown( is_trained_personal, miss, type );
+		this.SetCooldown( is_trained_personal, miss, type );
 
-        switch( type )
-        {
-            case AttackType::Secondary:
-            {
-                PlayAnim( WeaponPoolstickAnim::Attack3, PLAYER_ANIM::PLAYER_ATTACK1 );
-                break;
-            }
-            case AttackType::Primary:
-            {
-                if( miss )
-                {
-                    PlayAnim( WeaponPoolstickAnim::Attack2Miss, PLAYER_ANIM::PLAYER_ATTACK1 );
-                }
-                else
-                {
-                    switch( RandomUint(1) )
-                    {
-                        case 0: PlayAnim( WeaponPoolstickAnim::Attack1Hit, PLAYER_ANIM::PLAYER_ATTACK1 ); break;
-                        case 1: PlayAnim( WeaponPoolstickAnim::Attack2Hit, PLAYER_ANIM::PLAYER_ATTACK1 ); break;
-                    }
-                }
-                break;
-            }
-        }
+		switch( type )
+		{
+			case AttackType::Secondary:
+			{
+				PlayAnim( WeaponPoolstickAnim::Attack3, PLAYER_ANIM::PLAYER_ATTACK1 );
+				break;
+			}
+			case AttackType::Primary:
+			{
+				if( miss )
+				{
+					PlayAnim( WeaponPoolstickAnim::Attack2Miss, PLAYER_ANIM::PLAYER_ATTACK1 );
+				}
+				else
+				{
+					switch( RandomUint(1) )
+					{
+						case 0: PlayAnim( WeaponPoolstickAnim::Attack1Hit, PLAYER_ANIM::PLAYER_ATTACK1 ); break;
+						case 1: PlayAnim( WeaponPoolstickAnim::Attack2Hit, PLAYER_ANIM::PLAYER_ATTACK1 ); break;
+					}
+				}
+				break;
+			}
+		}
 
-        if( miss )
-        {
-            this.PlaySound( "bts_rc/weapons/ps_miss1.wav" );
-        }
-        else
-        {
-            bool oldValue = g_WeaponsConfig.sparks_splash;
-            g_WeaponsConfig.sparks_splash = false;
-            weapons::TraceEffects(tr);
-            g_WeaponsConfig.sparks_splash = oldValue;
+		if( miss )
+		{
+			this.PlaySound( "bts_rc/weapons/ps_miss1.wav" );
+		}
+		else
+		{
+			bool oldValue = g_WeaponsConfig.sparks_splash;
+			g_WeaponsConfig.sparks_splash = false;
+			weapons::TraceEffects(tr);
+			g_WeaponsConfig.sparks_splash = oldValue;
 
-            if( this.IsFlesh(hit) )
-            {
-                switch( RandomUint(2) )
-                {
-                    case 0: PlaySound( "bts_rc/weapons/ps_hit1.wav" ); break;
-                    case 1: PlaySound( "bts_rc/weapons/ps_hit2.wav" ); break;
-                    case 2: PlaySound( "bts_rc/weapons/ps_hit3.wav" ); break;
-                }
-            }
-            else if( this.IsBrush(hit) )
-            {
-                switch( RandomUint(1) )
-                {
-                    case 0: PlaySound( "debris/wood2.wav" ); break;
-                    case 1: PlaySound( "debris/wood1.wav" ); break;
-                }
-            }
-        }
-    }
+			if( this.IsFlesh(hit) )
+			{
+				switch( RandomUint(2) )
+				{
+					case 0: PlaySound( "bts_rc/weapons/ps_hit1.wav" ); break;
+					case 1: PlaySound( "bts_rc/weapons/ps_hit2.wav" ); break;
+					case 2: PlaySound( "bts_rc/weapons/ps_hit3.wav" ); break;
+				}
+			}
+			else if( this.IsBrush(hit) )
+			{
+				switch( RandomUint(1) )
+				{
+					case 0: PlaySound( "debris/wood2.wav" ); break;
+					case 1: PlaySound( "debris/wood1.wav" ); break;
+				}
+			}
+		}
+	}
 }

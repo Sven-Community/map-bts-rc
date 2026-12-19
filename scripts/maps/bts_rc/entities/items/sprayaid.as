@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,21 +17,21 @@
 
 class item_bts_sprayaid : BTS_Item
 {
-    const string& get_m_PlaySound() override {
-        return "items/medshot4.wav";
-    }
+	const string& get_m_PlaySound() override {
+		return "items/medshot4.wav";
+	}
 
-    const string& get_m_Model() override {
-        return "models/bts_rc/items/w_medkits.mdl";
-    }
+	const string& get_m_Model() override {
+		return "models/bts_rc/items/w_medkits.mdl";
+	}
 
-    bool AddAmmo( CBaseEntity@ other )
-    {
-        if( !IsValid( other ) || other.pev.health >= other.pev.max_health )
-            return false;
+	bool AddAmmo( CBaseEntity@ other )
+	{
+		if( !IsValid( other ) || other.pev.health >= other.pev.max_health )
+			return false;
 
-        PickupObject( cast<CBasePlayer@>(other), "item_healthkit" );
+		PickupObject( cast<CBasePlayer@>(other), "item_healthkit" );
 
-        return true;
-    }
+		return true;
+	}
 }

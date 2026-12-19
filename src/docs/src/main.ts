@@ -12,35 +12,35 @@ import "./scripts/navigation.js";
 
 declare global
 {
-    interface Window
-    {
-        copyCode : ( code : HTMLButtonElement ) => void;
-    }
+	interface Window
+	{
+		copyCode : ( code : HTMLButtonElement ) => void;
+	}
 }
 
 window.copyCode = copyCode;
 
 document.addEventListener( "DOMContentLoaded", async () : Promise<void> =>
 {
-    try
-    {
-        // Async don't wait
-        initSlider();
-        initConfigGenerator();
+	try
+	{
+		// Async don't wait
+		initSlider();
+		initConfigGenerator();
 
-        // Wait these before initializing sounds/languages
-        await initContributors();
-        await initVersionRelease();
-        await initChangelog();
-    }
-    catch( err )
-    {
-        console.error( "Initialization error: ", err );
-    }
+		// Wait these before initializing sounds/languages
+		await initContributors();
+		await initVersionRelease();
+		await initChangelog();
+	}
+	catch( err )
+	{
+		console.error( "Initialization error: ", err );
+	}
 
-    // Code block languages
-    await initLanguages();
+	// Code block languages
+	await initLanguages();
 
-    // Hover sounds
-    initUISounds();
+	// Hover sounds
+	initUISounds();
 } );

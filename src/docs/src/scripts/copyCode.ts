@@ -1,41 +1,41 @@
 // Copy to clipboard the nearest .terminal class
 export function copyCode( button : HTMLButtonElement ) : void
 {
-    const container : Element | null = button.closest( ".terminal" );
+	const container : Element | null = button.closest( ".terminal" );
 
-    if( !container )
-    {
-        return;
-    }
+	if( !container )
+	{
+		return;
+	}
 
-    const codeElement : Element | null = container.querySelector( "code" );
+	const codeElement : Element | null = container.querySelector( "code" );
 
-    if( !( codeElement instanceof HTMLElement ) )
-    {
-        return;
-    }
+	if( !( codeElement instanceof HTMLElement ) )
+	{
+		return;
+	}
 
-    const code : string = codeElement.textContent ?? "";
+	const code : string = codeElement.textContent ?? "";
 
-    if( code.trim() === "" )
-    {
-        return;
-    }
+	if( code.trim() === "" )
+	{
+		return;
+	}
 
-    navigator.clipboard.writeText( code )
-    .then( () : void =>
-    {
-        const originalText : string = button.innerText;
+	navigator.clipboard.writeText( code )
+	.then( () : void =>
+	{
+		const originalText : string = button.innerText;
 
-        button.innerText = "✅ Copied";
+		button.innerText = "✅ Copied";
 
-        window.setTimeout( () : void =>
-        {
-            button.innerText = originalText;
-        }, 1500 );
-    })
-    .catch( () : void =>
-    {
-        console.warn( "Clipboard write failed" );
-    });
+		window.setTimeout( () : void =>
+		{
+			button.innerText = originalText;
+		}, 1500 );
+	})
+	.catch( () : void =>
+	{
+		console.warn( "Clipboard write failed" );
+	});
 }

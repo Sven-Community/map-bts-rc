@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,37 +17,54 @@
 
 namespace Hooks
 {
-    HookReturnCode PlayerTakeDamage( DamageInfo@ info )
-    {
-        util::Trace::Fix();
+	HookReturnCode PlayerTakeDamage( DamageInfo@ info )
+	{
+		util::Trace::Fix();
 
-        if( info.pVictim is null )
-            return HOOK_CONTINUE;
+		if( info.pVictim is null )
+			return HOOK_CONTINUE;
 
-        auto player = cast<CBasePlayer@>( info.pVictim );
+		auto player = cast<CBasePlayer@>( info.pVictim );
 
-        if( player is null )
-            return HOOK_CONTINUE;
+		if( player is null )
+			return HOOK_CONTINUE;
 
-        env_flame::IgniteCheck( info );
+		auto character = GetCharacter(player);
 
-        auto character = GetCharacter(player);
+		if( character is null )
+			return HOOK_CONTINUE;
 
-        if( character is null )
-            return HOOK_CONTINUE;
+		env_flame::IgniteCheck( info );
 
-        character.TakeDamage( player, @info );
+		character.TakeDamage( player, info );
 
-//        if( info.flDamage > 0 && ( info.pAttacker is null || info.pAttacker is player || info.pAttacker.IRelationship( player ) != R_AL ) )
-        // If hitting allies and they scream is annoying uncomment the above and remove the below.
-        if( info.flDamage > 0 )
-        {
-            CVoices@ voices = character.Voices;
+		EntityOverriden::CallDealsDamage( info );
 
-            if( voices !is null && voices.takedamage !is null )
-                voices.takedamage.PlaySound( player );
-        }
+		if( info.flDamage > 0 )
+		{
 
-        return HOOK_CONTINUE;
-    }
+			// CBasePlayer::m_LastHitGroup is always zero in dis stupid game.
+			// if( player.m_LastHitGroup == HITGROUP_CHEST && !player.FInViewCone( info.pAttacker ) )
+
+			dictionary@ data = player.GetUserData();
+
+			if( info.flDamage > 0 && info.pAttacker !is null )
+			{
+				Handle::ScriptEntity@ snapbug;
+
+				if( data.get( "snapbugged", @snapbug ) && snapbug !is null )
+				{
+					CBaseEntity@ snapbugEntity = snapbug.toEntity;
+
+					if( snapbugEntity !is null && !Player::IsFacing( player, info.pAttacker, 0.5 ) )
+					{
+						TraceResult tr = g_Utility.GetGlobalTrace();
+						snapbugEntity.TraceAttack( info.pAttacker.pev, info.flDamage, g_vecZero, tr, info.bitsDamageType );
+					}
+				}
+			}
+		}
+
+		return HOOK_CONTINUE;
+	}
 }

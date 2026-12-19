@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,164 +17,159 @@
 
 final class ASWeaponGlockSDConfig : ASWeaponLaserConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_glocksd";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_glocksd";
+	}
 
-    const string& get_laserdot() const override
-    {
-        return "sprites/mikk155/particles/laserdot.spr";
-    }
+	const string& get_laserdot() const override
+	{
+		return "sprites/mikk155/particles/laserdot.spr";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_9mmhandgunsd.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_9mmhandgunsd.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_9mmhandgunsd.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_9mmhandgunsd.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_9mmhandgunsd.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_9mmhandgunsd.mdl";
+	}
 
-    const string& get_player_model_laser() override
-    {
-        return "models/bts_rc/weapons/p_9mmhandgunsd_laser.mdl";
-    }
+	const string& get_player_model_laser() override
+	{
+		return "models/bts_rc/weapons/p_9mmhandgunsd_laser.mdl";
+	}
 
-    uint get_laser_animation() override
-    {
-        return WeaponGlockSDAnim::LaserToggle;
-    }
+	uint get_laser_animation() override
+	{
+		return WeaponGlockSDAnim::LaserToggle;
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "onehanded";
-    }
+	const string& get_animation_extension() override
+	{
+		return "onehanded";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "9mm";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "9mm";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_9mmclip";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_9mmclip";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponGlockSDAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponGlockSDAnim::Draw;
+	}
 
-    const uint8 get_hands_group() override
-    {
-        return 2;
-    }
+	const uint8 get_hands_group() override
+	{
+		return 2;
+	}
 }
 
 ASWeaponGlockSDConfig gpWeaponGlockSDConfig;
 
 enum WeaponGlockSDAnim
 {
-    Idle1 = 0,
-    Idle2,
-    Idle3,
-    Shoot,
-    ShootEmpty,
-    ReloadEmpty,
-    Reload,
-    Draw,
-    Holster,
-    AddSilencer,
-    LaserToggle
+	Idle1 = 0,
+	Idle2,
+	Idle3,
+	Shoot,
+	ShootEmpty,
+	ReloadEmpty,
+	Reload,
+	Draw,
+	Holster,
+	AddSilencer,
+	LaserToggle
 };
 
 class weapon_bts_glocksd : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponGlockSDConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponGlockSDConfig;
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+	}
 
-    float Idle() override
-    {
-        self.ResetEmptySound();
+	float Idle() override
+	{
+		if( self.m_iClip <= 0 )
+		{
+			return 2.0f;
+		}
 
-        if( self.m_iClip <= 0 )
-        {
-            return 2.0f;
-        }
+		// Laser active
+		if( self.pev.iuser1 != 0 )
+		{
+			PlayAnim( WeaponGlockSDAnim::Idle3 );
+			return 5.0f;
+		}
 
-        // Laser active
-        if( self.pev.iuser1 != 0 )
-        {
-            PlayAnim( WeaponGlockSDAnim::Idle3 );
-            return 5.0f;
-        }
+		switch( RandomUint(2) )
+		{
+			case 0:
+				PlayAnim( WeaponGlockSDAnim::Idle1 );
+				break;
+			case 1:
+				PlayAnim( WeaponGlockSDAnim::Idle2 );
+				break;
+			case 2:
+			default:
+				PlayAnim( WeaponGlockSDAnim::Idle3 );
+				break;
+		}
 
-        switch( RandomUint(2) )
-        {
-            case 0:
-                PlayAnim( WeaponGlockSDAnim::Idle1 );
-                break;
-            case 1:
-                PlayAnim( WeaponGlockSDAnim::Idle2 );
-                break;
-            case 2:
-            default:
-                PlayAnim( WeaponGlockSDAnim::Idle3 );
-                break;
-        }
+		return Math.RandomFloat( 6.0f, 8.0f );
+	}
 
-        return Math.RandomFloat( 6.0f, 8.0f );
-    }
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		bool isTrainedPersonal = util::IsTrainedPersonal( player );
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		this.SetCooldown( isTrainedPersonal, type );
 
-        this.SetCooldown( isTrainedPersonal, type );
+		switch( type )
+		{
+			case AttackType::Secondary:
+			{
+				gpWeaponGlockSDConfig.LaserToggle( isTrainedPersonal, type, self, this.owner );
+				break;
+			}
+			case AttackType::Primary:
+			{
+				if( self.m_iClip <= 0 )
+					return;
 
-        switch( type )
-        {
-            case AttackType::Secondary:
-            {
-                gpWeaponGlockSDConfig.LaserToggle( isTrainedPersonal, type, self, this.owner );
-                break;
-            }
-            case AttackType::Primary:
-            {
-                if( self.m_iClip <= 0 )
-                {
-                    this.PlayEmptySound();
-                    return;
-                }
+				uint8 anim = self.m_iClip > 1 ? WeaponGlockSDAnim::Shoot : WeaponGlockSDAnim::ShootEmpty;
+				string szSound = ( Math.RandomLong( 0, 1 ) == 0 ) ? "bts_rc/weapons/glocksd_fire1.wav" : "bts_rc/weapons/glocksd_fire2.wav";
 
-                uint8 anim = self.m_iClip > 1 ? WeaponGlockSDAnim::Shoot : WeaponGlockSDAnim::ShootEmpty;
-                string szSound = ( Math.RandomLong( 0, 1 ) == 0 ) ? "bts_rc/weapons/glocksd_fire1.wav" : "bts_rc/weapons/glocksd_fire2.wav";
+				bullet.Weapon( this )
+					.Sound( szSound, Math.RandomFloat( 0.9f, 1.0f ), 98 + Math.RandomLong( 0, 3 ), QUIET_GUN_VOLUME )
+					.Shell( models::shell )
+					.Flash( 0, false )
+					.Animation( anim )
+				.Fire();
 
-                bullet.Weapon( this )
-                    .Sound( szSound, Math.RandomFloat( 0.9f, 1.0f ), 98 + Math.RandomLong( 0, 3 ), QUIET_GUN_VOLUME )
-                    .Shell( models::shell )
-                    .Flash( 0, false )
-                    .Animation( anim )
-                .Fire();
+				self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
 
-                self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 10.0f, 15.0f );
-
-                break;
-            }
-        }
-    }
+				break;
+			}
+		}
+	}
 }

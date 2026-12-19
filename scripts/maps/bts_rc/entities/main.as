@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -18,16 +18,19 @@
 #include "items/main"
 #include "weapons/main"
 
-#include "monsters/custommonsters" //Nero ADDED 2026-01-07 Custom Monsters
-#include "monsters/panthereye"
-
 #include "monsters/blackops_flashbang"
 #include "monsters/bloodpuddle"
 #include "monsters/engineer_sentry"
 #include "monsters/lasers"
+#include "monsters/parasite"
+#include "monsters/panthereye"
 #include "monsters/robogrunt_boss"
 #include "monsters/robogrunt"
+#include "monsters/snapbug"
+#include "monsters/zombie"
 #include "monsters/zombie_engineer"
+#include "monsters/zombie_grenadier"
+#include "monsters/zombie_gunner"
 #include "monsters/zombie_uncrab"
 
 #include "env_credits"
@@ -35,6 +38,7 @@
 #include "env_flare"
 #include "env_chemlight"
 #include "entitymaker"
+#include "env_scanner"
 #include "func_bts_recharger"
 #include "func_target"
 #include "info_section"

@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,39 +17,39 @@
 
 namespace Hooks
 {
-    HookReturnCode MonsterKilled( CBaseMonster@ monster, CBaseEntity@ attacker, int gib )
-    {
-        if( monster is null )
-            return HOOK_CONTINUE;
+	HookReturnCode MonsterKilled( CBaseMonster@ monster, CBaseEntity@ attacker, int gib )
+	{
+		if( monster is null )
+			return HOOK_CONTINUE;
 
-        bool gibbed = ( gib == GIB_ALWAYS || ( gib != GIB_NEVER && monster.pev.health < -40 ) );
+		bool gibbed = ( gib == GIB_ALWAYS || ( gib != GIB_NEVER && monster.pev.health < -40 ) );
 
-        uint length = EntityOverriden::gpEntityOverriden.length();
+		uint length = EntityOverriden::gpEntityOverriden.length();
 
-        for( uint ui = 0; ui < length; ui++ )
-        {
-            EntityOverriden@ overrider = EntityOverriden::gpEntityOverriden[ui];
+		for( uint ui = 0; ui < length; ui++ )
+		{
+			EntityOverriden@ overrider = EntityOverriden::gpEntityOverriden[ui];
 
-            int index;
+			int index;
 
-            if( overrider !is null && overrider.Find( monster, index, void ) )
-            {
-                if( overrider.CheckFlags( overrider.Killed( index, monster, attacker, gibbed ), index ) )
-                    break;
-            }
-        }
+			if( overrider !is null && overrider.Find( monster, index, void ) )
+			{
+				if( overrider.CheckFlags( overrider.Killed( index, monster, attacker, gibbed ), index ) )
+					break;
+			}
+		}
 
-        dictionary@ data = monster.GetUserData();
+		dictionary@ data = monster.GetUserData();
 
-        if( gpDeathDrop !is null )
-            gpDeathDrop.Create( monster );
+		if( gpDeathDrop !is null )
+			gpDeathDrop.Create( monster );
 
-        if( gpBloodPuddle !is null )
-            gpBloodPuddle.Create( monster, gib );
+		if( gpBloodPuddle !is null )
+			gpBloodPuddle.Create( monster, gib );
 
-        if( gpZombieUncrab !is null && gpZombieUncrab.IsValid( monster ) )
-            gpZombieUncrab.Create( monster, attacker, gib, data );
+		if( gpZombieUncrab !is null && gpZombieUncrab.IsValid( monster ) )
+			gpZombieUncrab.Create( monster, attacker, gib, data );
 
-        return HOOK_CONTINUE;
-    }
+		return HOOK_CONTINUE;
+	}
 }

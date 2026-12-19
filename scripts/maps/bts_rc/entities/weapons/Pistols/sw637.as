@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,264 +17,261 @@
 
 final class ASWeaponSW637Config : ASWeaponConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_sw637";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_sw637";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_sw637.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_sw637.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_sw637.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_sw637.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_sw637.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_sw637.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "python";
-    }
+	const string& get_animation_extension() override
+	{
+		return "python";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "sw637";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "sw637";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_bts_sw637";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_bts_sw637";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponSW637Anim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponSW637Anim::Draw;
+	}
 
-    const uint8 get_hands_group() override
-    {
-        return 1;
-    }
+	const uint8 get_hands_group() override
+	{
+		return 1;
+	}
 
-    bool Register( meta_api::json::v2::json@ json ) override
-    {
-        if( g_MapConfig.MapLoading )
-        {
-            g_CustomEntityFuncs.RegisterCustomEntity( "ammo_bts_sw637", "ammo_bts_sw637" );
-            g_CustomEntityFuncs.RegisterCustomEntity( "ammo_bts_sw637lmao", "ammo_bts_sw637lmao" );
-        }
+	bool Register( meta_api::json::v2::json@ json ) override
+	{
+		if( g_MapConfig.MapLoading )
+		{
+			g_CustomEntityFuncs.RegisterCustomEntity( "ammo_bts_sw637", "ammo_bts_sw637" );
+			g_CustomEntityFuncs.RegisterCustomEntity( "ammo_bts_sw637lmao", "ammo_bts_sw637lmao" );
+		}
 
-        return ASWeaponConfig::Register( json );
-    }
+		return ASWeaponConfig::Register( json );
+	}
 }
 
 ASWeaponSW637Config gpWeaponSW637Config;
 
 enum WeaponSW637Anim
 {
-    Draw = 0,
-    Idle,
-    Shoot,
-    ReloadStart,
-    ReloadPart,
-    ReloadFinish,
-    Holster
+	Draw = 0,
+	Idle,
+	Shoot,
+	ReloadStart,
+	ReloadPart,
+	ReloadFinish,
+	Holster
 };
 
 class weapon_bts_sw637 : BTS_FireWeapon // disable-line W120
 {
-    private bool m_fReloading = false;
-    private float m_flNextInsert = 0.0f;
+	private bool m_fReloading = false;
+	private float m_flNextInsert = 0.0f;
 
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponSW637Config;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponSW637Config;
+	}
 
-    void UpdateViewBodygroups()
-    {
-        this.bodygroup( 2, self.m_iClip );
-    }
+	void UpdateViewBodygroups()
+	{
+		this.bodygroup( 2, self.m_iClip );
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+	}
 
-    bool Deploy() override
-    {
-        UpdateViewBodygroups();
-        return BTS_FireWeapon::Deploy();
-    }
+	bool Deploy() override
+	{
+		UpdateViewBodygroups();
+		return BTS_FireWeapon::Deploy();
+	}
 
-    void Holster( int skiplocal = 0 ) override
-    {
-        m_fReloading = false;
-        BTS_FireWeapon::Holster( skiplocal );
-    }
+	void Holster( int skiplocal = 0 ) override
+	{
+		m_fReloading = false;
+		BTS_FireWeapon::Holster( skiplocal );
+	}
 
-    void ItemPostFrame()
-    {
-        if( m_fReloading )
-        {
-            // Allow interrupting reload to shoot
-            if( ( this.owner.pev.button & IN_ATTACK ) != 0 )
-            {
-                m_fReloading = false;
-                PrimaryAttack();
-                return;
-            }
-        }
-        BaseClass.ItemPostFrame();
-    }
+	void ItemPostFrame()
+	{
+		if( m_fReloading )
+		{
+			// Allow interrupting reload to shoot
+			if( ( this.owner.pev.button & IN_ATTACK ) != 0 )
+			{
+				m_fReloading = false;
+				PrimaryAttack();
+				return;
+			}
+		}
+		BaseClass.ItemPostFrame();
+	}
 
-    float Idle() override
-    {
-        if( !m_fReloading )
-        {
-            PlayAnim( WeaponSW637Anim::Idle );
-            UpdateViewBodygroups();
-            return 3.0f;
-        }
+	float Idle() override
+	{
+		if( !m_fReloading )
+		{
+			PlayAnim( WeaponSW637Anim::Idle );
+			UpdateViewBodygroups();
+			return 3.0f;
+		}
 
-        if( g_Engine.time < m_flNextInsert )
-        {
-            return 0.1f;
-        }
+		if( g_Engine.time < m_flNextInsert )
+		{
+			return 0.1f;
+		}
 
-        // Insert rounds one by one
-        if( self.m_iClip < gpWeaponSW637Config.max_clip && this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) > 0 )
-        {
-            self.m_iClip++;
-            this.owner.m_rgAmmo( self.m_iPrimaryAmmoType, this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) - 1 );
-            PlayAnim( WeaponSW637Anim::ReloadPart, PLAYER_ANIM::PLAYER_RELOAD );
-            UpdateViewBodygroups();
-            m_flNextInsert = g_Engine.time + 0.5f;
-            return 0.5f;
-        }
+		// Insert rounds one by one
+		if( self.m_iClip < gpWeaponSW637Config.max_clip && this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) > 0 )
+		{
+			self.m_iClip++;
+			this.owner.m_rgAmmo( self.m_iPrimaryAmmoType, this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) - 1 );
+			PlayAnim( WeaponSW637Anim::ReloadPart, PLAYER_ANIM::PLAYER_RELOAD );
+			UpdateViewBodygroups();
+			m_flNextInsert = g_Engine.time + 0.5f;
+			return 0.5f;
+		}
 
-        // Finished reloading
-        this.bodygroup( 2, self.m_iClip - 1 );
-        PlayAnim( WeaponSW637Anim::ReloadFinish, PLAYER_ANIM::PLAYER_RELOAD );
-        m_fReloading = false;
-        return 1.5f;
-    }
+		// Finished reloading
+		this.bodygroup( 2, self.m_iClip - 1 );
+		PlayAnim( WeaponSW637Anim::ReloadFinish, PLAYER_ANIM::PLAYER_RELOAD );
+		m_fReloading = false;
+		return 1.5f;
+	}
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
-    {
-        if( ( player.m_afButtonPressed & IN_ATTACK ) == 0 )
-        {
-            return;
-        }
+	void Attack( CBasePlayer@ player, AttackType type ) override
+	{
+		if( ( player.m_afButtonPressed & IN_ATTACK ) == 0 )
+		{
+			return;
+		}
 
-        switch( type )
-        {
-            case AttackType::Tertiary:
-            case AttackType::Secondary:
-                return;
-        }
+		switch( type )
+		{
+			case AttackType::Tertiary:
+			case AttackType::Secondary:
+				return;
+		}
 
-        bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		bool isTrainedPersonal = util::IsTrainedPersonal( player );
 
-        this.SetCooldown( isTrainedPersonal, type );
+		this.SetCooldown( isTrainedPersonal, type );
 
-        if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
-            return;
-        }
+		if( self.m_iClip <= 0 )
+			return;
 
-        m_fReloading = false;
+		m_fReloading = false;
 
-        string szSound = ( Math.RandomLong( 0, 1 ) == 0 ) ? "bts_rc/weapons/38_shot1.wav" : "bts_rc/weapons/38_shot2.wav";
+		string szSound = ( Math.RandomLong( 0, 1 ) == 0 ) ? "bts_rc/weapons/38_shot1.wav" : "bts_rc/weapons/38_shot2.wav";
 
-        bullet.Weapon( this )
-            .Sound( szSound, 1.0f, PITCH_NORM, LOUD_GUN_VOLUME )
-            .Shell( -1 )
-            .Flash( BRIGHT_GUN_FLASH )
-            .Animation( WeaponSW637Anim::Shoot )
-        .Fire();
+		bullet.Weapon( this )
+			.Sound( szSound, 1.0f, PITCH_NORM, LOUD_GUN_VOLUME )
+			.Shell( -1 )
+			.Flash( BRIGHT_GUN_FLASH )
+			.Animation( WeaponSW637Anim::Shoot )
+		.Fire();
 
-        UpdateViewBodygroups();
+		UpdateViewBodygroups();
 
-        self.m_flTimeWeaponIdle = g_Engine.time + 2.0f;
-    }
+		self.m_flTimeWeaponIdle = g_Engine.time + 2.0f;
+	}
 
-    void Reload()
-    {
-        if( m_fReloading )
-        {
-            return;
-        }
+	void Reload()
+	{
+		if( m_fReloading )
+		{
+			return;
+		}
 
-        if( self.m_iClip >= gpWeaponSW637Config.max_clip )
-        {
-            return;
-        }
+		if( self.m_iClip >= gpWeaponSW637Config.max_clip )
+		{
+			return;
+		}
 
-        if( this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 )
-        {
-            return;
-        }
+		if( this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 )
+		{
+			return;
+		}
 
-        this.owner.m_rgAmmo( self.m_iPrimaryAmmoType, this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) + self.m_iClip );
-        self.m_iClip = 0;
-        this.bodygroup( 2, 4 );
+		this.owner.m_rgAmmo( self.m_iPrimaryAmmoType, this.owner.m_rgAmmo( self.m_iPrimaryAmmoType ) + self.m_iClip );
+		self.m_iClip = 0;
+		this.bodygroup( 2, 4 );
 
-        m_fReloading = true;
-        PlayAnim( WeaponSW637Anim::ReloadStart, PLAYER_ANIM::PLAYER_RELOAD );
-        UpdateViewBodygroups();
+		m_fReloading = true;
+		PlayAnim( WeaponSW637Anim::ReloadStart, PLAYER_ANIM::PLAYER_RELOAD );
+		UpdateViewBodygroups();
 
-        m_flNextInsert = g_Engine.time + 1.2f;
+		m_flNextInsert = g_Engine.time + 1.2f;
 
-        weapons::SetCooldown( self, this.owner, 1.0f );
+		weapons::SetCooldown( self, this.owner, 1.0f );
 
-        self.m_flTimeWeaponIdle = m_flNextInsert;
-    }
+		self.m_flTimeWeaponIdle = m_flNextInsert;
+	}
 }
 
 class ammo_bts_sw637 : ScriptBasePlayerAmmoEntity
 {
-    void Spawn()
-    {
-        g_EntityFuncs.SetModel( self, "models/bts_rc/weapons/w_sw637_ammobox.mdl" );
-        pev.scale = 1.0;
-        BaseClass.Spawn();
-    }
+	void Spawn()
+	{
+		g_EntityFuncs.SetModel( self, "models/bts_rc/weapons/w_sw637_ammobox.mdl" );
+		pev.scale = 1.0;
+		BaseClass.Spawn();
+	}
 
-    bool AddAmmo( CBaseEntity@ pOther )
-    {
-        if( pOther.GiveAmmo( 5, "sw637", 60 ) != -1 )
-        {
-            g_SoundSystem.EmitSound( self.edict(), CHAN_ITEM, "bts_rc/weapons/sw_bullet_insert_1.wav", 1, ATTN_NORM );
-            return true;
-        }
-        return false;
-    }
+	bool AddAmmo( CBaseEntity@ pOther )
+	{
+		if( pOther.GiveAmmo( 5, "sw637", 60 ) != -1 )
+		{
+			g_SoundSystem.EmitSound( self.edict(), CHAN_ITEM, "bts_rc/weapons/sw_bullet_insert_1.wav", 1, ATTN_NORM );
+			return true;
+		}
+		return false;
+	}
 }
 
 class ammo_bts_sw637lmao : ScriptBasePlayerAmmoEntity
 {
-    void Spawn()
-    {
-        g_EntityFuncs.SetModel( self, "models/bts_rc/weapons/w_sw637_ammobox.mdl" );
-        pev.scale = 1.0;
-        BaseClass.Spawn();
-    }
+	void Spawn()
+	{
+		g_EntityFuncs.SetModel( self, "models/bts_rc/weapons/w_sw637_ammobox.mdl" );
+		pev.scale = 1.0;
+		BaseClass.Spawn();
+	}
 
-    bool AddAmmo( CBaseEntity@ pOther )
-    {
-        if( pOther.GiveAmmo( 1, "sw637", 60 ) != -1 )
-        {
-            g_SoundSystem.EmitSound( self.edict(), CHAN_ITEM, "bts_rc/weapons/sw_bullet_insert_1.wav", 1, ATTN_NORM );
-            return true;
-        }
-        return false;
-    }
+	bool AddAmmo( CBaseEntity@ pOther )
+	{
+		if( pOther.GiveAmmo( 1, "sw637", 60 ) != -1 )
+		{
+			g_SoundSystem.EmitSound( self.edict(), CHAN_ITEM, "bts_rc/weapons/sw_bullet_insert_1.wav", 1, ATTN_NORM );
+			return true;
+		}
+		return false;
+	}
 }

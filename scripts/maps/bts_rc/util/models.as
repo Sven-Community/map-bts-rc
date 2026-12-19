@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -18,22 +18,22 @@
 // Contain models/sprites ID
 namespace models
 {
-    // sprites/WXplo1.spr
-    uint WXplo1;
-    // sprites/zerogxplode.spr
-    uint zerogxplode;
-    // sprites/steam1.spr
-    uint steam1;
-    // sprites/laserbeam.spr
-    uint laserbeam;
-    // models/hlclassic/shell.mdl
-    uint shell;
-    // models/bts_rc/weapons/saw_shell.mdl
-    uint saw_shell;
-    // models/hlclassic/shotgunshell.mdl
-    uint shotgunshell;
-    // sprites/xsmoke4.spr
-    uint xsmoke4;
-    // sprites/bts_rc/fthrow.spr
-    uint fthrow;
+	// sprites/WXplo1.spr
+	uint WXplo1;
+	// sprites/zerogxplode.spr
+	uint zerogxplode;
+	// sprites/steam1.spr
+	uint steam1;
+	// sprites/laserbeam.spr
+	uint laserbeam;
+	// models/hlclassic/shell.mdl
+	uint shell;
+	// models/bts_rc/weapons/saw_shell.mdl
+	uint saw_shell;
+	// models/hlclassic/shotgunshell.mdl
+	uint shotgunshell;
+	// sprites/xsmoke4.spr
+	uint xsmoke4;
+	// sprites/bts_rc/fthrow.spr
+	uint fthrow;
 }

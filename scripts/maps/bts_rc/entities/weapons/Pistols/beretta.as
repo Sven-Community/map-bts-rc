@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,128 +17,126 @@
 
 final class ASWeaponBerettaConfig : ASWeaponLightConfig
 {
-    const string& GetName() const override
-    {
-        return "weapon_bts_beretta";
-    }
+	const string& GetName() const override
+	{
+		return "weapon_bts_beretta";
+	}
 
-    const string& get_player_model() override
-    {
-        return "models/bts_rc/weapons/p_beretta.mdl";
-    }
+	const string& get_player_model() override
+	{
+		return "models/bts_rc/weapons/p_beretta.mdl";
+	}
 
-    const string& get_player_model_flashlight() override
-    {
-        return "models/bts_rc/weapons/p_beretta_cone.mdl";
-    }
+	const string& get_player_model_flashlight() override
+	{
+		return "models/bts_rc/weapons/p_beretta_cone.mdl";
+	}
 
-    const string& get_world_model() override
-    {
-        return "models/bts_rc/weapons/w_beretta.mdl";
-    }
+	const string& get_world_model() override
+	{
+		return "models/bts_rc/weapons/w_beretta.mdl";
+	}
 
-    const string& get_view_model() override
-    {
-        return "models/bts_rc/weapons/v_beretta.mdl";
-    }
+	const string& get_view_model() override
+	{
+		return "models/bts_rc/weapons/v_beretta.mdl";
+	}
 
-    const string& get_animation_extension() override
-    {
-        return "onehanded";
-    }
+	const string& get_animation_extension() override
+	{
+		return "onehanded";
+	}
 
-    const string& get_primary_ammo() override
-    {
-        return "9mm";
-    }
+	const string& get_primary_ammo() override
+	{
+		return "9mm";
+	}
 
-    const string& get_primary_ammoentity() override
-    {
-        return "ammo_9mmclip";
-    }
+	const string& get_primary_ammoentity() override
+	{
+		return "ammo_9mmclip";
+	}
 
-    const uint8 get_animation_draw() override
-    {
-        return WeaponBerettaAnim::Draw;
-    }
+	const uint8 get_animation_draw() override
+	{
+		return WeaponBerettaAnim::Draw;
+	}
 
-    const int get_animation_holster() override
-    {
-        return WeaponBerettaAnim::Holster;
-    }
+	const int get_animation_holster() override
+	{
+		return WeaponBerettaAnim::Holster;
+	}
 
-    const uint8 get_animation_toggle() override
-    {
-        return WeaponBerettaAnim::Flash;
-    }
+	const uint8 get_animation_toggle() override
+	{
+		return WeaponBerettaAnim::Flash;
+	}
 }
 
 ASWeaponBerettaConfig gpWeaponBerettaConfig;
 
 enum WeaponBerettaAnim
 {
-    Idle1 = 0,
-    Idle2,
-    Idle3,
-    Shoot,
-    ShootEmpty,
-    ReloadEmpty,
-    Reload,
-    Draw,
-    Holster,
-    AddSilencer,
-    Flash
+	Idle1 = 0,
+	Idle2,
+	Idle3,
+	Shoot,
+	ShootEmpty,
+	ReloadEmpty,
+	Reload,
+	Draw,
+	Holster,
+	AddSilencer,
+	Flash
 };
 
 class weapon_bts_beretta : BTS_FireWeapon // disable-line W120
 {
-    ASWeaponConfig@ get_config() override
-    {
-        return @gpWeaponBerettaConfig;
-    }
+	ASWeaponConfig@ get_config() override
+	{
+		return @gpWeaponBerettaConfig;
+	}
 
-    void Spawn() override
-    {
-        BTS_FireWeapon::Spawn();
-    }
+	void Spawn() override
+	{
+		BTS_FireWeapon::Spawn();
+	}
 
-    float Idle() override
-    {
-        self.ResetEmptySound();
+	float Idle() override
+	{
+		switch( RandomUint( 2 ) )
+		{
+			case 0:
+			{
+				PlayAnim( WeaponBerettaAnim::Idle1, PLAYER_ANIM::PLAYER_ATTACK1 );
+				break;
+			}
+			case 1:
+			{
+				PlayAnim( WeaponBerettaAnim::Idle2, PLAYER_ANIM::PLAYER_ATTACK1 );
+				break;
+			}
+			case 2:
+			{
+				PlayAnim( WeaponBerettaAnim::Idle3, PLAYER_ANIM::PLAYER_ATTACK1 );
+				break;
+			}
+		}
+		return Math.RandomFloat( 6.0f, 8.0f );
+	}
 
-        switch( RandomUint( 2 ) )
-        {
-            case 0:
-            {
-                PlayAnim( WeaponBerettaAnim::Idle1, PLAYER_ANIM::PLAYER_ATTACK1 );
-                break;
-            }
-            case 1:
-            {
-                PlayAnim( WeaponBerettaAnim::Idle2, PLAYER_ANIM::PLAYER_ATTACK1 );
-                break;
-            }
-            case 2:
-            {
-                PlayAnim( WeaponBerettaAnim::Idle3, PLAYER_ANIM::PLAYER_ATTACK1 );
-                break;
-            }
-        }
-        return Math.RandomFloat( 6.0f, 8.0f );
-    }
+	void PrimaryAttack() override
+	{
+		CBasePlayer@ player = this.owner;
 
-    void PrimaryAttack() override
-    {
-        CBasePlayer@ player = this.owner;
-
-        if( ( player.m_afButtonPressed & IN_ATTACK ) != 0 )
-        {
-            bullet.Weapon( this )
-                .Sound( "bts_rc/weapons/beretta_fire1.wav" )
-                .Volume( Math.RandomFloat( 0.92f, 1.0f ) )
-                .Flash( DIM_GUN_FLASH )
-                .Animation( self.m_iClip > 1 ? WeaponBerettaAnim::Shoot : WeaponBerettaAnim::ShootEmpty )
-            .Fire();
-        }
-    }
+		if( ( player.m_afButtonPressed & IN_ATTACK ) != 0 )
+		{
+			bullet.Weapon( this )
+				.Sound( "bts_rc/weapons/beretta_fire1.wav" )
+				.Volume( Math.RandomFloat( 0.92f, 1.0f ) )
+				.Flash( DIM_GUN_FLASH )
+				.Animation( self.m_iClip > 1 ? WeaponBerettaAnim::Shoot : WeaponBerettaAnim::ShootEmpty )
+			.Fire();
+		}
+	}
 }

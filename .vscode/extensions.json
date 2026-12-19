@@ -1,7 +1,6 @@
 {
-    "recommendations":
-    [
-        "redlin.remove-tabs-on-save",
-        "gaftherman.angelscript-gaftherman"
-    ]
+	"recommendations":
+	[
+		"gaftherman.angelscript-gaftherman"
+	]
 }

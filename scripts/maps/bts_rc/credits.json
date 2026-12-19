@@ -1,185 +1,179 @@
 {
-    "$schema": "credits_schema.json",
+	"$schema": "credits_schema.json",
 
-    "screen_fadein": 1.0,
-    "screen_fadetime": 1.0,
-    "screen_fadeout": 1.0,
-    "target": "credits_cam1",
-    "delay": 2.0,
+	"screen_fadein": 1.0,
+	"screen_fadetime": 1.0,
+	"screen_fadeout": 1.0,
+	"target": "credits_cam1",
+	"delay": 2.0,
 
-    "music": "music\bts_rc_credits.ogg",
-    "music_2": "music\bts_rc_credits_alt.ogg",
-    "music_3": "music\bts_rc_credits_alt2.ogg",
-    "music_4": "music\bts_rc_credits_alt3.ogg",
-    "music_5": "music\bts_rc_credits_alt4.ogg",
-
-    "captions":
-    [
-        {
-            "scroll": false,
-            "x": -1.0,
-            "y": -1.0,
-            "fadeintime": 1.0,
-            "fadeouttime": 1.0,
-            "holdtime": 10.0,
-            "target": "credits_cam1",
-            "fxtime": 1.0,
-            "effect": 1,
-            "rgb2": [ 230, 230, 230 ],
-            "rgb": [ 230, 230, 230 ],
-            "message": "You have successfully passed the simulation.\nThe test at Sector C is proceeding as planned.\n\nAs instructed,\nyou return to your workspace, believing the training exercise to be over.\nBut then, without warning, the unthinkable happens.\nThe training scenario becomes reality."
-        },
-        {
-            "rgb": [ 230, 230, 230 ],
-            "fadeintime": 1.0,
-            "fadeouttime": 1.0,
-            "holdtime": 5.0,
-            "message": "The true scale of the Resonance Cascade is only now beginning to reveal itself.\nThe entire planet is plunged into a desperate war against an invasion of alien fauna,\nas reality itself begins to fracture.\nPortal Storms engulf the world, tearing open gateways to unknown dimensions.\nBut the Xen invasion is only the beginning.\n\nSomething far more dangerous is coming."
-        },
-        {
-            "scroll": true,
-            "scroll_rate": 0.005,
-            "scroll_think": 0.05,
-            "rgb": [ 230, 230, 230 ],
-            "delay": 0.5,
-            "message": "Project Lead and Map Creator:\n\nRaptorSKA"
-        },
-        {
-            "scroll_think": 0.04,
-            "rgb": [ 230, 230, 230 ],
-            "screen_fadein": 1.0,
-            "screen_fadetime": 1.0,
-            "screen_fadeout": 1.0,
-            "message": "Lead Scripting:\n\nMikk115"
-        },
-        {
-            "scroll_think": 0.04,
-            "rgb": [ 230, 230, 230 ],
-            "target": "credits_cam2",
-            "message": "Weapons created by:\n\nArasefiq\nRizulix\n Mad\n Mikk155"
-        },
-        {
-            "message": "Player Models by:\nSV BOY"
-        },
-        {
-            "message": "Map scripts by:\nMikk155\nMad\nGaftherman\nRizulix\nNero"
-        },
-        {
-            "screen_fadein": 1.0,
-            "screen_fadetime": 1.0,
-            "screen_fadeout": 1.0,
-            "message": "Custom Zombies\nCustom Opsrey\nCustom Robot Enforcer\n Created by:\n\n Gauna"
-        },
-        {
-            "target": "credits_cam3",
-            "target_2": "credits_cam3",
-            "target_3": "credits_cam4",
-            "target_4": "credits_cam4",
-            "target_5": "credits_cam4",
-            "message": "Player class sounds\n Created by:\n\nArasefiq\nMikk115"
-        },
-        {
-            "message": "Custom Headcrab Detachment\nCreated by:\n\nMikk115\nGauna"
-        },
-        {
-            "message": "Custom Models\nCreated by:\nTEXHAPb!!!\nGamit\nGauna\nRusty\nSV BOY"
-        },
-        {
-            "message": "Custom NPCs\nCreated by:\nGauna\nNero\nMikk155"
-        },
-        {
-            "screen_fadein": 1.0,
-            "screen_fadetime": 1.0,
-            "screen_fadeout": 1.0,
-            "message": "Map Testers:\n\nAdambean\nArasefiq\nDarekstar\nDatSat\nDefer\nErty\nFaLco"
-        },
-        {
-            "target": "credits_cam5",
-            "message": "Map Testers:\n\nFaravid\nForan\nGauna\nGeneric\nGrunt\nHondrid\nJPolito"
-        },
-        {
-            "message": "Map Testers:\n\nJensen\nKerncore\nKezaeiv\nMemeMachine\nMeryilla\nMrFailz\nOfficer"
-        },
-        {
-            "message": "Map Testers:\n\nOoleg\nRyor\nSV BOY\nTama\nYoMustDie\nZang"
-        },
-        {
-            "message": "Entity and Scripting Support:\n\nErty\nGrunt\nH2\nHondrid"
-        },
-        {
-            "screen_fadein": 1.0,
-            "screen_fadetime": 1.0,
-            "screen_fadeout": 1.0,
-            "message": "Entity and Scripting Support:\n\nMikk115\nSparks\nSoctom\nTrempler"
-        },
-        {
-            "target": "credits_cam6",
-            "message": "Additional Scripting by:\n\nArasefiq\nErty\nGaftherman\nHondrid"
-        },
-        {
-            "message": "Additional Scripting by:\n\nKerncore\nMikk155\nMad\nNero\nRizulix"
-        },
-        {
-            "message": "Sounds by:\n\nRaptorSKA\nValve\nGearbox\nFreesounds.com\nZode"
-        },
-        {
-            "message": "Music by:\n\nFour-Nines\nkegerat0r\nShiek Yerbouti\nRobert._\nCO.Ag Music"
-        },
-        {
-            "screen_fadein": 1.0,
-            "screen_fadetime": 1.0,
-            "screen_fadeout": 1.0,
-            "message": "Additional Models:\n\nDAVLevels\nFreeslave\nGauna\nKerncore\nMTB"
-        },
-        {
-            "target": "credits_cam7",
-            "message": "Additional Models:\n\nRusty\nRyor\nThe303\nSV BOY\nTEXHAPb!!!"
-        },
-        {
-            "message": "Custom Model Rigs:\n\nArasefiq\nGauna\nHAPE B\nIxnay"
-        },
-        {
-            "message": "Custom Model Rigs:\n\nMiroSklenar\nOrganic700\nRaptorSKA\nSV BOY"
-        },
-        {
-            "message": "Sprites by:\n\nGearbox\nFaLco\nKEZAEIV\nSven co-op team\nRaptorSKA"
-        },
-        {
-            "screen_fadein": 1.0,
-            "screen_fadetime": 1.0,
-            "screen_fadeout": 1.0,
-            "message": "Sprites by:\n\nSV BOY\nTEXHAPb!!!\nValve\nVika"
-        },
-        {
-            "target": "credits_cam8",
-            "message": "Custom Textures:\n\nGearbox\nMrFloyd\nRaptorSKA\nValve"
-        },
-        {
-            "message": "Original Models:\n\nGearbox\nValve"
-        },
-        {
-            "message": "Voice Actors:\n\nJPolito as Projector Scientist\nMichi as Grunt Voice #3\nOoleg as Maintenance Npc and Grunt Voice #1\nPJC_ as Dr. Johnson"
-        },
-        {
-            "message": "Voice Actors:\n\nMrFailz as Maintenance Man #1\nSkillbreed as Maintenance Man #2\nYoMustDie as Grunt Voice #2\nZasli as Grunt Voice #4"
-        },
-        {
-            "screen_fadein": 1.0,
-            "screen_fadetime": 1.0,
-            "screen_fadeout": 1.0,
-            "message": "Map Testing Servers:\n\nMap Roulette\nSbmesh Community\nRebels Pub Community\nS/v/en Co-op Community"
-        },
-        {
-            "scroll": false,
-            "target": "credits_cam9e",
-            "target_2": "credits_cam9e",
-            "target_3": "credits_cam9m",
-            "target_4": "credits_cam9p",
-            "target_5": "credits_cam9t",
-            "message": "This Project was made possible\nThanks to the Goldsource and Sven Co-op community\nI would like to personally thank everybody\nwho took part in testing and providing feedback\nthis has easily been the most stressful project\nI have ever worked on."
-        },
-        {
-            "message": "This Project was started due to horrible circumstances\nMy Wife had a benign tumour called a Colloid Cyst. \nwhich resulted in a near fatal Acute hydrocephalus experience \nthe tumour almost killed her, and she still remains in hospital \n\nit has been beyond 2 years. \nHer Husband, Her Children, Her Family\nWill fight until she is home again\nWe love you, will every fibre.\n\nThank you"
-        }
-    ]
+	"captions":
+	[
+		{
+			"scroll": false,
+			"x": -1.0,
+			"y": -1.0,
+			"fadeintime": 1.0,
+			"fadeouttime": 1.0,
+			"holdtime": 10.0,
+			"target": "credits_cam1",
+			"fxtime": 1.0,
+			"effect": 1,
+			"rgb2": [ 230, 230, 230 ],
+			"rgb": [ 230, 230, 230 ],
+			"message": "You have successfully passed the simulation.\nThe test at Sector C is proceeding as planned.\n\nAs instructed,\nyou return to your workspace, believing the training exercise to be over.\nBut then, without warning, the unthinkable happens.\nThe training scenario becomes reality."
+		},
+		{
+			"rgb": [ 230, 230, 230 ],
+			"fadeintime": 1.0,
+			"fadeouttime": 1.0,
+			"holdtime": 5.0,
+			"message": "The true scale of the Resonance Cascade is only now beginning to reveal itself.\nThe entire planet is plunged into a desperate war against an invasion of alien fauna,\nas reality itself begins to fracture.\nPortal Storms engulf the world, tearing open gateways to unknown dimensions.\nBut the Xen invasion is only the beginning.\n\nSomething far more dangerous is coming."
+		},
+		{
+			"scroll": true,
+			"scroll_rate": 0.005,
+			"scroll_think": 0.05,
+			"rgb": [ 230, 230, 230 ],
+			"delay": 0.5,
+			"message": "Project Lead and Map Creator:\n\nRaptorSKA"
+		},
+		{
+			"scroll_think": 0.04,
+			"rgb": [ 230, 230, 230 ],
+			"screen_fadein": 1.0,
+			"screen_fadetime": 1.0,
+			"screen_fadeout": 1.0,
+			"message": "Lead Scripting:\n\nMikk115"
+		},
+		{
+			"scroll_think": 0.04,
+			"rgb": [ 230, 230, 230 ],
+			"target": "credits_cam2",
+			"message": "Weapons created by:\n\nArasefiq\nRizulix\n Mad\n Mikk155"
+		},
+		{
+			"message": "Player Models by:\nSV BOY"
+		},
+		{
+			"message": "Map scripts by:\nMikk155\nMad\nGaftherman\nRizulix\nNero"
+		},
+		{
+			"screen_fadein": 1.0,
+			"screen_fadetime": 1.0,
+			"screen_fadeout": 1.0,
+			"message": "Custom Zombies\nCustom Opsrey\nCustom Robot Enforcer\n Created by:\n\n Gauna"
+		},
+		{
+			"target": "credits_cam3",
+			"target_2": "credits_cam3",
+			"target_3": "credits_cam4",
+			"target_4": "credits_cam4",
+			"target_5": "credits_cam4",
+			"message": "Player class sounds\n Created by:\n\nArasefiq\nMikk115"
+		},
+		{
+			"message": "Custom Headcrab Detachment\nCreated by:\n\nMikk115\nGauna"
+		},
+		{
+			"message": "Custom Models\nCreated by:\nTEXHAPb!!!\nGamit\nGauna\nRusty\nSV BOY"
+		},
+		{
+			"message": "Custom NPCs\nCreated by:\nGauna\nNero\nMikk155"
+		},
+		{
+			"screen_fadein": 1.0,
+			"screen_fadetime": 1.0,
+			"screen_fadeout": 1.0,
+			"message": "Map Testers:\n\nAdambean\nArasefiq\nDarekstar\nDatSat\nDefer\nErty\nFaLco"
+		},
+		{
+			"target": "credits_cam5",
+			"message": "Map Testers:\n\nFaravid\nForan\nGauna\nGeneric\nGrunt\nHondrid\nJPolito"
+		},
+		{
+			"message": "Map Testers:\n\nJensen\nKerncore\nKezaeiv\nMemeMachine\nMeryilla\nMrFailz\nOfficer"
+		},
+		{
+			"message": "Map Testers:\n\nOoleg\nRyor\nSV BOY\nTama\nYoMustDie\nZang"
+		},
+		{
+			"message": "Entity and Scripting Support:\n\nErty\nGrunt\nH2\nHondrid"
+		},
+		{
+			"screen_fadein": 1.0,
+			"screen_fadetime": 1.0,
+			"screen_fadeout": 1.0,
+			"message": "Entity and Scripting Support:\n\nMikk115\nSparks\nSoctom\nTrempler"
+		},
+		{
+			"target": "credits_cam6",
+			"message": "Additional Scripting by:\n\nArasefiq\nErty\nGaftherman\nHondrid"
+		},
+		{
+			"message": "Additional Scripting by:\n\nKerncore\nMikk155\nMad\nNero\nRizulix"
+		},
+		{
+			"message": "Sounds by:\n\nRaptorSKA\nValve\nGearbox\nFreesounds.com\nZode"
+		},
+		{
+			"message": "Music by:\n\nFour-Nines\nkegerat0r\nShiek Yerbouti\nRobert._\nCO.Ag Music"
+		},
+		{
+			"screen_fadein": 1.0,
+			"screen_fadetime": 1.0,
+			"screen_fadeout": 1.0,
+			"message": "Additional Models:\n\nDAVLevels\nFreeslave\nGauna\nKerncore\nMTB"
+		},
+		{
+			"target": "credits_cam7",
+			"message": "Additional Models:\n\nRusty\nRyor\nThe303\nSV BOY\nTEXHAPb!!!"
+		},
+		{
+			"message": "Custom Model Rigs:\n\nArasefiq\nGauna\nHAPE B\nIxnay"
+		},
+		{
+			"message": "Custom Model Rigs:\n\nMiroSklenar\nOrganic700\nRaptorSKA\nSV BOY"
+		},
+		{
+			"message": "Sprites by:\n\nGearbox\nFaLco\nKEZAEIV\nSven co-op team\nRaptorSKA"
+		},
+		{
+			"screen_fadein": 1.0,
+			"screen_fadetime": 1.0,
+			"screen_fadeout": 1.0,
+			"message": "Sprites by:\n\nSV BOY\nTEXHAPb!!!\nValve\nVika"
+		},
+		{
+			"target": "credits_cam8",
+			"message": "Custom Textures:\n\nGearbox\nMrFloyd\nRaptorSKA\nValve"
+		},
+		{
+			"message": "Original Models:\n\nGearbox\nValve"
+		},
+		{
+			"message": "Voice Actors:\n\nJPolito as Projector Scientist\nMichi as Grunt Voice #3\nOoleg as Maintenance Npc and Grunt Voice #1\nPJC_ as Dr. Johnson"
+		},
+		{
+			"message": "Voice Actors:\n\nMrFailz as Maintenance Man #1\nSkillbreed as Maintenance Man #2\nYoMustDie as Grunt Voice #2\nZasli as Grunt Voice #4"
+		},
+		{
+			"screen_fadein": 1.0,
+			"screen_fadetime": 1.0,
+			"screen_fadeout": 1.0,
+			"message": "Map Testing Servers:\n\nMap Roulette\nSbmesh Community\nRebels Pub Community\nS/v/en Co-op Community"
+		},
+		{
+			"scroll": false,
+			"target": "credits_cam9e",
+			"target_2": "credits_cam9e",
+			"target_3": "credits_cam9m",
+			"target_4": "credits_cam9p",
+			"target_5": "credits_cam9t",
+			"message": "This Project was made possible\nThanks to the Goldsource and Sven Co-op community\nI would like to personally thank everybody\nwho took part in testing and providing feedback\nthis has easily been the most stressful project\nI have ever worked on."
+		},
+		{
+			"message": "This Project was started due to horrible circumstances\nMy Wife had a benign tumour called a Colloid Cyst. \nwhich resulted in a near fatal Acute hydrocephalus experience \nthe tumour almost killed her, and she still remains in hospital \n\nit has been beyond 2 years. \nHer Husband, Her Children, Her Family\nWill fight until she is home again\nWe love you, will every fibre.\n\nThank you"
+		}
+	]
 }

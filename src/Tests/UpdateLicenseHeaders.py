@@ -9,62 +9,58 @@ from Tests.Base import *;
 
 class UpdateLicenseHeaders( IBuilder ):
 
-    m_ModifiedFiles: list[str] = [];
+	m_ModifiedFiles: list[str] = [];
 
-    def ShouldBuild( self ) -> bool:
+	def ShouldBuild( self ) -> bool:
 
-        licenseHeader: str;
+		if Builder.Type() == BuildType.Release:
+			return False;
 
-        with open( os.path.join( Builder.Workspace(), "LICENSE.txt" ), "r", encoding="utf-8" ) as fStream:
+		licenseHeader: str;
 
-            lines: list[str] = fStream.readlines();
+		with open( os.path.join( Builder.Workspace(), "LICENSE.txt" ), "r", encoding="utf-8" ) as fStream:
 
-            for index, line in enumerate(lines):
-                lines[index] = "*{}{}".format( "" if line == "" or line == "\n" else "   ", line );
+			lines: list[str] = fStream.readlines();
 
-            lines.insert(0, "/**\n" );
-            lines.append( "**/\n\n" );
+			for index, line in enumerate(lines):
+				lines[index] = "*{}{}".format( "" if line == "" or line == "\n" else "   ", line );
 
-            licenseHeader = "".join( f"{line}" for line in lines );
+			lines.insert(0, "/**\n" );
+			lines.append( "**/\n\n" );
 
-            fStream.close();
+			licenseHeader = "".join( f"{line}" for line in lines );
 
-        for script in Builder.Scripts():
+			fStream.close();
 
-            if not licenseHeader in script.Content:
+		for script in Builder.Scripts():
 
-                if script.Content.startswith( "/*" ):
+			if not licenseHeader in script.Content:
 
-                    hasNotice: int = script.Content.find( "Copyright" );
+				if script.Content.startswith( "/*" ):
 
-                    if hasNotice > -1:
+					hasNotice: int = script.Content.find( "Copyright" );
 
-                        closeComment: int = script.Content.find( "*/" );
+					if hasNotice > -1:
 
-                        if( hasNotice < closeComment ):
+						closeComment: int = script.Content.find( "*/" );
 
-                            script.Content = script.Content[ closeComment + 2 : ];
+						if( hasNotice < closeComment ):
 
-                            while script.Content[0] == '\n' or script.Content[0] == ' ' or script.Content[0] == '\t':
-                                script.Content = script.Content[1:];
+							script.Content = script.Content[ closeComment + 2 : ];
 
-                self.m_ModifiedFiles.append( script.Path );
-                script.Content = licenseHeader + script.Content;
+							while script.Content[0] == '\n' or script.Content[0] == ' ' or script.Content[0] == '\t':
+								script.Content = script.Content[1:];
 
-        return ( len( self.m_ModifiedFiles ) > 0 );
+				self.m_ModifiedFiles.append( script.Path );
+				script.Content = licenseHeader + script.Content;
 
-    def Build( self ) -> bool:
+		return ( len( self.m_ModifiedFiles ) > 0 );
 
-        match Builder.Type():
+	def Build( self ) -> bool:
 
-            case BuildType.Check:
-                self.Log( "AngelScript files without license headers! Execute src/main.py to format files." );
-                return False;
+		for file in self.m_ModifiedFiles:
+			self.Log( "Updated license on file {}", file );
 
-            case _:
-                for file in self.m_ModifiedFiles:
-                    self.Log( "Updated license on file {}", file );
-
-        return False;
+		return True;
 
 UpdateLicenseHeaders();

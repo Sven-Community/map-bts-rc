@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,30 +17,40 @@
 
 namespace Hooks
 {
-    HookReturnCode PlayerDisconnect( CBasePlayer@ player )
-    {
-        if( player is null )
-            return HOOK_CONTINUE;
+	HookReturnCode PlayerDisconnect( CBasePlayer@ player )
+	{
+		if( player is null )
+			return HOOK_CONTINUE;
 
-        g_DataTracker.Delete( player );
+		g_DataTracker.Delete( player );
 
-        CBaseEntity@ laserSpot = LaserSpot::Entity( player );
+		Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( laserSpot !is null )
-        {
-            laserSpot.pev.effects |= EF_NODRAW;
-        }
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-        CBaseEntity@ flashlightSpot = Flashlight::Entity( player );
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
 
-        if( flashlightSpot !is null )
-        {
-            flashlightSpot.pev.effects |= EF_NODRAW;
-        }
+		@handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-        if( gpItemsConfig.item_tracking )
-            item_tracker::OnPlayerDisconnect( player );
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-        return HOOK_CONTINUE;
-    }
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
+
+		if( gpItemsConfig.item_tracking )
+			item_tracker::OnPlayerDisconnect( player );
+
+		return HOOK_CONTINUE;
+	}
 }

@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,38 +17,52 @@
 
 namespace Hooks
 {
-    HookReturnCode PlayerKilled( CBasePlayer@ player, CBaseEntity@ attacker, int gib )
-    {
-        if( player is null )
-            return HOOK_CONTINUE;
+	HookReturnCode PlayerKilled( CBasePlayer@ player, CBaseEntity@ attacker, int gib )
+	{
+		if( player is null )
+			return HOOK_CONTINUE;
 
-        CBaseEntity@ laserSpot = LaserSpot::Entity( player );
+		Handle@ handle = gpPlayerEntityListLaserSpots[ player ];
 
-        if( laserSpot !is null )
-        {
-            laserSpot.pev.effects |= EF_NODRAW;
-        }
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-        CBaseEntity@ flashlightSpot = Flashlight::Entity( player );
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
 
-        if( flashlightSpot !is null )
-        {
-            flashlightSpot.pev.effects |= EF_NODRAW;
-        }
+		@handle = gpPlayerEntityListFlashlightSpots[ player ];
 
-        auto character = GetCharacter(player);
+		if( handle !is null )
+		{
+			CBaseEntity@ handleEntity = handle.toEntity;
 
-        if( character is null )
-            return HOOK_CONTINUE;
+			if( handleEntity !is null )
+			{
+				handleEntity.pev.effects |= EF_NODRAW;
+			}
+		}
 
-        if( gib != GIB_ALWAYS )
-        {
-            CVoices@ voices = character.Voices;
+		auto character = GetCharacter(player);
 
-            if( voices !is null && voices.killed !is null )
-                voices.killed.PlaySound( player );
-        }
+		if( character is null )
+			return HOOK_CONTINUE;
 
-        return HOOK_CONTINUE;
-    }
+		if( gib != GIB_ALWAYS )
+		{
+			CVoices@ voices = character.Voices;
+
+			if( voices !is null && voices.killed !is null )
+				voices.killed.PlaySound( player );
+		}
+
+		dictionary@ data = player.GetUserData();
+
+		data.delete( "antidote" );
+
+		return HOOK_CONTINUE;
+	}
 }

@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -17,28 +17,28 @@
 
 class item_bts_armorvest : BTS_Item
 {
-    const string& get_m_PlaySound()
-    {
-        return "bts_rc/items/armor_pickup1.wav";
-    }
+	const string& get_m_PlaySound()
+	{
+		return "bts_rc/items/armor_pickup1.wav";
+	}
 
-    const string& get_m_Model() override {
-        return "models/bshift/barney_vest.mdl";
-    }
+	const string& get_m_Model() override {
+		return "models/bshift/barney_vest.mdl";
+	}
 
-    bool AddAmmo( CBaseEntity@ other )
-    {
-        if( !IsValid( other ) || other.pev.armorvalue >= other.pev.armortype )
-            return false;
+	bool AddAmmo( CBaseEntity@ other )
+	{
+		if( !IsValid( other ) || other.pev.armorvalue >= other.pev.armortype )
+			return false;
 
-        CBasePlayer@ player = cast<CBasePlayer@>( other );
-        auto character = GetCharacter(player);
+		CBasePlayer@ player = cast<CBasePlayer@>( other );
+		auto character = GetCharacter(player);
 
-        if( player is null || character is null || character.IsHEV || character.IsHazard )
-            return false;
+		if( player is null || character is null || character.IsHEV || character.IsHazard )
+			return false;
 
-        PickupObject( player, "suit_empty" );
+		PickupObject( player, "suit_empty" );
 
-        return true;
-    }
+		return true;
+	}
 }

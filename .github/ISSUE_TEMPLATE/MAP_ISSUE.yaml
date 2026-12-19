@@ -9,6 +9,7 @@ body:
     attributes:
       value: |
         Thank you for reporting a map bug! Please fill out the details below to help us locate and resolve the issue.
+        Refer to [Testing Guidelines](https://github.com/Sven-Community/map-bts-rc/wiki/testing_guidelines) for the recommended test setup and reporting checklist.
 
   - type: textarea
     id: description
@@ -25,8 +26,6 @@ body:
       label: "Map Name or Specific Location"
       description: "Which map/area did this happen in? Include coordinates (getpos in console) if possible."
       placeholder: "e.g. bts_rc_warehouses (coordinates: 1200 450 -120)"
-    validations:
-      required: false
 
   - type: textarea
     id: steps
@@ -37,8 +36,6 @@ body:
         1. Start the map.
         2. Walk to the warehouse loading dock.
         3. Try to press the yellow button...
-    validations:
-      required: false
 
   - type: textarea
     id: logs
@@ -52,3 +49,84 @@ body:
     attributes:
       label: "Screenshots or Video Link"
       description: "Drag/drop images here or link to recordings showing the bug."
+
+  - type: input
+    id: sven-coop-version
+    attributes:
+      label: "Sven Co-op Build Version"
+      description: "The exact Sven Co-op build used during testing."
+      placeholder: "e.g. 5.26"
+
+  - type: input
+    id: scripts-version
+    attributes:
+      label: "Map Scripts Version"
+      description: "Display the scripts version shown in chat or in g_ScriptsVersion."
+      placeholder: "e.g. 4.11.1"
+
+  - type: input
+    id: branch
+    attributes:
+      label: "Branch name"
+      description: "Include the branch name that produced the issue."
+      value: "main"
+
+  - type: dropdown
+    id: build-mode
+    attributes:
+      label: "Script Build Mode"
+      description: "Select the mode used when reproducing the issue."
+      options:
+        - "Debug (Git clone)"
+        - "Release (Github Releases)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: server-type
+    attributes:
+      label: "Server Type"
+      options:
+        - "Listen server"
+        - "Dedicated server"
+
+  - type: dropdown
+    id: map-difficulty
+    attributes:
+      label: "Map difficulty"
+      options:
+        - Storymode (0)
+        - Relaxed (1)
+        - Medium (2)
+        - Punished (3)
+        - TorturedStandard (4)
+        - TorturedLegacy (5)
+
+  - type: input
+    id: map-settings
+    attributes:
+      label: "Map settings and state"
+      description: "Specify the map settings."
+      placeholder: "e.g. Hellbound enabled, Blackout happened."
+
+  - type: input
+    id: players-bots
+    attributes:
+      label: "Number of Players and Bots"
+      placeholder: "e.g. 3 players, 1 bot"
+
+  - type: textarea
+    id: json-config
+    attributes:
+      label: "Relevant JSON Configuration"
+      description: "Include only the relevant active JSON values or paste the customized configuration."
+      render: json
+
+  - type: textarea
+    id: observed-expected
+    attributes:
+      label: "Expected and Observed Results"
+      description: "Describe what should have happened and what happened instead."
+      placeholder: |
+        Expected:
+        Observed:

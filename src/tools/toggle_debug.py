@@ -20,23 +20,23 @@ debug: ToggleDebug = ToggleDebug()
 
 while True:
 
-    action: int = None;
+	action: int = None;
 
-    while action != 1 and action != 2:
+	while action != 1 and action != 2:
 
-        if action is not None:
-            os.system( "cls" if os.name == "nt" else "clear" );
-            print( "Invalid option!" );
-        else:
-            print( "Select one of:" )
+		if action is not None:
+			os.system( "cls" if os.name == "nt" else "clear" );
+			print( "Invalid option!" );
+		else:
+			print( "Select one of:" )
 
-        print( "1: Disable debug" );
-        print( "2: Enable debug" );
+		print( "1: Disable debug" );
+		print( "2: Enable debug" );
 
-        try:
-            action = int( input( "> " ) )
-        except ValueError:
-            action = 0;
+		try:
+			action = int( input( "> " ) )
+		except ValueError:
+			action = 0;
 
-    debug.ToggleDebug( ( action == 1 ) );
-    PyTest.WriteAllScripts();
+	debug.ToggleDebug( ( action == 1 ) );
+	PyTest.WriteAllScripts();

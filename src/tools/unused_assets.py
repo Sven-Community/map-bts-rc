@@ -18,33 +18,33 @@ gpWorkspace: str = os.path.dirname( os.path.dirname( os.path.dirname( __file__ )
 gpPrecachedAssets: dict[str, int];
 
 with open( os.path.join( os.path.dirname( gpWorkspace ), "svencoop", "maps", "bts_rc_precache.json" ), "r" ) as fStream:
-    gpPrecachedAssets = json.load( fStream );
+	gpPrecachedAssets = json.load( fStream );
 
 gpResults: list[str] = [];
 
 gpAssets: list[str] = [
-    "models",
-    "sound",
-    "sprites"
+	"models",
+	"sound",
+	"sprites"
 ];
 
 svenDirectory = os.path.join( os.path.dirname( gpWorkspace ), "svencoop" );
 
 for assetFolder in gpAssets:
 
-    assetDirectory: str = os.path.join( gpWorkspace, assetFolder );
+	assetDirectory: str = os.path.join( gpWorkspace, assetFolder );
 
-    for root, _, files in os.walk( assetDirectory ):
-        for file in files:
-            fullAssetPath: str = os.path.join( root, file );
-            relativePath: str = os.path.relpath( fullAssetPath, gpWorkspace ).replace( "\\", "/" );
-            if not relativePath in gpPrecachedAssets:
-                gpResults.append( relativePath );
+	for root, _, files in os.walk( assetDirectory ):
+		for file in files:
+			fullAssetPath: str = os.path.join( root, file );
+			relativePath: str = os.path.relpath( fullAssetPath, gpWorkspace ).replace( "\\", "/" );
+			if not relativePath in gpPrecachedAssets:
+				gpResults.append( relativePath );
 
 if len(gpResults) > 0:
 
-    outputJsonPath: str = os.path.join( os.path.dirname( __file__ ), "unused_assets.json" );
+	outputJsonPath: str = os.path.join( os.path.dirname( __file__ ), "unused_assets.json" );
 
-    with open( outputJsonPath, 'w', encoding='utf-8' ) as fStream:
-        json.dump( gpResults, fStream, indent=4, ensure_ascii=False );
-        print( f"Sounds written to \"{outputJsonPath}\"" );
+	with open( outputJsonPath, 'w', encoding='utf-8' ) as fStream:
+		json.dump( gpResults, fStream, indent='\t', ensure_ascii=False );
+		print( f"Sounds written to \"{outputJsonPath}\"" );

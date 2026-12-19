@@ -1,5 +1,34 @@
+# 14/12/2026
+- Optimized snapbug, zombie gunner/grenadier, parasite and zombie parasite.
+- Fixed snapbug not doing damage when standing above an enemy. (Not retouching floor)
+- Better randomization of sounds to not repeat the same sound in raw.
+- Removed additional "snapbug" class instead reuse the same monster when attaching to target.
+- Fixed snapbug not accounting for godmode cheat.
+- Improved antidote item to have actual duration and based on the current difficulty.
+- Made antidote to give inmunity to parasite's poison.
+- Made parasite to also make a poison cloud like zombie parasite.
+
+# 7/12/2026
+- Prototype Mk. II Tau Cannon added.
+- step damage, means the first single shot deals 100 damage, and as the step increase until 5, it will deal 500 damage
+- the streak sparks now has dynamic colouring, good indicators for players to know when to release the beam
+- effective against machines, like very
+- HEV user has the benefit of not being killed immediately once they accidentally or intendedly overcharged the protogauss and exploded, but their surrounded however... turn to ashes
+- once it overcharged and exploded, the gun set to be destroyed, and will never be retrieved by anyone ever again unless using cheat codes
+- remove the knockback/pushback effects for the user to prevent feature exploitation (i.e bunnyhopping/speedrunning tards)
+
+# 09/12/2026
+- Added ``env_credits`` with scrolling credits, per-caption screen fades and music.
+- Added difficulty commands for runtime updates.
+- Added item interactions through ``Use`` for ease of pickup, ammo handling and weapon redeployment.
+- Fixed saw reload animation, weapon animations and sounds, shotgun cooldown and Uzi secondary attack.
+- Fixed Panthereye pushing bsp models, Zombie Grenadier sliding and thrown flame velocity.
+
 # 8/12/2026
 - Engineer grunts that are not in combat will be notified when one of its sentry sees a enemy.
+- Engineer's sentries can now autostart based on difficulty.
+- Added HL2-style item pickup, throwing and dropping.
+- Fixed weapon pickups that share ammo and updated the default configuration.
 
 # 28/11/2026
 - Added weapon_bts_chemlight (Chemical light stick) similarly to flares but uses the player's color config.
@@ -128,7 +157,7 @@
 
 # 5/10/2026
 - Implemented a custom credits entity and a player score report at the end of the playthrough.
-- Said system has a means for server operators to retrieve player data from the map using JSON http://github.com/Mikk155/bts_rc/wiki/datatracker
+- Said system has a means for server operators to retrieve player data from the map using JSON http://github.com/Sven-Community/map-bts-rc/wiki/datatracker
 
 # 29/9/2026
 - Dynamic ammo system now works with entity classnames instead of internal ammo names, meaning ammo will be dynamic for all weapon and ammo pickups. if the context is disabled by the config then the maximum value will be always used instead of connected players range with min/max values.
