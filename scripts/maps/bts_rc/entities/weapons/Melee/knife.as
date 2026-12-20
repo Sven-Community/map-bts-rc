@@ -82,6 +82,40 @@ final class ASWeaponKnifeConfig : ASWeaponConfig
 		g_SoundSystem.PrecacheSound( "weapons/knife_hit_flesh2.wav" );
 		ASWeaponConfig::Precache();
 	}
+
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		weapon.SendWeaponAnim( WeaponKnifeAnim::Attack2Miss, 0, this.WeaponBody( player, weapon, character ) );
+		player.SetAnimation( PLAYER_ANIM::PLAYER_ATTACK1 );
+
+			ThrowMelee()
+			.SetPlayer( player )
+			.SetWeapon( weapon )
+			.SetSpeed( this.tertiary_distance )
+			.SetAngularVelocity( Vector( -800, 0, 0 ) )
+			.SetAnglesOffset( Vector( 90, 0, -90 ) )
+			.SetOffset( 10, 6, 20 )
+			.SetDamage( this.tertiary_damage )
+			.SetDelay( 0.3f )
+			.SetTouch( @ThrowMeleeTouchCallback( function( CBaseEntity@ other, env_throwable_melee@ throwable )
+			{
+				TraceResult tr = g_Utility.GetGlobalTrace();
+				Math.MakeVectors( throwable.self.pev.angles );
+
+				if( DotProduct( g_Engine.v_forward, -tr.vecPlaneNormal ) > 0.45f )
+				{
+					throwable.self.pev.velocity = throwable.self.pev.avelocity = g_vecZero;
+					throwable.data.Damage *= 2.0f;
+				}
+
+				return true;
+			} ) )
+			.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+			.SetModel( this.world_model )
+			.SetHitSound( "weapons/knife_hit_wall1.wav" )
+			.SetHitFleshSound( "weapons/knife_hit_flesh1.wav" )
+		.Throw();
+	}
 }
 
 ASWeaponKnifeConfig gpWeaponKnifeConfig;
@@ -107,6 +141,9 @@ final class weapon_bts_knife : BTS_MeleeCharge // disable-line W120
 
 	void Attack( CBasePlayer@ player, AttackType type ) override
 	{
+		if( type == AttackType::Tertiary )
+			return;
+
 		bool miss;
 		TraceResult tr;
 		CBaseEntity@ hit;
@@ -145,16 +182,11 @@ final class weapon_bts_knife : BTS_MeleeCharge // disable-line W120
 				if( m_WhackState == WhackState::Holding )
 				{
 					this.PlayAnim( WeaponKnifeAnim::Charge );
-					// -TODO should maybe do the thing pipe wrench does when holding?
 					return;
 				}
 				miss = this.Hit( tr, AttackType::Secondary, hit );
 				this.PlayAnim( WeaponKnifeAnim::Stab, PLAYER_ANIM::PLAYER_ATTACK1 );
 				break;
-			}
-			case AttackType::Tertiary:
-			{
-				return;
 			}
 		}
 

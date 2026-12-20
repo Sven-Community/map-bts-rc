@@ -239,8 +239,16 @@ namespace item_tracker
 			if( gpEquipment.m_Logger.get() !is null && gpEquipment.m_Logger.get().info.active )
 				gpEquipment.m_Logger.get().info( "Player \"{}\" collected tracked item \"{}\".", { player.pev.netname, name } );
 
+			string displayName = name;
+			array<string>@ details;
+
+			if( Items.get( name, @details ) && details !is null && details.length() > 0 && !details[0].IsEmpty() )
+			{
+				displayName = details[0];
+			}
+
 			string message;
-			snprintf( message, "[%1] %2: collected %3.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ), name );
+			snprintf( message, "[%1] %2: collected %3.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ), displayName );
 			ChatColor::SayAll( player, ChatColor::Color::Yellow, message );
 
 			storedItems.insertLast( name );

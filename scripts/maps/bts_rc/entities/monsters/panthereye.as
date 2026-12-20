@@ -564,7 +564,7 @@ class monster_panthereye : ScriptBaseMonsterEntity
 			return false;
 
 		if( gpPanthereyeConfig.MaxLeap > 0 && flDist > gpPanthereyeConfig.MaxLeap )
-			return false;; // -TODO Tf with this being valid? Maybe report to anjo
+			return false;
 
 		if( gpPanthereyeConfig.MinLeap > 0 && flDist < gpPanthereyeConfig.MinLeap )
 			return false;

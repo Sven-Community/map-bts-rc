@@ -1,3 +1,6 @@
+# 19/12/2026
+- Added tertiary throw attack to melee weapons: `weapon_crowbar`, `weapon_bts_screwdriver`, `weapon_bts_knife`, and `weapon_bts_spanner`.
+
 # 14/12/2026
 - Optimized snapbug, zombie gunner/grenadier, parasite and zombie parasite.
 - Fixed snapbug not doing damage when standing above an enemy. (Not retouching floor)

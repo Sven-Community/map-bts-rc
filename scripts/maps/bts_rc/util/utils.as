@@ -21,6 +21,7 @@
 #include "../../../mikk155/Entity/Handle/ItemInventory"
 #include "../../../mikk155/Entity/Handle/Monster"
 #include "../../../mikk155/Entity/Handle/Player"
+#include "../../../mikk155/Entity/Handle/PlayerWeapon"
 #include "../../../mikk155/Entity/Handle/ScriptEntity"
 #include "../../../mikk155/Entity/Precache"
 #include "../../../mikk155/fmt/ColorMap"
@@ -82,7 +83,7 @@ bool gpGameStarted;
 const uint32 gpGameVersion = g_Game.GetGameVersion();
 
 // Alias to DMG_MEDKITHEAL used to identify TakeDamage has been called by a weapon of ours
-const uint32 DMG_BTS_WEAPON = DMG_MEDKITHEAL; // -TODO Maybe a new unused bit? Would have to inspect the SDK to actually see DMG_MEDKITHEAL does nothing
+const uint32 DMG_BTS_WEAPON = DMG_MEDKITHEAL;
 
 // Get a random number between 0 and max. if RandomUint was called before the result will be stored in target user data as "RandomUint" to avoid repeating the same number in a row
 uint8 RandomUint( uint8 max, CBaseEntity@ target )

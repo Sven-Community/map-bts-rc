@@ -36,67 +36,11 @@ enum WeaponScrewDriverAnim
 	Idle3
 };
 
-// ---- Sentry hacking (alt attack) ----
-int   SD_HACK_HITS_REQUIRED = 8;      // alt attack hits needed to fully hack a sentry
-float SD_HACK_DISTANCE      = 72.0f;  // reach of the alt attack
-float SD_HACK_COOLDOWN      = 0.5f;   // delay between alt attack hits
-float SD_HACK_TIMEOUT       = 1.6f;   // seconds without a hit before the hack is aborted
-float SD_HACK_BREAK_RANGE   = 128.0f; // walking further than this from the sentry aborts the hack
-int   SD_HACK_BAR_SEGMENTS  = 16;     // HUD bar length (16 = 2 segments per hit)
-string SD_HACKED_KEY        = "sentry_hacked"; // userdata flag, also read by lasers.as
-
-// Your 3-skin sentry model, under its own file name so no other sentry.mdl can be loaded in its place
-string SD_SENTRY_MODEL = "models/bts_rc/monsters/sentry.mdl";
-
-// Only monster_sentry has the 3 skins (HECU / Black Ops / Captured). monster_turret and monster_miniturret have their own
-// models without extra skins, so they keep their look when hacked.
-bool SD_HasCapturedLook( CBaseEntity@ entity )
-{
-	return ( entity !is null && entity.GetClassname() == "monster_sentry" );
-}
-
-// Put the captured model and skin on a hacked sentry
-void SD_ApplyCapturedLook( CBaseEntity@ sentry )
-{
-	if( !SD_HasCapturedLook( sentry ) )
-		return;
-
-	if( string( sentry.pev.model ) != SD_SENTRY_MODEL )
-	{
-		// SetModel resets the collision box, so keep the old one
-		Vector mins = sentry.pev.mins;
-		Vector maxs = sentry.pev.maxs;
-		g_EntityFuncs.SetModel( sentry, SD_SENTRY_MODEL );
-		g_EntityFuncs.SetSize( sentry.pev, mins, maxs );
-	}
-
-	sentry.pev.skin = 2; // sentry.mdl skin family: HECU(0) / Black Ops(1) / Captured(2) -- RaptorSKA
-}
-
-// Re-applies the look if something else changes it, and reports what changed in the server console
-void SD_KeepCapturedLook( EHandle handle, bool reported )
-{
-	CBaseEntity@ sentry = handle.GetEntity();
-
-	if( sentry is null || !sentry.IsAlive() || !SD_HasCapturedLook( sentry ) )
-		return;
-
-	if( sentry.pev.skin != 2 || string( sentry.pev.model ) != SD_SENTRY_MODEL )
-	{
-		if( !reported )
-		{
-			g_EngineFuncs.ServerPrint( "[screwdriver] hacked sentry was changed to model " + string( sentry.pev.model ) + " skin " + sentry.pev.skin + ", restoring\n" );
-			reported = true;
-		}
-
-		SD_ApplyCapturedLook( sentry );
-	}
-
-	g_Scheduler.SetTimeout( "SD_KeepCapturedLook", 0.5f, handle, reported );
-}
-
 final class ASWeaponScrewDriverConfig : ASWeaponConfig
 {
+	float hack_timeout = 1.6f;   // seconds without a hit before the hack is aborted
+	float hack_break_range = 128.0f; // walking further than this from the sentry aborts the hack
+
 	const string& GetName() const override {
 		return "weapon_bts_screwdriver";
 	}
@@ -131,8 +75,60 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
 		g_SoundSystem.PrecacheSound( "bts_rc/weapons/sd_hit2.wav" );
 		g_SoundSystem.PrecacheSound( "buttons/button10.wav" );
 		g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
-		g_Game.PrecacheModel( SD_SENTRY_MODEL );
+		g_Game.PrecacheModel( "models/bts_rc/monsters/sentry.mdl" );
 		ASWeaponConfig::Precache();
+	}
+
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		weapon.SendWeaponAnim( WeaponScrewDriverAnim::Attack1Miss, 0, this.WeaponBody( player, weapon, character ) );
+		player.SetAnimation( PLAYER_ANIM::PLAYER_ATTACK1 );
+
+			ThrowMelee()
+			.SetPlayer( player )
+			.SetWeapon( weapon )
+			.SetSpeed( this.tertiary_distance )
+			.SetAngularVelocity( Vector( -800, 0, 0 ) )
+			.SetAnglesOffset( Vector( 90, 0, -90 ) )
+			.SetOffset( 10, 6, 20 )
+			.SetDamage( this.tertiary_damage )
+			.SetDelay( 0.3f )
+			.SetTouch( @ThrowMeleeTouchCallback( function( CBaseEntity@ other, env_throwable_melee@ throwable )
+			{
+				TraceResult tr = g_Utility.GetGlobalTrace();
+				Math.MakeVectors( throwable.self.pev.angles );
+
+				if( DotProduct( g_Engine.v_forward, -tr.vecPlaneNormal ) > 0.45f )
+				{
+					throwable.self.pev.velocity = throwable.self.pev.avelocity = g_vecZero;
+					throwable.data.Damage *= 2.0f;
+				}
+
+				return true;
+			} ) )
+			.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+			.SetModel( this.world_model )
+			.SetHitSound( "bts_rc/weapons/sd_hit1.wav" )
+			.SetHitFleshSound( "bts_rc/weapons/sd_hitbod1.wav" )
+		.Throw();
+	}
+
+	// Put the captured model and skin on a hacked sentry
+	void ApplyCapturedLook( CBaseEntity@ sentry )
+	{
+		if( sentry is null || sentry.GetClassname() != "monster_sentry" )
+			return;
+
+		if( string( sentry.pev.model ) != "models/bts_rc/monsters/sentry.mdl" )
+		{
+			// SetModel resets the collision box, so keep the old one
+			Vector mins = sentry.pev.mins;
+			Vector maxs = sentry.pev.maxs;
+			g_EntityFuncs.SetModel( sentry, "models/bts_rc/monsters/sentry.mdl" );
+			g_EntityFuncs.SetSize( sentry.pev, mins, maxs );
+		}
+
+		sentry.pev.skin = 2; // sentry.mdl skin family: HECU(0) / Black Ops(1) / Captured(2) -- RaptorSKA
 	}
 }
 
@@ -163,29 +159,18 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 		BTS_MeleeWeapon::UpdateOnRemove();
 	}
 
-	void Attack( CBasePlayer@ player, AttackType type ) override
+	void PrimaryAttack()
 	{
-		switch( type )
-		{
-			case AttackType::Tertiary:
-				return;
-			case AttackType::Secondary:
-				// Only the Scientist role knows how to hack sentries (a Scientist wearing a HEV / Hazard suit still counts)
-				if( util::GetBaseClass( player ) == Classification::Scientist )
-					HackAttack( player );
-				else
-					DenyHack( player );
-				return;
-		}
+		CBasePlayer@ player = this.owner;
 
 		TraceResult tr;
 		CBaseEntity@ hit = null;
 
-		bool miss = this.Hit(tr, type, hit);
+		bool miss = this.Hit(tr, AttackType::Primary, hit);
 
 		bool is_trained_personal = util::IsTrainedPersonal( player );
 
-		this.SetCooldown( is_trained_personal, miss, type );
+		this.SetCooldown( is_trained_personal, miss, AttackType::Primary );
 
 		switch( RandomUint(2) )
 		{
@@ -222,56 +207,6 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 		}
 	}
 
-	// ------------------------------------------------------------------
-	//  Sentry hacking
-	// ------------------------------------------------------------------
-
-	// Non-scientists: no hack and no swing. Only tell them why when they aim at a hackable sentry.
-	void DenyHack( CBasePlayer@ player )
-	{
-		TraceResult tr;
-		Math.MakeVectors( player.pev.v_angle );
-		Vector vecSrc = player.GetGunPosition();
-		Vector vecEnd = vecSrc + g_Engine.v_forward * SD_HACK_DISTANCE;
-
-		g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
-
-		if( tr.flFraction >= 1.0f )
-			g_Utility.TraceHull( vecSrc, vecEnd, dont_ignore_monsters, head_hull, player.edict(), tr );
-
-		CBaseEntity@ hit = null;
-
-		if( tr.pHit !is null )
-			@hit = g_EntityFuncs.Instance( tr.pHit );
-
-		if( !IsHackable( hit ) )
-			return;
-
-		weapons::SetCooldown( self, player, 1.0f );
-		HackHud( "ONLY SCIENTISTS CAN HACK SENTRIES", 1.5f, 255, 50, 50 );
-		this.PlaySound( "buttons/button10.wav" );
-	}
-
-	bool IsHackable( CBaseEntity@ entity )
-	{
-		if( entity is null || !entity.IsAlive() )
-			return false;
-
-		string classname = entity.GetClassname();
-
-
-		if( classname != "monster_sentry" && classname != "monster_turret" && classname != "monster_miniturret" )
-			return false;
-
-
-		bool hacked = false;
-
-		if( entity.GetUserData().get( SD_HACKED_KEY, hacked ) && hacked )
-			return false;
-
-		return true;
-	}
-
 	void HackHud( const string&in text, float hold, int r = 255, int g = 255, int b = 255 )
 	{
 		CBasePlayer@ player = this.owner;
@@ -296,29 +231,27 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
 	void UpdateHackHud()
 	{
-		int filled = ( m_iHackHits * SD_HACK_BAR_SEGMENTS ) / SD_HACK_HITS_REQUIRED;
+		int filled = int( ( m_iHackHits * 16 ) / this.config.secondary_damage );
+
 		string bar = "";
 
-		for( int i = 0; i < SD_HACK_BAR_SEGMENTS; i++ )
+		for( int i = 0; i < 16; i++ )
+		{
 			bar += ( i < filled ? "|" : "." );
+		}
 
-		int percent = ( m_iHackHits * 100 ) / SD_HACK_HITS_REQUIRED;
+		int percent = int( ( m_iHackHits * 100 ) / this.config.secondary_damage );
 
 		HackHud( "HACKING: [" + bar + "] " + percent + "%", 0.25f, RGBA_SVENCOOP_HUD.r, RGBA_SVENCOOP_HUD.g, RGBA_SVENCOOP_HUD.b );
 	}
 
-	// Stop scheduler when *this is destroyed as *this was passed by argument see: https://discord.com/channels/170051548284583937/1495865823208673441/1495865823208673441
-	~weapon_bts_screwdriver()
-	{
-		this.StopHackTimer();
-	}
-
 	void StopHackTimer()
 	{
-		if( m_pHackTimer !is null && !m_pHackTimer.HasBeenRemoved() )
-			g_Scheduler.RemoveTimer( m_pHackTimer );
-
-		@m_pHackTimer = null;
+		if( this.m_pHackTimer !is null )
+		{
+			g_Scheduler.RemoveTimer( this.m_pHackTimer );
+			@this.m_pHackTimer = null;
+		}
 	}
 
 	void ResetHackState()
@@ -329,13 +262,24 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 		m_hHackTarget = none;
 	}
 
-	// Alt attack: one swing = one hack step on the sentry in front of the player
-	void HackAttack( CBasePlayer@ player )
+	void SecondaryAttack()
 	{
+		CBasePlayer@ player = this.owner;
+
+		this.SetCooldown( util::IsTrainedPersonal( player ), AttackType::Secondary );
+
+		// Only the Scientist role knows how to hack sentries (a Scientist wearing a HEV / Hazard suit still counts)
+		if( util::GetBaseClass( player ) != Classification::Scientist )
+		{
+			HackHud( "ONLY SCIENTISTS CAN HACK SENTRIES", 1.5f, 255, 50, 50 );
+			this.PlaySound( "buttons/button10.wav" );
+			return;
+		}
+
 		TraceResult tr;
 		Math.MakeVectors( player.pev.v_angle );
 		Vector vecSrc = player.GetGunPosition();
-		Vector vecEnd = vecSrc + g_Engine.v_forward * SD_HACK_DISTANCE;
+		Vector vecEnd = vecSrc + g_Engine.v_forward * this.config.secondary_distance;
 
 		g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
 
@@ -344,33 +288,25 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
 		CBaseEntity@ hit = null;
 
-		if( tr.pHit !is null )
-			@hit = g_EntityFuncs.Instance( tr.pHit );
+		if( tr.pHit is null || ( @hit = g_EntityFuncs.Instance( tr.pHit ) ) is null || !hit.IsAlive() || hit.IRelationship(player) == R_AL )
+			return;
 
-		weapons::SetCooldown( self, player, SD_HACK_COOLDOWN );
+		bool hacked;
+		dictionary@ data = hit.GetUserData();
 
-		bool hackable = IsHackable( hit );
+		if( data.get( "sentry_hacked", hacked ) && hacked )
+			return;
+
+		string classname = hit.GetClassname();
+
+		if( classname != "monster_sentry" && classname != "monster_turret" && classname != "monster_miniturret" )
+			return;
 
 		switch( RandomUint(2) )
 		{
-			case 0: PlayAnim( ( hackable ? WeaponScrewDriverAnim::Attack1Hit : WeaponScrewDriverAnim::Attack1Miss ), PLAYER_ANIM::PLAYER_ATTACK1 ); break;
-			case 1: PlayAnim( ( hackable ? WeaponScrewDriverAnim::Attack2Hit : WeaponScrewDriverAnim::Attack2Miss ), PLAYER_ANIM::PLAYER_ATTACK1 ); break;
-			case 2: PlayAnim( ( hackable ? WeaponScrewDriverAnim::Attack3Hit : WeaponScrewDriverAnim::Attack3Miss ), PLAYER_ANIM::PLAYER_ATTACK1 ); break;
-		}
-
-		if( !hackable )
-		{
-			// Nothing to hack: just a normal swing (no damage). The running hack, if any, times out by itself.
-			if( tr.flFraction >= 1.0f )
-			{
-				this.PlaySound( "bts_rc/weapons/sd_miss1.wav" );
-			}
-			else
-			{
-				weapons::TraceEffects( tr );
-				this.PlaySound( RandomUint(1) == 0 ? "bts_rc/weapons/sd_hit2.wav" : "bts_rc/weapons/sd_hit1.wav" );
-			}
-			return;
+			case 0: PlayAnim( WeaponScrewDriverAnim::Attack1Hit, PLAYER_ANIM::PLAYER_ATTACK1 ); break;
+			case 1: PlayAnim( WeaponScrewDriverAnim::Attack2Hit, PLAYER_ANIM::PLAYER_ATTACK1 ); break;
+			case 2: PlayAnim( WeaponScrewDriverAnim::Attack3Hit, PLAYER_ANIM::PLAYER_ATTACK1 ); break;
 		}
 
 		// Switched to another sentry: abort the previous one (it wakes up)
@@ -389,14 +325,17 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 		// Own channel (CHAN_ITEM): sounds of one entity on the same channel cut each other off, so the clang never played over the blip
 		this.PlaySound( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM ); // plays clang metallic sound when hacking
 
-		if( m_iHackHits >= SD_HACK_HITS_REQUIRED )
+		if( m_iHackHits >= this.config.secondary_damage )
 		{
 			CompleteHack();
 			return;
 		}
 
-		if( m_pHackTimer is null )
-			@m_pHackTimer = g_Scheduler.SetInterval( @this, "HackThink", 0.1f, g_Scheduler.REPEAT_INFINITE_TIMES );
+		if( this.m_pHackTimer is null )
+		{
+			@this.m_pHackTimer = g_Scheduler.SetInterval( @this, "HackThink", 0.1f, g_Scheduler.REPEAT_INFINITE_TIMES );
+			this.StartSchedule( this.m_pHackTimer );
+		}
 
 		UpdateHackHud();
 	}
@@ -413,8 +352,8 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 			return;
 		}
 
-		if( g_Engine.time - m_flHackLastHit > SD_HACK_TIMEOUT
-		|| ( sentry.pev.origin - player.pev.origin ).Length() > SD_HACK_BREAK_RANGE )
+		if( g_Engine.time - m_flHackLastHit > gpWeaponScrewDriverConfig.hack_timeout
+		|| ( sentry.pev.origin - player.pev.origin ).Length() > gpWeaponScrewDriverConfig.hack_break_range )
 		{
 			CancelHack( false );
 			return;
@@ -455,15 +394,14 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 			return;
 
 		// Flag read by lasers.as to switch the beam to green
-		sentry.GetUserData()[ SD_HACKED_KEY ] = true;
+		sentry.GetUserData()[ "sentry_hacked" ] = true;
 
 		sentry.SetClassification( CLASS_PLAYER_ALLY );
 
 		// Switch to the "Captured" skin (the model stores its variants as skins, not bodygroups). Sentry only.
-		if( SD_HasCapturedLook( sentry ) )
+		if( sentry.GetClassname() == "monster_sentry" )
 		{
-			SD_ApplyCapturedLook( sentry );
-			g_Scheduler.SetTimeout( "SD_KeepCapturedLook", 0.5f, EHandle( sentry ), false );
+			gpWeaponScrewDriverConfig.ApplyCapturedLook( sentry );
 		}
 
 		// CHAN_BODY: not the same channel as the hit clang (CHAN_ITEM) or the success beep (CHAN_WEAPON), or they'd cut each other off

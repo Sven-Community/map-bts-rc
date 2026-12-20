@@ -2973,7 +2973,10 @@
 		"secondary_miss_trained_cooldown": 0.7,
 		"secondary_trained_cooldown": 0.64,
 		"slot": 0,
-		"weight": 10
+		"weight": 10,
+		"tertiary_damage": 18,
+		"tertiary_cooldown": 1.0,
+		"tertiary_distance": 1200
 	},
 	"weapon_bts_m16": {
 		"automatic_accuracy_multiplier": 2.5,
@@ -3484,11 +3487,17 @@
 			"stand": -1.0,
 			"stand_trained": -0.75
 		},
+		"secondary_cooldown": 0.5,
+		"secondary_distance": 72,
+		"secondary_damage": 8,
 		"primary_miss_cooldown": 0.6,
 		"primary_miss_trained_cooldown": 0.5,
 		"primary_trained_cooldown": 0.25,
 		"slot": 0,
-		"weight": 10
+		"weight": 10,
+		"tertiary_damage": 15,
+		"tertiary_cooldown": 1.0,
+		"tertiary_distance": 1200
 	},
 	"weapon_bts_shotgun": {
 		"deploy_time": 1.0,
@@ -3627,10 +3636,16 @@
 			"stand": -1.0,
 			"stand_trained": -0.75
 		},
+		"secondary_cooldown": 0.6,
+		"secondary_distance": 72,
 		"primary_miss_cooldown": 0.4,
+		"secondary_damage": 0.25,
 		"primary_miss_trained_cooldown": 0.3,
 		"primary_trained_cooldown": 0.2,
-		"slot": 0
+		"slot": 0,
+		"tertiary_damage": 16,
+		"tertiary_cooldown": 1.0,
+		"tertiary_distance": 1200
 	},
 	"weapon_bts_sw637": {
 		"deploy_time": 1.0,
@@ -3780,7 +3795,9 @@
 		"secondary_miss_trained_cooldown": 1.0,
 		"secondary_trained_cooldown": 0.5,
 		"slot": 0,
-		"tertiary_damage": 17
+		"tertiary_damage": 17,
+		"tertiary_cooldown": 1.0,
+		"tertiary_distance": 1200
 	},
 	"weapon_medkit": {
 		"deploy_time": 0.6,
@@ -3790,7 +3807,11 @@
 		"primary_maxammo": 120,
 		"secondary_cooldown": 2.0,
 		"slot": 4,
-		"tertiary_cooldown": 2.0
+		"tertiary_cooldown": 2.0,
+		"health_ammount": 10,
+		"health_gain": 10,
+		"health_cost": 30,
+		"revive_max_difficulty": 2
 	},
 	"weapons": {
 		"blood_splash": true,

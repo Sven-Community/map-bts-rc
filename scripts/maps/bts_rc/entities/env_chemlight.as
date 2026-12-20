@@ -18,9 +18,6 @@
 
 // requested by RaptorSKA -- AraseFiq._
 
-// -TODO Remove if unused.
-array<EHandle> gpLivingChemlights(0);
-
 final class ASChemlight : ScriptBaseAnimating
 {
 	private EHandle m_hOwner;
@@ -97,7 +94,6 @@ final class ASChemlight : ScriptBaseAnimating
 		g_EntityFuncs.SetModel( self, "models/bts_rc/weapons/w_chemlight.mdl" );
 		g_EntityFuncs.SetSize( pev, g_vecZero, g_vecZero );
 		self.pev.friction = 0.6f;
-		gpLivingChemlights.insertLast( EHandle( self ) );
 		this.SetOwner( self.pev.owner );
 
 		CBasePlayer@ owner = cast<CBasePlayer@>( this.Owner );
@@ -290,43 +286,6 @@ final class ASChemlight : ScriptBaseAnimating
 			this.HitFloor();
 	}
 }
-
-#if FALSE
-namespace util
-{
-	float __ChemlightsCurrentFrame__;
-	array<ASChemlight@> __ChemlightsCurrentArray__;
-
-	// Get an array of living env_chemlight entities
-	// Handle to util::__ChemlightsCurrentArray__ never return null.
-	array<ASChemlight@>@ GetLivingChemlights()
-	{
-		if( __ChemlightsCurrentFrame__ == g_Engine.time )
-			return @__ChemlightsCurrentArray__;
-
-		__ChemlightsCurrentFrame__ = g_Engine.time;
-		__ChemlightsCurrentArray__.resize(0);
-
-		uint length = gpLivingChemlights.length();
-
-		for( uint ui = 0; ui < length; ui++ )
-		{
-			EHandle handle = gpLivingChemlights[ui];
-
-			if( !handle.IsValid() || handle.GetEntity() is null )
-			{
-				gpLivingChemlights.removeAt(ui);
-				ui--; length--;
-				continue;
-			}
-
-			__ChemlightsCurrentArray__.insertLast( cast<ASChemlight@>( CastToScriptClass( handle.GetEntity() ) ) );
-		}
-
-		return @__ChemlightsCurrentArray__;
-	}
-}
-#endif
 
 bool ASMChemlightConfigSchema = g_MapConfig.RegisterSchemaDefinition( "ASMChemlightConfigSchema",
 """{

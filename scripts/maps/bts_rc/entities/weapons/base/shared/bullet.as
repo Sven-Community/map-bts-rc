@@ -507,7 +507,6 @@ final class ASBullet
 
 		weapons::TraceEffects(tr);
 
-		// -TODO Move these to build-pattern option when silencer weapons are made
 		CSoundEnt@ sound = GetSoundEntInstance();
 		sound.InsertSound( bits_SOUND_PLAYER, gunPosition, 2048, 0.3, this.m_Player );
 		// Bullet impact

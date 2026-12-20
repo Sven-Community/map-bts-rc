@@ -448,12 +448,6 @@ final class ASDynamicEquipentConfig : IConfigurable
 		if( pickupItem !is null && pickupItem.m_dropType != DropTypes::DROP_DEFAULT )
 			return true;
 
-#if SVENCOOP_527
-		// -TODO Remove macro after 5.27 if kerncore made its commit.
-		if( pickupAmmo !is null && pickupAmmo.m_dropType != DropTypes::DROP_DEFAULT )
-			return true;
-#endif
-
 		const ASDynamicEquipmentData@ data = this.Find( pickup.GetClassname() );
 
 		if( data is null )
