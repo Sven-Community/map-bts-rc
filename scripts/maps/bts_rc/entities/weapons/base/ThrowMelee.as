@@ -34,6 +34,9 @@ final class env_throwable_melee : ScriptBaseAnimating
 	{
 		CBasePlayer@ player = this.data.Player.toPlayer;
 		CBasePlayerWeapon@ weapon = this.data.Weapon.toPlayerWeapon;
+
+		player.SetAnimation( PLAYER_ANIM::PLAYER_ATTACK1 );
+
 		this.m_WeaponClassname = weapon.GetClassname();
 		g_EntityFuncs.SetModel( self, string( this.data.Model ) );
 		g_EntityFuncs.SetSize( self.pev, this.data.Mins, this.data.Maxs );
@@ -50,7 +53,8 @@ final class env_throwable_melee : ScriptBaseAnimating
 		self.pev.angles[0] += player.pev.v_angle.x;
 		self.pev.angles[1] += player.pev.v_angle.y;
 		self.pev.velocity = g_Engine.v_forward * this.data.Speed + player.pev.velocity;
-		self.pev.avelocity = this.data.AngularVelocity;
+		Math.MakeVectors( Vector( 0, player.pev.v_angle.y, 0 ) );
+		self.pev.avelocity = g_Engine.v_right * this.data.AngularVelocity.x;
 		self.pev.movetype = MOVETYPE::MOVETYPE_BOUNCE;
 		self.pev.solid = this.data.Solid;
 		// I though the engine was in charge of this but seems not. Reimplemented a weird one at the think function.
@@ -359,10 +363,21 @@ final class ThrowMelee
 
 		dictionary@ data = weapon.GetUserData();
 
-		Handle::ScriptEntity@ thrown;
-
 		if( data.get( "thrown_weapon", @this.Thrown ) && this.Thrown.Valid )
 			return this.Thrown;
+
+		Math.MakeVectors( player.pev.v_angle + player.pev.punchangle );
+
+		const Vector origin = player.GetGunPosition()
+			+ g_Engine.v_forward * this.Offset.x
+			+ g_Engine.v_up * this.Offset.y
+			+ g_Engine.v_right * this.Offset.z;
+
+		TraceResult tr;
+		g_Utility.TraceHull( origin, origin, dont_ignore_monsters, head_hull, player.edict(), tr );
+
+		if( tr.fStartSolid != 0 || tr.fAllSolid != 0 || tr.fInOpen == 0 )
+			return null;
 
 		@this.Thrown = Handle::ScriptEntity( g_EntityFuncs.Create( "env_throwable_melee", g_vecZero, g_vecZero, true, player.edict() ) );
 

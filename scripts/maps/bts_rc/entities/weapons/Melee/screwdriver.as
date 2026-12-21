@@ -81,36 +81,36 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
 
 	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
 	{
-		weapon.SendWeaponAnim( WeaponScrewDriverAnim::Attack1Miss, 0, this.WeaponBody( player, weapon, character ) );
-		player.SetAnimation( PLAYER_ANIM::PLAYER_ATTACK1 );
+		if( ThrowMelee()
+		.SetPlayer( player )
+		.SetWeapon( weapon )
+		.SetSpeed( this.tertiary_distance )
+		.SetAngularVelocity( Vector( -800, 0, 0 ) )
+		.SetAnglesOffset( Vector( 0, 0, -90 ) )
+		.SetOffset( 10, 6, 20 )
+		.SetDamage( this.tertiary_damage )
+		.SetDelay( 0.3f )
+		.SetTouch( @ThrowMeleeTouchCallback( function( CBaseEntity@ other, env_throwable_melee@ throwable )
+		{
+			TraceResult tr = g_Utility.GetGlobalTrace();
+			Math.MakeVectors( throwable.self.pev.angles );
 
-		ThrowMelee()
-			.SetPlayer( player )
-			.SetWeapon( weapon )
-			.SetSpeed( this.tertiary_distance )
-			.SetAngularVelocity( Vector( -800, 0, 0 ) )
-			.SetAnglesOffset( Vector( 0, 0, -90 ) )
-			.SetOffset( 10, 6, 20 )
-			.SetDamage( this.tertiary_damage )
-			.SetDelay( 0.3f )
-			.SetTouch( @ThrowMeleeTouchCallback( function( CBaseEntity@ other, env_throwable_melee@ throwable )
+			if( DotProduct( g_Engine.v_forward, -tr.vecPlaneNormal ) > 0.65f )
 			{
-				TraceResult tr = g_Utility.GetGlobalTrace();
-				Math.MakeVectors( throwable.self.pev.angles );
+				throwable.self.pev.velocity = throwable.self.pev.avelocity = g_vecZero;
+				throwable.data.Damage *= 3.0f;
+			}
 
-				if( DotProduct( g_Engine.v_forward, -tr.vecPlaneNormal ) > 0.65f )
-				{
-					throwable.self.pev.velocity = throwable.self.pev.avelocity = g_vecZero;
-					throwable.data.Damage *= 3.0f;
-				}
-
-				return true;
-			} ) )
-			.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
-			.SetModel( this.world_model )
-			.SetHitSound( "bts_rc/weapons/sd_hit1.wav" )
-			.SetHitFleshSound( "bts_rc/weapons/sd_hitbod1.wav" )
-		.Throw();
+			return true;
+		} ) )
+		.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+		.SetModel( this.world_model )
+		.SetHitSound( "bts_rc/weapons/sd_hit1.wav" )
+		.SetHitFleshSound( "bts_rc/weapons/sd_hitbod1.wav" )
+		.Throw() !is null )
+		{
+			weapon.SendWeaponAnim( WeaponScrewDriverAnim::Attack1Miss, 0, this.WeaponBody( player, weapon, character ) );
+		}
 	}
 
 	// Put the captured model and skin on a hacked sentry

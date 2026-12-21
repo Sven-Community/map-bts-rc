@@ -64,24 +64,24 @@ final class ASWeaponSpannerConfig : ASWeaponConfig
 
 	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
 	{
-		weapon.SendWeaponAnim( WeaponSpannerAnim::Attack1, 0, this.WeaponBody( player, weapon, character ) );
-		player.SetAnimation( PLAYER_ANIM::PLAYER_ATTACK1 );
-
-		ThrowMelee()
-			.SetPlayer( player )
-			.SetWeapon( weapon )
-			.SetSpeed( this.tertiary_distance )
-			.SetAngularVelocity( Vector( -800, 0, 0 ) )
-			.SetAnglesOffset( Vector( 90, 0, -90 ) )
-			.SetOffset( 10, 6, 20 )
-			.SetDamage( this.tertiary_damage )
-			.SetDelay( 0.3f )
-			.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
-			.SetDecal( DECAL_BIGSHOT5 )
-			.SetModel( this.world_model )
-			.SetHitSound( "weapons/cbar_hit1.wav" )
-			.SetHitFleshSound( "weapons/cbar_hitbod1.wav" )
-		.Throw();
+		if( ThrowMelee()
+		.SetPlayer( player )
+		.SetWeapon( weapon )
+		.SetSpeed( this.tertiary_distance )
+		.SetAngularVelocity( Vector( -800, 0, 0 ) )
+		.SetAnglesOffset( Vector( 90, 0, -90 ) )
+		.SetOffset( 10, 6, 20 )
+		.SetDamage( this.tertiary_damage )
+		.SetDelay( 0.3f )
+		.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+		.SetDecal( DECAL_BIGSHOT5 )
+		.SetModel( this.world_model )
+		.SetHitSound( "weapons/cbar_hit1.wav" )
+		.SetHitFleshSound( "weapons/cbar_hitbod1.wav" )
+		.Throw() !is null )
+		{
+			weapon.SendWeaponAnim( WeaponSpannerAnim::Attack1, 0, this.WeaponBody( player, weapon, character ) );
+		}
 	}
 }
 
