@@ -88,12 +88,12 @@ final class ASWeaponKnifeConfig : ASWeaponConfig
 		weapon.SendWeaponAnim( WeaponKnifeAnim::Attack2Miss, 0, this.WeaponBody( player, weapon, character ) );
 		player.SetAnimation( PLAYER_ANIM::PLAYER_ATTACK1 );
 
-			ThrowMelee()
+		ThrowMelee()
 			.SetPlayer( player )
 			.SetWeapon( weapon )
 			.SetSpeed( this.tertiary_distance )
 			.SetAngularVelocity( Vector( -800, 0, 0 ) )
-			.SetAnglesOffset( Vector( 90, 0, -90 ) )
+			.SetAnglesOffset( Vector( 0, 0, -90 ) )
 			.SetOffset( 10, 6, 20 )
 			.SetDamage( this.tertiary_damage )
 			.SetDelay( 0.3f )

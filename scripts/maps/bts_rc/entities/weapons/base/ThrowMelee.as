@@ -45,7 +45,10 @@ final class env_throwable_melee : ScriptBaseAnimating
 			+ g_Engine.v_right * this.data.Offset.z;
 
 		g_EntityFuncs.SetOrigin( self, origin );
-		self.pev.angles = Vector( this.data.AnglesOffset.x, player.pev.angles.y + this.data.AnglesOffset.y, this.data.AnglesOffset.z );
+		self.pev.angles = this.data.AnglesOffset;
+		// Orient with the thrower so the spin axis matches rotation
+		self.pev.angles[0] += player.pev.v_angle.x;
+		self.pev.angles[1] += player.pev.v_angle.y;
 		self.pev.velocity = g_Engine.v_forward * this.data.Speed + player.pev.velocity;
 		self.pev.avelocity = this.data.AngularVelocity;
 		self.pev.movetype = MOVETYPE::MOVETYPE_BOUNCE;
