@@ -110,6 +110,11 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
 		}
 	}
 
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		this.WeaponTertiaryAttack( player, weapon, character );
+	}
+
 	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
 	{
 		if( gpAlliedMachinery !is null && gpAlliedMachinery.CheckTarget( player, weapon ) )
