@@ -55,6 +55,7 @@ final class ASBullet
 	private TE_BOUNCE m_ShellType;
 	private int m_WeaponVolume;
 	private string m_SoundName;
+	private SOUND_CHANNEL m_SoundChannel;
 	private float m_Volume;
 	private int m_Pitch;
 	private float m_Attenuation;
@@ -223,13 +224,15 @@ final class ASBullet
 		float volume = 1.0,
 		int pitch = PITCH_NORM,
 		int weaponVolume = NORMAL_GUN_VOLUME,
-		float attenuation = ATTN_NORM
+		float attenuation = ATTN_NORM,
+		SOUND_CHANNEL soundChannel = SOUND_CHANNEL::CHAN_WEAPON
 	)
 	{
 		this.m_Pitch = pitch;
 		this.m_Attenuation = attenuation;
 		Volume( volume, weaponVolume );
 		this.m_SoundName = soundName;
+	 	this.m_SoundChannel = soundChannel;
 		return this;
 	}
 
@@ -521,7 +524,7 @@ final class ASBullet
 			this.m_WeaponEntity.pev.effects |= EF_MUZZLEFLASH;
 		}
 
-		g_SoundSystem.EmitSoundDyn( this.m_Player.edict(), SOUND_CHANNEL::CHAN_WEAPON, this.m_SoundName, this.m_Volume, this.m_Attenuation, 0, this.m_Pitch );
+		g_SoundSystem.EmitSoundDyn( this.m_Player.edict(), this.m_SoundChannel, this.m_SoundName, this.m_Volume, this.m_Attenuation, 0, this.m_Pitch );
 
 		this.m_WeaponEntity.SendWeaponAnim( this.m_WeaponAnim, 0, this.m_Weapon.body );
 
