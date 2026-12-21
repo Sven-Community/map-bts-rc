@@ -79,7 +79,7 @@ final class env_throwable_melee : ScriptBaseAnimating
 		{
 			if( self.pev.velocity.Length() <= 64 )
 			{
-				self.pev.velocity = self.pev.avelocity = self.pev.angles = g_vecZero;
+				self.pev.velocity = self.pev.avelocity = g_vecZero;
 				self.pev.movetype = MOVETYPE_TOSS;
 				self.pev.solid = SOLID_TRIGGER;
 				this.m_CanPickup = true;
@@ -89,6 +89,13 @@ final class env_throwable_melee : ScriptBaseAnimating
 
 			self.pev.dmgtime = g_Engine.time + 120.0f; // 2 minutes alive or so.
 			return;
+		}
+
+		// Already on floor?
+		if( self.pev.solid == SOLID_TRIGGER && ( self.pev.flags & FL_ONGROUND ) != 0  )
+		{
+			self.pev.angles[0] = Math.max( 0, self.pev.angles[0] * 0.5f );
+			self.pev.angles[2] = Math.max( 0, self.pev.angles[2] * 0.5f );
 		}
 
 		// Dead yet?
