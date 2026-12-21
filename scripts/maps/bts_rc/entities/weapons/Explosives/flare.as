@@ -219,7 +219,7 @@ class weapon_bts_flare : BTS_ThrowableWeapon
 			{
 				if( this.ThrowStart( type, 0.83 ) )
 				{
-					PlayAnim( WeaponFlareAnim::PullHold );
+					PlayAnim( WeaponFlareAnim::PullPin );
 				}
 				break;
 			}
