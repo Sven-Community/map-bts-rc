@@ -7,7 +7,7 @@ This file contains the list of to-do in the project.
 <!-- Python will insert the completion bar by finding the next comments.-->
 ## Completion Progress
 <!--CompletionBar-start-->
-> ![](https://geps.dev/progress/87.24832214765101?barColor=40da0b)
+> ![](https://geps.dev/progress/93.79310344827586?barColor=25da0b)
 <!--CompletionBar-end-->
 
 ---
@@ -28,27 +28,27 @@ This file contains the list of to-do in the project.
 
 # Pending
 - [ ] Share the grenade-launching behavior between MP5, M16, and grenade-launcher variants without duplicating weapon logic.
-- [x] Expose a reusable item-pickup helper for weapon pickups such as flare ammo, including pickup messages, sounds, and removal behavior.
 - [ ] Merge duplicated weapons such as both SAW, some M16/MP5 etc that are very similar except for specific things (Inheritance).
 - [ ] Move all remaining hardcoded variables from weapons to json (some doesnt use the config Kickback method, trained/regular cooldowm etc)
 - [ ] Remove trace effects from m16 and the likes if ASBullet already covers them.
 - [ ] Use weapons::SetCooldown where single cooldown variables are updated with hardcoded numbers so the three attack type cooldows are set.
 - [ ] have release workflows/python to zip scripts with mega assets.
-- [x] Replace the crowbar's custom thrown-damage hook with a IThrowable interface where appropriate, and identify any other melee weapons that should be throwable.
-- [x] remove the additional hooks in medkit/crowbar and use config class
 - [ ] Remove custom weapon hand grenades, override vanilla grenades.
-- [x] Use item display name instead of item name for item_tracker collection chat message.
-- [x] Fade the flashlight spot when its trace has no valid surface to illuminate.
-    > `entities/weapons/config/ASWeaponLightConfig.as`
 - [ ] Make bullet sound insertion configurable by weapon pattern so silenced weapons do not emit the regular player/combat sounds.
     > `entities/weapons/base/shared/bullet.as`
-- [x] Move the default weapon flags into the weapons configuration context instead of keeping them as a global default.
-    > `entities/weapons/base/BTS_Weapon.as`
 ---
 
 # Completed
 <!-- Python will move the completed goals from above to here.--->
 <!--CompletedGoals-start-->
+- [x] Expose a reusable item-pickup helper for weapon pickups such as flare ammo, including pickup messages, sounds, and removal behavior.
+- [x] Replace the crowbar's custom thrown-damage hook with a IThrowable interface where appropriate, and identify any other melee weapons that should be throwable.
+- [x] remove the additional hooks in medkit/crowbar and use config class
+- [x] Use item display name instead of item name for item_tracker collection chat message.
+- [x] Fade the flashlight spot when its trace has no valid surface to illuminate.
+    > `entities/weapons/config/ASWeaponLightConfig.as`
+- [x] Move the default weapon flags into the weapons configuration context instead of keeping them as a global default.
+    > `entities/weapons/base/BTS_Weapon.as`
 - [x] In test chamber use trigger_auto to enable nomedkit cvar and fix hud
 - [x] if python tests local run and fails instead of enter to exit do enter to retry, maybe don't clean up last DS messages if the build fails
 - [x] Make monsters face the sentry location before entering the sentry-spawn animation.

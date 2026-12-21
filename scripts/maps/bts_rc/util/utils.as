@@ -23,6 +23,7 @@
 #include "../../../mikk155/Entity/Handle/Player"
 #include "../../../mikk155/Entity/Handle/PlayerWeapon"
 #include "../../../mikk155/Entity/Handle/ScriptEntity"
+#include "../../../mikk155/Entity/IsPlayerAlly"
 #include "../../../mikk155/Entity/Precache"
 #include "../../../mikk155/fmt/ColorMap"
 #include "../../../mikk155/Logger/v2"

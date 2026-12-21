@@ -2,11 +2,29 @@
 	"$schema": "../../../docs/schema.json",
 	"aiming_lasers": {
 		"active": true,
-		"alpha": 80,
-		"blue": 0,
-		"green": 0,
-		"interval": 0.1,
-		"red": 255
+		"color": [
+			255,
+			0,
+			0,
+			80
+		],
+		"color_ally": [
+			0,
+			255,
+			0,
+			80
+		],
+		"interval": 0.1
+	},
+	"allied_machines": {
+		"active": true,
+		"attack_points": 0.1,
+		"hits_to_hack": [
+			2,
+			8
+		],
+		"repair_health": 5,
+		"repair_points": 0.1
 	},
 	"blackops_flashbang": {
 		"active": true,
@@ -2973,10 +2991,10 @@
 		"secondary_miss_trained_cooldown": 0.7,
 		"secondary_trained_cooldown": 0.64,
 		"slot": 0,
-		"weight": 10,
-		"tertiary_damage": 18,
 		"tertiary_cooldown": 1.0,
-		"tertiary_distance": 1200
+		"tertiary_damage": 18,
+		"tertiary_distance": 1200,
+		"weight": 10
 	},
 	"weapon_bts_m16": {
 		"automatic_accuracy_multiplier": 2.5,
@@ -3487,17 +3505,14 @@
 			"stand": -1.0,
 			"stand_trained": -0.75
 		},
-		"secondary_cooldown": 0.5,
-		"secondary_distance": 72,
-		"secondary_damage": 8,
 		"primary_miss_cooldown": 0.6,
 		"primary_miss_trained_cooldown": 0.5,
 		"primary_trained_cooldown": 0.25,
 		"slot": 0,
-		"weight": 10,
-		"tertiary_damage": 15,
 		"tertiary_cooldown": 1.0,
-		"tertiary_distance": 1200
+		"tertiary_damage": 15,
+		"tertiary_distance": 1200,
+		"weight": 10
 	},
 	"weapon_bts_shotgun": {
 		"deploy_time": 1.0,
@@ -3636,15 +3651,12 @@
 			"stand": -1.0,
 			"stand_trained": -0.75
 		},
-		"secondary_cooldown": 0.6,
-		"secondary_distance": 72,
 		"primary_miss_cooldown": 0.4,
-		"secondary_damage": 0.25,
 		"primary_miss_trained_cooldown": 0.3,
 		"primary_trained_cooldown": 0.2,
 		"slot": 0,
-		"tertiary_damage": 16,
 		"tertiary_cooldown": 1.0,
+		"tertiary_damage": 16,
 		"tertiary_distance": 1200
 	},
 	"weapon_bts_sw637": {
@@ -3795,23 +3807,23 @@
 		"secondary_miss_trained_cooldown": 1.0,
 		"secondary_trained_cooldown": 0.5,
 		"slot": 0,
-		"tertiary_damage": 17,
 		"tertiary_cooldown": 1.0,
+		"tertiary_damage": 17,
 		"tertiary_distance": 1200
 	},
 	"weapon_medkit": {
 		"deploy_time": 0.6,
+		"health_ammount": 10,
+		"health_cost": 30,
+		"health_gain": 10,
 		"name": "Medical Defibrilator",
 		"position": 7,
 		"primary_cooldown": 2.0,
 		"primary_maxammo": 120,
+		"revive_max_difficulty": 2,
 		"secondary_cooldown": 2.0,
 		"slot": 4,
-		"tertiary_cooldown": 2.0,
-		"health_ammount": 10,
-		"health_gain": 10,
-		"health_cost": 30,
-		"revive_max_difficulty": 2
+		"tertiary_cooldown": 2.0
 	},
 	"weapons": {
 		"blood_splash": true,

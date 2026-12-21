@@ -1,3 +1,8 @@
+# 21/12/2026
+- Gave weapon spanner, screwdriver and pipewrench the hability to hack and repair turrets.
+- All players can repair turrets in Relaxed or lower. Scientist can repair in Punished or lower. Maintenance can always repair.
+- Maintenance can hack turrets in Relaxed or lower. Scientist can always hack.
+
 # 19/12/2026
 - Added tertiary throw attack to melee weapons: `weapon_crowbar`, `weapon_bts_screwdriver`, `weapon_bts_knife`, and `weapon_bts_spanner`.
 

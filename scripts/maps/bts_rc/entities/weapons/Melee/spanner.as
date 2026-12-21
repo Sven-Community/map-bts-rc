@@ -83,6 +83,19 @@ final class ASWeaponSpannerConfig : ASWeaponConfig
 			weapon.SendWeaponAnim( WeaponSpannerAnim::Attack1, 0, this.WeaponBody( player, weapon, character ) );
 		}
 	}
+
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		if( gpAlliedMachinery !is null && gpAlliedMachinery.CheckTarget( player, weapon ) )
+		{
+			weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary ) );
+			weapon.SendWeaponAnim( WeaponSpannerAnim::Attack1, 0, this.WeaponBody( player, weapon, character ) );
+		}
+		else
+		{
+			ASWeaponConfig::WeaponPrimaryAttack( player, weapon, character );
+		}
+	}
 }
 
 ASWeaponSpannerConfig gpWeaponSpannerConfig;
@@ -196,108 +209,6 @@ class weapon_bts_spanner : BTS_MeleeWeapon // disable-line W120
 					}
 				}
 			}
-		}
-	}
-
-	void RepairHud( const string&in text, float hold, int r = 255, int g = 255, int b = 255 )
-	{
-		CBasePlayer@ player = this.owner;
-
-		if( player is null )
-			return;
-
-		HUDTextParams params;
-			params.x = -1;
-			params.y = 0.8;
-			params.effect = 0;
-			params.r1 = r;
-			params.g1 = g;
-			params.b1 = b;
-			params.a1 = 255;
-			params.fadeinTime = 0;
-			params.fadeoutTime = 0;
-			params.holdTime = hold;
-			params.channel = 3;
-		g_PlayerFuncs.HudMessage( player, params, text );
-	}
-
-	// Alt attack: restore health on a friendly turret/sentry. Maintenance role only.
-	void SecondaryAttack()
-	{
-		CBasePlayer@ player = this.owner;
-
-		this.SetCooldown( util::IsTrainedPersonal( player ), AttackType::Secondary );
-
-		if( util::GetBaseClass( player ) != Classification::Maintenance )
-		{
-			RepairHud( "ONLY MAINTENANCE CAN REPAIR TURRETS", 1.5f, 255, 50, 50 );
-			this.PlaySound( "buttons/button10.wav" );
-			return;
-		}
-
-		TraceResult tr;
-		Math.MakeVectors( player.pev.v_angle );
-		Vector vecSrc = player.GetGunPosition();
-		Vector vecEnd = vecSrc + g_Engine.v_forward * this.config.secondary_distance;
-
-		g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );
-
-		if( tr.flFraction >= 1.0f )
-			g_Utility.TraceHull( vecSrc, vecEnd, dont_ignore_monsters, head_hull, player.edict(), tr );
-
-		CBaseEntity@ hit = null;
-
-		if( tr.pHit is null || ( @hit = g_EntityFuncs.Instance( tr.pHit ) ) is null )
-			return;
-
-		string classname = hit.GetClassname();
-
-		// Not aiming at a turret: nothing happens
-		if( classname != "monster_sentry" && classname != "monster_turret" && classname != "monster_miniturret" )
-			return;
-
-		// Don't patch up a turret that is shooting at us
-		if( hit.IRelationship( player ) != R_AL )
-		{
-			RepairHud( "TARGET IS NOT ALLIED - CANNOT REPAIR", 1.0f, 255, 50, 50 );
-			this.PlaySound( "buttons/button10.wav" );
-			return;
-		}
-
-		float maxHealth = hit.pev.max_health;
-
-		if( maxHealth <= 0.0f || hit.pev.health >= maxHealth )
-		{
-			RepairHud( "TURRET FULLY REPAIRED", 1.0f, 0, 255, 0 );
-			this.PlaySound( "buttons/button10.wav" );
-			return;
-		}
-
-		hit.pev.health = Math.min( maxHealth, hit.pev.health + Math.max( 1.0f, maxHealth * this.config.secondary_damage ) );
-
-		PlayAnim( WeaponSpannerAnim::Use, PLAYER_ANIM::PLAYER_ATTACK1 );
-
-		weapons::TraceEffects( tr );
-
-		this.PlaySound( ( RandomUint(1) == 0 ? "weapons/cbar_hit1.wav" : "weapons/cbar_hit2.wav" ) );
-
-		int filled = int( ( hit.pev.health / maxHealth ) * 16 );
-		string bar = "";
-
-		for( int i = 0; i < 16; i++ )
-		{
-			bar += ( i < filled ? "|" : "." );
-		}
-
-		int percent = int( ( hit.pev.health / maxHealth ) * 100.0f );
-
-		if( hit.pev.health >= maxHealth )
-		{
-			RepairHud( "REPAIR COMPLETE [" + bar + "] 100%", 1.2f, 0, 255, 0 );
-		}
-		else
-		{
-			RepairHud( "REPAIRING: [" + bar + "] " + percent + "%", 0.5f, RGBA_SVENCOOP_HUD.r, RGBA_SVENCOOP_HUD.g, RGBA_SVENCOOP_HUD.b );
 		}
 	}
 }

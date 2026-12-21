@@ -149,16 +149,16 @@ final class env_throwable_melee : ScriptBaseAnimating
 			return;
 		}
 
-        if( ( self.pev.flags & FL_ONGROUND ) != 0 )
-        {
-            self.pev.velocity = self.pev.velocity * 0.5f;
-            self.pev.avelocity = self.pev.avelocity * 0.4f;
-        }
-        else
-        {
-            self.pev.velocity = self.pev.velocity * 0.75f;
-            self.pev.avelocity = self.pev.avelocity * 0.65f;
-        }
+		if( ( self.pev.flags & FL_ONGROUND ) != 0 )
+		{
+			self.pev.velocity = self.pev.velocity * 0.5f;
+			self.pev.avelocity = self.pev.avelocity * 0.4f;
+		}
+		else
+		{
+			self.pev.velocity = self.pev.velocity * 0.75f;
+			self.pev.avelocity = self.pev.avelocity * 0.65f;
+		}
 
 		if( self.pev.velocity.Length() <= 64 )
 			return;

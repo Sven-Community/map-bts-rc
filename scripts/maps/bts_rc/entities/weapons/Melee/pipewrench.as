@@ -82,6 +82,38 @@ final class ASWeaponPipeWrenchConfig : ASWeaponConfig
 
 		ASWeaponConfig::Precache();
 	}
+
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		if( gpAlliedMachinery !is null && gpAlliedMachinery.CheckTarget( player, weapon ) )
+		{
+			weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary ) );
+
+			switch( RandomUint( 2, weapon ) )
+			{
+				case 0: weapon.SendWeaponAnim( WeaponPipeWrenchAnim::Attack1Hit, 0, this.WeaponBody( player, weapon, character ) ); break;
+				case 1: weapon.SendWeaponAnim( WeaponPipeWrenchAnim::Attack2Hit, 0, this.WeaponBody( player, weapon, character ) ); break;
+				case 2: weapon.SendWeaponAnim( WeaponPipeWrenchAnim::Attack3Hit, 0, this.WeaponBody( player, weapon, character ) ); break;
+			}
+		}
+		else
+		{
+			ASWeaponConfig::WeaponPrimaryAttack( player, weapon, character );
+		}
+	}
+
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	{
+		if( gpAlliedMachinery !is null && gpAlliedMachinery.CheckTarget( player, weapon ) )
+		{
+			weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary ) );
+			weapon.SendWeaponAnim( WeaponPipeWrenchAnim::AttackBigHit, 0, this.WeaponBody( player, weapon, character ) );
+		}
+		else
+		{
+			ASWeaponConfig::WeaponSecondaryAttack( player, weapon, character );
+		}
+	}
 }
 
 ASWeaponPipeWrenchConfig gpWeaponPipeWrenchConfig;

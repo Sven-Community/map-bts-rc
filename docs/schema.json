@@ -11725,33 +11725,62 @@
 					"minimum": 0.0,
 					"description": "Internal think rate interval. the lower the value the more cpu usage"
 				},
-				"red": {
-					"title": "Red color",
-					"minimum": 0,
-					"maximum": 255,
-					"type": "integer",
-					"description": "Red color of effects"
+				"color": {
+					"type": "array",
+					"items": {
+						"type": "number",
+						"minimum": 0,
+						"maximum": 255
+					},
+					"minItems": 4,
+					"maxItems": 4,
+					"description": "Laser colour for player-enemies"
 				},
-				"green": {
-					"title": "Green color",
-					"minimum": 0,
-					"maximum": 255,
-					"type": "integer",
-					"description": "Green color of effects"
+				"color_ally": {
+					"type": "array",
+					"items": {
+						"type": "number",
+						"minimum": 0,
+						"maximum": 255
+					},
+					"minItems": 4,
+					"maxItems": 4,
+					"description": "Laser colour for player-allies"
 				},
-				"blue": {
-					"title": "Blue color",
-					"minimum": 0,
-					"maximum": 255,
-					"type": "integer",
-					"description": "Blue color of effects"
+				"active": {
+					"type": "boolean",
+					"default": true,
+					"description": "Should this context be active?"
+				}
+			}
+		},
+		"allied_machines": {
+			"type": "object",
+			"unevaluatedProperties": false,
+			"title": "Allied machinery",
+			"description": "Controls Hackable and repairable machines.",
+			"properties": {
+				"hits_to_hack": {
+					"type": "array",
+					"items": {
+						"type": "integer",
+						"minimum": 1
+					},
+					"minItems": 2,
+					"maxItems": 2,
+					"description": "Minimum and maximum hits required to HACK a machine based on difficulty level."
 				},
-				"alpha": {
-					"title": "Alpha color",
-					"minimum": 0,
-					"maximum": 255,
+				"repair_points": {
+					"type": "number",
+					"description": "Points to give to a player when they repairs a machine."
+				},
+				"repair_health": {
 					"type": "integer",
-					"description": "Alpha color of effects"
+					"description": "Health recover when repair"
+				},
+				"attack_points": {
+					"type": "number",
+					"description": "Points to give to a player when their hacked machine damages something."
 				},
 				"active": {
 					"type": "boolean",

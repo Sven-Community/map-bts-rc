@@ -21,8 +21,6 @@
 
 final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 {
-	RGBA color;
-
 	const string& GetName() const override
 	{
 		return "aiming_lasers";
@@ -48,48 +46,55 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 					"minimum": 0.0,
 					"description": "Internal think rate interval. the lower the value the more cpu usage"
 				},
-				"red":
+				"color":
 				{
-					"title": "Red color",
-					"minimum": 0,
-					"maximum": 255,
-					"type": "integer",
-					"description": "Red color of effects"
+					"type": "array",
+					"items":
+					{
+						"type": "number",
+						"minimum": 0,
+						"maximum": 255
+					},
+					"minItems": 4,
+					"maxItems": 4,
+					"description": "Laser colour for player-enemies"
 				},
-				"green":
+				"color_ally":
 				{
-					"title": "Green color",
-					"minimum": 0,
-					"maximum": 255,
-					"type": "integer",
-					"description": "Green color of effects"
-				},
-				"blue":
-				{
-					"title": "Blue color",
-					"minimum": 0,
-					"maximum": 255,
-					"type": "integer",
-					"description": "Blue color of effects"
-				},
-				"alpha":
-				{
-					"title": "Alpha color",
-					"minimum": 0,
-					"maximum": 255,
-					"type": "integer",
-					"description": "Alpha color of effects"
+					"type": "array",
+					"items":
+					{
+						"type": "number",
+						"minimum": 0,
+						"maximum": 255
+					},
+					"minItems": 4,
+					"maxItems": 4,
+					"description": "Laser colour for player-allies"
 				}
 			}
 		}""";
 	}
+
+	RGBA color;
+	RGBA color_ally;
 
 	bool Register( meta_api::json::v2::json@ config ) override
 	{
 		if( !bool( config[ "active" ] ) )
 			return false;
 
-		this.color = RGBA( int( config[ "red" ] ), int( config[ "green" ] ), int( config[ "blue" ] ), int( config[ "alpha" ] ) );
+		meta_api::json::v2::json@ c1 = config[ "color" ];
+		this.color.r = int( c1[0] );
+		this.color.g = int( c1[1] );
+		this.color.b = int( c1[2] );
+		this.color.a = int( c1[3] );
+
+		meta_api::json::v2::json@ c2 = config[ "color_ally" ];
+		this.color_ally.r = int( c2[0] );
+		this.color_ally.g = int( c2[1] );
+		this.color_ally.b = int( c2[2] );
+		this.color_ally.a = int( c2[3] );
 
 		if( g_MapConfig.MapLoading )
 		{
@@ -220,12 +225,7 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 		if( !callback( monster, enemy, vecEnd ) )
 			return EntityOverridenAction::None;
 
-		// Sentries hacked with the screwdriver (see screwdriver.as) shoot green lasers
-		RGBA beam = this.color;
-		bool hacked = false;
-
-		if( userData.get( "sentry_hacked", hacked ) && hacked )
-			beam = RGBA( 0, 255, 0, this.color.a );
+		RGBA beamColor = ( Entity::IsPlayerAlly( monster ) ? this.color : this.color_ally );
 
 		Vector VecStart;
 
@@ -241,13 +241,13 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 		CSprite@ spr;
 
 		// Glow
-		if( ( @spr = sprite( VecStart, beam ) ) !is null )
+		if( ( @spr = sprite( VecStart, beamColor ) ) !is null )
 		{
 			spr.pev.rendermode = kRenderGlow;
 			spr.pev.renderamt = this.color.a;
 		}
 
-		if( ( @spr = sprite( tr.vecEndPos, beam ) ) !is null )
+		if( ( @spr = sprite( tr.vecEndPos, beamColor ) ) !is null )
 		{
 			spr.pev.rendermode = kRenderTransAdd;
 			spr.pev.renderamt = this.color.a / 2;
@@ -256,7 +256,7 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 			{
 				Player::ScreenFade::Create()
 					.SetPlayer( cast<CBasePlayer@>(enemy) )
-					.SetColor( beam )
+					.SetColor( beamColor )
 					.SetDuration( 0.1f, this.interval + 0.1f )
 					.SetFlag( FFADE::FFADE_MODULATE )
 					.SetPriority(1)
@@ -273,9 +273,9 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 				m.WriteCoord( VecStart.y );
 				m.WriteCoord( VecStart.z );
 				m.WriteByte( 8 );   // radius
-				m.WriteByte( beam.r );
-				m.WriteByte( beam.g );
-				m.WriteByte( beam.b );
+				m.WriteByte( beamColor.r );
+				m.WriteByte( beamColor.g );
+				m.WriteByte( beamColor.b );
 				m.WriteByte( clientInterval );
 				m.WriteByte( 1 );
 			m.End();
@@ -287,9 +287,9 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 				m.WriteCoord( tr.vecEndPos.y );
 				m.WriteCoord( tr.vecEndPos.z );
 				m.WriteByte( 8 );
-				m.WriteByte( beam.r );
-				m.WriteByte( beam.g );
-				m.WriteByte( beam.b );
+				m.WriteByte( beamColor.r );
+				m.WriteByte( beamColor.g );
+				m.WriteByte( beamColor.b );
 				m.WriteByte( clientInterval );
 				m.WriteByte( 1 );
 			m.End();
@@ -309,9 +309,9 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 				m.WriteByte( clientInterval );
 				m.WriteByte( 1 );
 				m.WriteByte( 0 );
-				m.WriteByte( beam.r );
-				m.WriteByte( beam.g );
-				m.WriteByte( beam.b );
+				m.WriteByte( beamColor.r );
+				m.WriteByte( beamColor.g );
+				m.WriteByte( beamColor.b );
 				m.WriteByte( this.color.a );
 				m.WriteByte( 0 );
 			m.End();
