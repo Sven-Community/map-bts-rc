@@ -160,6 +160,9 @@ final class env_throwable_melee : ScriptBaseAnimating
             self.pev.avelocity = self.pev.avelocity * 0.65f;
         }
 
+		if( self.pev.velocity.Length() <= 64 )
+			return;
+
 		CBasePlayer@ player = this.data.Player.toPlayer;
 
 		TraceResult tr = g_Utility.GetGlobalTrace();
