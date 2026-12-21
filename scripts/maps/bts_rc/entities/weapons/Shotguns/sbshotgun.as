@@ -221,7 +221,7 @@ class weapon_bts_sbshotgun : BTS_FireWeapon // disable-line W120
 
 	void PumpWeapon()
 	{
-		PlaySound( "bts_rc/weapons/sbscock1.wav", 1.0f, 95 + Math.RandomLong( 0, 31 ) );
+		PlaySound( "bts_rc/weapons/sbscock1.wav", 1.0f, 95 + Math.RandomLong( 0, 31 ), ATTN_NORM, SOUND_CHANNEL::CHAN_AUTO );
 	}
 
 	private bool FinishReload( bool fCondition )
