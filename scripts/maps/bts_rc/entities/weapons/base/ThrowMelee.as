@@ -97,8 +97,9 @@ final class env_throwable_melee : ScriptBaseAnimating
 		// Already on floor?
 		if( self.pev.solid == SOLID_TRIGGER && ( self.pev.flags & FL_ONGROUND ) != 0  )
 		{
-			self.pev.angles[0] = Math.max( 0, self.pev.angles[0] * 0.5f );
-			self.pev.angles[2] = Math.max( 0, self.pev.angles[2] * 0.5f );
+			// Add to 360 if greater than 180 otherwise sub to 0
+			self.pev.angles[0] = Math.clamp( 0, 360, self.pev.angles[0] * ( self.pev.angles[0] > 180 ? 1.5f : 0.5f ) );
+			self.pev.angles[2] = Math.clamp( 0, 360, self.pev.angles[2] * ( self.pev.angles[2] > 180 ? 1.5f : 0.5f ) );
 		}
 
 		// Dead yet?
