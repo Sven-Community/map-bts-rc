@@ -53,7 +53,8 @@ final class env_throwable_melee : ScriptBaseAnimating
 		self.pev.avelocity = this.data.AngularVelocity;
 		self.pev.movetype = MOVETYPE::MOVETYPE_BOUNCE;
 		self.pev.solid = this.data.Solid;
-		self.pev.gravity = this.data.Gravity;
+		// I though the engine was in charge of this but seems not. Reimplemented a weird one at the think function.
+// 		self.pev.gravity = this.data.Gravity;
 		self.pev.dmg = this.data.Damage;
 		self.pev.effects &= ~EF_NODRAW;
 		self.pev.flags &= ~FL_ONGROUND;
@@ -77,6 +78,8 @@ final class env_throwable_melee : ScriptBaseAnimating
 
 		if( !this.m_CanPickup )
 		{
+			self.pev.velocity.z *= this.data.Gravity;
+
 			if( self.pev.velocity.Length() <= 64 )
 			{
 				self.pev.velocity = self.pev.avelocity = g_vecZero;
@@ -207,7 +210,7 @@ final class ThrowMelee
 	float Delay = 0.0f;
 	float Cooldown = 1.0f;
 	float Damage = 0.0f;
-	float Gravity = 1.0f;
+	float Gravity = 0.5f;
 	int Solid = SOLID_BBOX;
 	int DamageType = DMG_CLUB | DMG_BTS_WEAPON;
 	int Decal = -1;
@@ -289,7 +292,7 @@ final class ThrowMelee
 
 	ThrowMelee@ SetGravity( float gravity )
 	{
-		this.Gravity = gravity;
+		this.Gravity = Math.clamp( 0.001f, 1.0f, gravity );
 		return this;
 	}
 
