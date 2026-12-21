@@ -448,6 +448,10 @@ final class ASDynamicEquipentConfig : IConfigurable
 		if( pickupItem !is null && pickupItem.m_dropType != DropTypes::DROP_DEFAULT )
 			return true;
 
+		// Momentarly disable dynamic equipment for ammo until 5.27 releases. https://github.com/Sven-Community/map-bts-rc/issues/134
+		if( pickupAmmo !is null )
+			return true;
+
 		const ASDynamicEquipmentData@ data = this.Find( pickup.GetClassname() );
 
 		if( data is null )
