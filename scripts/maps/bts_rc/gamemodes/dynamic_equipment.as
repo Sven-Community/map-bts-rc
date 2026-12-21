@@ -66,7 +66,7 @@ final class ASDynamicEquipmentData
 	{
 		if( !gpDynamicEquipment.Active )
 			return this.max;
-		return int( util::ScalePlayers( this.min, this.max, ( players <= 0 ? -1 : players ) ) );
+		return int( util::ScalePlayers( this.max, this.min, ( players <= 0 ? -1 : players ) ) );
 	}
 }
 
