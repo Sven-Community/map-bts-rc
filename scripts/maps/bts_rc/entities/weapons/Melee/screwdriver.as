@@ -84,12 +84,12 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
 		weapon.SendWeaponAnim( WeaponScrewDriverAnim::Attack1Miss, 0, this.WeaponBody( player, weapon, character ) );
 		player.SetAnimation( PLAYER_ANIM::PLAYER_ATTACK1 );
 
-			ThrowMelee()
+		ThrowMelee()
 			.SetPlayer( player )
 			.SetWeapon( weapon )
 			.SetSpeed( this.tertiary_distance )
 			.SetAngularVelocity( Vector( -800, 0, 0 ) )
-			.SetAnglesOffset( Vector( 90, 0, -90 ) )
+			.SetAnglesOffset( Vector( 0, 0, -90 ) )
 			.SetOffset( 10, 6, 20 )
 			.SetDamage( this.tertiary_damage )
 			.SetDelay( 0.3f )
@@ -98,10 +98,10 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
 				TraceResult tr = g_Utility.GetGlobalTrace();
 				Math.MakeVectors( throwable.self.pev.angles );
 
-				if( DotProduct( g_Engine.v_forward, -tr.vecPlaneNormal ) > 0.45f )
+				if( DotProduct( g_Engine.v_forward, -tr.vecPlaneNormal ) > 0.65f )
 				{
 					throwable.self.pev.velocity = throwable.self.pev.avelocity = g_vecZero;
-					throwable.data.Damage *= 2.0f;
+					throwable.data.Damage *= 3.0f;
 				}
 
 				return true;

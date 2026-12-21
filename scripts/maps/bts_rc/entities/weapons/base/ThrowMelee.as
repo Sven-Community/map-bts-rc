@@ -15,7 +15,7 @@
 *   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
 **/
 
-const bool Reg_env_throwable_melee = CustomEntity( "env_throwable_melee", false );
+const bool Reg_env_throwable_melee = CustomEntity( "env_throwable_melee", false ); // disable-line W117
 
 final class env_throwable_melee : ScriptBaseAnimating
 {
