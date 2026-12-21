@@ -156,7 +156,6 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
 			this.shockwave = g_Game.PrecacheModel( "sprites/shockwave.spr" );
 
 			g_SoundSystem.PrecacheSound( "buttons/spark5.wav" );
-			g_SoundSystem.PrecacheSound( "buttons/spark6.wav" );
 			g_SoundSystem.PrecacheSound( "debris/beamstart14.wav" );
 
 			EntityOverriden::SetThink( 0.1f );

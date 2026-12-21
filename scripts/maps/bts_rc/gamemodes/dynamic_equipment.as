@@ -66,7 +66,7 @@ final class ASDynamicEquipmentData
 	{
 		if( !gpDynamicEquipment.Active )
 			return this.max;
-		return int( util::ScalePlayers( this.min, this.max, ( players <= 0 ? -1 : players ) ) );
+		return int( util::ScalePlayers( this.max, this.min, ( players <= 0 ? -1 : players ) ) );
 	}
 }
 
@@ -361,7 +361,7 @@ final class ASDynamicEquipentConfig : IConfigurable
 					}
 
 					string buffer;
-					snprintf( buffer, "g_Engine.maxClients=%1 connected=%2 simulated=%3\n", g_Engine.maxClients, g_PlayerFuncs.GetNumPlayers(), simPlayers );
+					snprintf( buffer, "g_Engine.maxClients=%1 connected=%2 simulated=%3 ", g_Engine.maxClients, g_PlayerFuncs.GetNumPlayers(), simPlayers );
 					g_PlayerFuncs.ClientPrint( player, HUD_PRINTCONSOLE, buffer );
 
 					float t = 0.0f;

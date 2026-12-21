@@ -184,9 +184,7 @@ final class ASPanthereyeConfig : IConfigurable
 			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_attack2.wav" );
 			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_attack3.wav" );
 			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_idle3.wav" );
-			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_idle4.wav" );
 			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_idle5.wav" );
-			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_pain1.wav" );
 			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_pain2.wav" );
 			g_SoundSystem.PrecacheSound( "bts_rc/panthereye/pe_pain3.wav" );
 
@@ -566,7 +564,7 @@ class monster_panthereye : ScriptBaseMonsterEntity
 			return false;
 
 		if( gpPanthereyeConfig.MaxLeap > 0 && flDist > gpPanthereyeConfig.MaxLeap )
-			return false;; // -TODO Tf with this being valid? Maybe report to anjo
+			return false;
 
 		if( gpPanthereyeConfig.MinLeap > 0 && flDist < gpPanthereyeConfig.MinLeap )
 			return false;

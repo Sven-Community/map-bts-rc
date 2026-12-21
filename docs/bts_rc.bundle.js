@@ -208,32 +208,37 @@ async function x() {
 	}
 	async function n(n, r) {
 		n.innerHTML = "";
-		let i = await e(), a = document.createElement("div");
-		a.className = "contributor-profiles";
-		let o = document.createElement("div");
-		o.className = "contributor-credits", n.appendChild(a), n.appendChild(o);
-		let s = new Map(r);
+		let i = await e(), a = new Set(i.map((e) => e.name.toLowerCase())), o = document.createElement("div");
+		o.className = "contributor-profiles";
+		let s = document.createElement("div");
+		s.className = "contributor-credits", n.appendChild(o), n.appendChild(s);
+		function c(e) {
+			let t = e.toLowerCase();
+			return t.endsWith("[bot]") || t === "web-flow";
+		}
+		let l = /* @__PURE__ */ new Map();
+		for (let [e, t] of r) (!c(t.login) || a.has(t.login.toLowerCase())) && l.set(e, t);
 		for (let e of i) {
 			let n = t(e);
-			n && !s.has(n.login.toLowerCase()) && s.set(n.login.toLowerCase(), n);
+			n && !l.has(n.login.toLowerCase()) && l.set(n.login.toLowerCase(), n);
 		}
-		let c = Array.from(s.values());
-		c.sort((e, t) => e.is_credit === t.is_credit ? t.contributions - e.contributions : e.is_credit ? 1 : -1);
-		for (let e of c) {
+		let u = Array.from(l.values());
+		u.sort((e, t) => e.is_credit === t.is_credit ? t.contributions - e.contributions : e.is_credit ? 1 : -1);
+		for (let e of u) {
 			let t = document.createElement("a");
 			t.href = e.html_url, t.target = "_blank", t.className = "contributor", t.innerHTML = `
-                <img src="${e.avatar_url}" />
-                <div>${e.login}</div>
-                <div>${e.is_credit ? "" : `${e.contributions} contributions`}</div>
-            `, a.appendChild(t);
+				<img src="${e.avatar_url}" />
+				<div>${e.login}</div>
+				<div>${e.is_credit ? "" : `${e.contributions} contributions`}</div>
+			`, o.appendChild(t);
 		}
 		for (let e of i) {
 			if (t(e)) continue;
 			let n = document.createElement("li");
 			if (n.className = "changelog-header", n.innerText = e.name, e.url) {
 				let t = document.createElement("a");
-				t.href = e.url, t.target = "_blank", t.rel = "noopener noreferrer", t.appendChild(n), o.appendChild(t);
-			} else o.appendChild(n);
+				t.href = e.url, t.target = "_blank", t.rel = "noopener noreferrer", t.appendChild(n), s.appendChild(t);
+			} else s.appendChild(n);
 		}
 	}
 	async function r(e = !1) {
@@ -297,9 +302,9 @@ async function S() {
 	function t(e) {
 		let t = document.getElementById("release-notice"), n = document.createElement("div");
 		n.className = "release-popup", n.innerHTML = `
-            🚀 New version <strong>${e}</strong>
-            <button class="close">✖</button>
-        `, n.addEventListener("click", (t) => {
+			🚀 New version <strong>${e}</strong>
+			<button class="close">✖</button>
+		`, n.addEventListener("click", (t) => {
 			if (t.target.classList.contains("close")) {
 				n.remove();
 				return;

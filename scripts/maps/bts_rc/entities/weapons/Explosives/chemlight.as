@@ -215,7 +215,7 @@ class weapon_bts_chemlight : BTS_ThrowableWeapon // disable-line W120
 			{
 				if( this.ThrowStart( type, 0.83 ) )
 				{
-					PlayAnim( WeaponChemlightAnim::PullHold );
+					PlayAnim( WeaponChemlightAnim::PullPin );
 				}
 				break;
 			}

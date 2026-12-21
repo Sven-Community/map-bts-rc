@@ -153,13 +153,13 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
 		// Clamp desired heal to missing HP
 		float flDesiredHealHP = Math.min( this.health_gain, flMissingHP );
 
-		// Convert HP → ammo (3 ammo per 1 HP)
+		// Convert HP ammo (3 ammo per 1 HP)
 		float flAmmoNeeded = ( flDesiredHealHP / this.health_gain ) * float( health_cost );
 
 		// Clamp by available ammo
 		float flAmmoUsed = Math.min( flAmmoNeeded, float( iAmmoLeft ) );
 
-		// Convert back ammo → actual heal
+		// Convert back ammo actual heal
 		float flHealAmount = ( flAmmoUsed / float( health_cost ) ) * this.health_gain;
 
 		// Apply same diminishing behavior as normal heal
@@ -191,11 +191,10 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
 		g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, "items/medshot4.wav", 1.0f, ATTN_NORM, 0, pitch );
 	}
 
-	float health_ammount;
-	float health_gain;
-	float health_cost;
-	// Highest difficulty (0-5, 2 is Medium) where any role can revive. Above it only Scientists can
-	int revive_max_difficulty = 2;
+	int health_ammount;
+	int health_gain;
+	int health_cost;
+	int revive_max_difficulty;
 
 	const string GetSchema() const override
 	{
@@ -236,10 +235,10 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
 
 	bool Register( meta_api::json::v2::json@ config ) override
 	{
-		this.health_ammount = config.ValueOrDefault( "health_ammount", 10, false, false );
-		this.health_gain = config.ValueOrDefault( "health_gain", 10, false, false );
-		this.health_cost = config.ValueOrDefault( "health_cost", 30, false, false );
-		this.revive_max_difficulty = config.ValueOrDefault( "revive_max_difficulty", this.revive_max_difficulty, false, false );
+		this.health_ammount = int( config[ "health_ammount" ] );
+		this.health_gain = int( config[ "health_gain" ] );
+		this.health_cost = int( config[ "health_cost" ] );
+		this.revive_max_difficulty = int( config[ "revive_max_difficulty" ] );
 
 		return ASWeaponConfig::Register( config );
 	}

@@ -51,7 +51,6 @@ namespace Hooks
 
 		auto character = GetCharacter(player);
 
-		// -TODO Move this to a IConfigurable context
 		auto aiment = g_Utility.FindEntityForward( player );
 
 		if( aiment !is null && aiment.IsAlive() )

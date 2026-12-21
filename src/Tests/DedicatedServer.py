@@ -21,7 +21,6 @@ class DedicatedServer( IBuilder ):
 
 	def ShouldBuild( self ) -> bool:
 		return ( Builder.Type() == BuildType.Local \
-			# -TODO idk linux for any contributor?
 			and os.path.exists( self.m_DedicatedServer )
 			and not "-nods" in sys.argv );
 
@@ -106,8 +105,6 @@ class DedicatedServer( IBuilder ):
 
 			if result is False:
 				os.startfile( logPath );
-
-			#-TODO self.log these items if any.
 
 			return result;
 

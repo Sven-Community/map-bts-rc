@@ -77,10 +77,10 @@ void RegisterContexts()
 	g_MapConfig.Register( ASZombieUncrabConfig() );
 	g_MapConfig.Register( ASDeathDropConfig() );
 	g_MapConfig.Register( ASAimingLasersConfig() );
+	g_MapConfig.Register( ASAlliedMachinery() );
 	g_MapConfig.Register( ASBlackOpsFlashbang() );
 	g_MapConfig.Register( ASGruntEngineer() );
 	g_MapConfig.Register( ASWallRechargerConfig() ); // Always active
-
 	g_MapConfig.Register( ASRoboGrunt() ); // Always active
 	g_MapConfig.Register( ASRoboGruntBoss() ); // Always active
 	g_MapConfig.Register( ASZombieEngineer() ); // Always active
@@ -89,7 +89,6 @@ void RegisterContexts()
 	g_MapConfig.Register( gpSnapbug ); // Always active
 	g_MapConfig.Register( gpZombieGunner ); // Always active
 	g_MapConfig.Register( gpZombieGrenadier ); // Always active
-
 	g_MapConfig.Register( g_MapConfig ); // Always active
 	g_MapConfig.Register( g_DataTracker ); // Always active
 

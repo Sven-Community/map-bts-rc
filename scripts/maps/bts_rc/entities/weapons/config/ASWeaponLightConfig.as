@@ -418,7 +418,7 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 
 					Math.MakeVectors( player.pev.v_angle );
 					Vector vecSrc = player.GetGunPosition();
-					Vector vecEnd = vecSrc + ( g_Engine.v_forward * 8192 ); // -TODO Fade out if nothing hit?
+					Vector vecEnd = vecSrc + ( g_Engine.v_forward * 8192 );
 
 					TraceResult tr;
 					g_Utility.TraceLine( vecSrc, vecEnd, dont_ignore_monsters, player.edict(), tr );

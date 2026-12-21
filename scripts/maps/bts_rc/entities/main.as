@@ -18,6 +18,7 @@
 #include "items/main"
 #include "weapons/main"
 
+#include "monsters/allied_machines"
 #include "monsters/blackops_flashbang"
 #include "monsters/bloodpuddle"
 #include "monsters/engineer_sentry"

@@ -136,7 +136,7 @@ final class point_checkpoint : ScriptBaseAnimating
 						// Revive player and move to this checkpoint
 						player.GetObserver().RemoveDeadBody();
 						player.SetOrigin( self.pev.origin );
-						player.Revive(); // -TODO Pass self here if 5.27 brings it.
+						player.Revive();
 
 						if( util::GetClass(player) == Classification::Unset )
 							SetRandomClass( player, { Classification::Security, Classification::Scientist, Classification::Maintenance, Classification::Operative } );

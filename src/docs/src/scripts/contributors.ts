@@ -115,6 +115,9 @@ export async function initContributors() : Promise<void>
 		container.innerHTML = "";
 
 		const credits : Credit[] = await loadCredits();
+		const creditNames : Set<string> = new Set(
+			credits.map( ( credit : Credit ) => credit.name.toLowerCase() )
+		);
 		const profiles : HTMLDivElement = document.createElement( "div" );
 		profiles.className = "contributor-profiles";
 		const additionalCredits : HTMLDivElement = document.createElement( "div" );
@@ -122,7 +125,23 @@ export async function initContributors() : Promise<void>
 		container.appendChild( profiles );
 		container.appendChild( additionalCredits );
 
-		const mergedContributors : Map<string, Contributor> = new Map( contributors );
+		function isAutomaticGitContributor( login : string ) : boolean
+		{
+			const normalized : string = login.toLowerCase();
+			return normalized.endsWith( "[bot]" ) || normalized === "web-flow";
+		}
+
+		const mergedContributors : Map<string, Contributor> = new Map();
+
+		for( const [ key, contributor ] of contributors )
+		{
+			const isAutomatic : boolean = isAutomaticGitContributor( contributor.login );
+
+			if( !isAutomatic || creditNames.has( contributor.login.toLowerCase() ) )
+			{
+				mergedContributors.set( key, contributor );
+			}
+		}
 
 		for( const credit of credits )
 		{

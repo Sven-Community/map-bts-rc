@@ -52,6 +52,10 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 		return "models/hlclassic/p_crowbar.mdl";
 	}
 
+	const string& get_world_model() override {
+		return "models/hlclassic/w_crowbar.mdl";
+	}
+
 	const string& get_animation_extension() override {
 		return "crowbar";
 	}
@@ -75,7 +79,7 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 	{
 		ASWeaponConfig::WeaponDeploy( player, weapon, character );
 		g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, "bts_rc/weapons/cbar_draw.wav", 1.0f, ATTN_NORM );
-		weapons::Deploy( weapon, player, gpWeaponCrowbarConfig );
+		weapons::Deploy( weapon, player, this );
 	}
 
 	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
@@ -85,12 +89,12 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 		weapon.PrimaryAttack();
 		weapon.m_flNextPrimaryAttack = prevCooldown;
 
-		bool miss = weapons::Hit( weapon, player, tr, AttackType::Primary, void, gpWeaponCrowbarConfig );
+		bool miss = weapons::Hit( weapon, player, tr, AttackType::Primary, void, this );
 
 		if( !miss )
 			weapons::TraceEffects(tr);
 
-		weapons::SetCooldown( weapon, player, gpWeaponCrowbarConfig.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary, miss ) );
+		weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary, miss ) );
 	}
 
 	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
@@ -101,7 +105,7 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 		weapon.SendWeaponAnim( player.pev.weaponanim, 0, this.WeaponBody( player, weapon, character ) );
 		weapon.m_flNextSecondaryAttack = weapon.m_flNextPrimaryAttack = prevCooldown;
 
-		bool miss = weapons::Hit( weapon, player, tr, AttackType::Secondary, void, gpWeaponCrowbarConfig, true );
+		bool miss = weapons::Hit( weapon, player, tr, AttackType::Secondary, void, this, true );
 
 		int body = this.WeaponBody( player, weapon, character );
 
@@ -126,13 +130,29 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 			weapons::TraceEffects(tr);
 		}
 
-		weapons::SetCooldown( weapon, player, gpWeaponCrowbarConfig.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Secondary, miss ) );
+		weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Secondary, miss ) );
 	}
 
 	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
 	{
-		weapon.GetUserData()[ "thrown" ] = true;
-		weapon.TertiaryAttack();
+		if( ThrowMelee()
+		.SetPlayer( player )
+		.SetWeapon( weapon )
+		.SetSpeed( this.tertiary_distance )
+		.SetAngularVelocity( Vector( -800, 0, 0 ) )
+		.SetAnglesOffset( Vector( 90, 0, -90 ) )
+		.SetOffset( 10, 6, 20 )
+		.SetDamage( this.tertiary_damage )
+		.SetDelay( 0.3f )
+		.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+		.SetDecal( DECAL_BIGSHOT5 )
+		.SetModel( this.world_model )
+		.SetHitSound( "weapons/cbar_hit1.wav" )
+		.SetHitFleshSound( "weapons/cbar_hitbod1.wav" )
+		.Throw() !is null )
+		{
+			weapon.SendWeaponAnim( WeaponCrowbarAnim::Attack2Miss, 0, this.WeaponBody( player, weapon, character ) );
+		}
 	}
 
 	bool Register( meta_api::json::v2::json@ json ) override
@@ -141,33 +161,9 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 
 		if( g_MapConfig.MapLoading )
 		{
-			// -TODO IThrowable xd
 			g_EngineFuncs.CVarSetFloat( "sk_plr_crowbar", 0 );
-			g_Hooks.RegisterHook( Hooks::Monster::MonsterTakeDamage,
-			@MonsterTakeDamageHook( function( DamageInfo@ info )
-			{
-				if( info.pInflictor !is null && info.pAttacker !is null && ( info.bitsDamageType & DMG_BTS_WEAPON ) == 0 )
-				{
-					dictionary@ data = info.pInflictor.GetUserData();
-					if( bool( data[ "thrown" ] ) )
-					{
-						data[ "thrown" ] = false;
-						info.flDamage = gpWeaponCrowbarConfig.tertiary_damage;
-						int lastHitgroup = g_Engine.trace_hitgroup;
-						Vector endPos = g_Engine.trace_endpos;
-						TraceResult tr;
-						// Effects
-						g_Utility.TraceLine( info.pInflictor.pev.origin, info.pInflictor.pev.origin, dont_ignore_monsters, info.pInflictor.edict(), tr );
-						tr.vecEndPos = endPos;
-						@tr.pHit = info.pVictim.edict();
-						//tr.iHitgroup = cast<CBaseMonster@>( info.pVictim ).m_LastHitGroup;
-						tr.iHitgroup = lastHitgroup;
-						weapons::TraceEffects(tr);
-					}
-				}
-				return HOOK_CONTINUE;
-			} ) );
 		}
+
 		return true;
 	}
 }

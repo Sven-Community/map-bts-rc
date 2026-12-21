@@ -56,6 +56,7 @@ def extract_mdl_sounds( modelPath ) -> list | None:
 modelsDirectory = os.path.join( gpWorkspace, "models" );
 
 gpResults: dict = {};
+gpAllUniqueSounds: list[str] = [];
 
 modelsDirectory: str = os.path.abspath( modelsDirectory );
 
@@ -68,10 +69,25 @@ for root, _, files in os.walk(modelsDirectory):
 			if sounds is not None:
 				relativePath: str = os.path.relpath( fullPathModel, gpWorkspace ).replace( "\\", "/" );
 				gpResults[ relativePath ] = { "custom": sounds[0], "all": sounds[1] };
+				for s in sounds[0]:
+					if s not in gpAllUniqueSounds:
+						gpAllUniqueSounds.append(s);
+				for s in sounds[1]:
+					if s not in gpAllUniqueSounds:
+						gpAllUniqueSounds.append(s);
+
 				print( f"{relativePath} -> {len(sounds)} sounds." );
+
+print( f"{gpAllUniqueSounds} sounds in total in {len(gpResults)} models." );
 
 outputJsonPath: str = os.path.join( os.path.dirname( __file__ ), "model_sound_event.json" );
 
 with open( outputJsonPath, 'w', encoding='utf-8' ) as fStream:
 	json.dump( gpResults, fStream, indent='	', ensure_ascii=False );
 	print( f"Sounds written to \"{outputJsonPath}\"" );
+
+outputJsonPath: str = os.path.join( os.path.dirname( __file__ ), "model_sound_event_precache.json" );
+
+with open( outputJsonPath, 'w', encoding='utf-8' ) as fStream:
+	json.dump( gpAllUniqueSounds, fStream, indent='	', ensure_ascii=False );
+	print( f"Precaches written to \"{outputJsonPath}\"" );
