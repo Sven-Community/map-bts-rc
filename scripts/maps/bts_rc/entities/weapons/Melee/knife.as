@@ -105,7 +105,7 @@ final class ASWeaponKnifeConfig : ASWeaponConfig
 				if( DotProduct( g_Engine.v_forward, -tr.vecPlaneNormal ) > 0.45f )
 				{
 					throwable.self.pev.velocity = throwable.self.pev.avelocity = g_vecZero;
-					throwable.data.Damage *= 2.0f;
+					throwable.data.Damage *= 3.0f;
 				}
 
 				return true;
