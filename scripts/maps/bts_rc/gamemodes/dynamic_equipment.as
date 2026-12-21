@@ -361,7 +361,7 @@ final class ASDynamicEquipentConfig : IConfigurable
 					}
 
 					string buffer;
-					snprintf( buffer, "g_Engine.maxClients=%1 connected=%2 simulated=%3\n", g_Engine.maxClients, g_PlayerFuncs.GetNumPlayers(), simPlayers );
+					snprintf( buffer, "g_Engine.maxClients=%1 connected=%2 simulated=%3 ", g_Engine.maxClients, g_PlayerFuncs.GetNumPlayers(), simPlayers );
 					g_PlayerFuncs.ClientPrint( player, HUD_PRINTCONSOLE, buffer );
 
 					float t = 0.0f;
