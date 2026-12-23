@@ -452,10 +452,11 @@
 		"zombie/zo_pain2.wav"
 	],
 	"PrecacheGeneric": [
-		"events/muzzle_saw.txt",
-		"sprites/bts_rc/gametitle.spr"
+		"events/muzzle_saw.txt"
 	],
 	"PrecacheModel": [
+		"sprites/bts_rc/gametitle.spr",
+		"sprites/bts_rc/bts_rc_antidote.spr",
 		"models/bshift/barney_helmet.mdl",
 		"models/bshift/barney_vest.mdl",
 		"models/bts_rc/furniture/lambda.mdl",

@@ -77,6 +77,16 @@ namespace test_chamber
 		}
 
 		ASCommand(
+			"antidote",
+			"<optional float duration>",
+			"Give antidote for the given time if zero uses difficulty level as is.",
+			function( CBasePlayer@ player, array<string>@ arguments )
+			{
+				InventoryItem::GiveAntidote( player, player.GetUserData(), arguments !is null && arguments.length() > 0 ? atof( arguments[0] ) : 0.0f );
+			}, true, "give"
+		);
+
+		ASCommand(
 			"spawn",
 			"",
 			"Open test entity spawner menu",

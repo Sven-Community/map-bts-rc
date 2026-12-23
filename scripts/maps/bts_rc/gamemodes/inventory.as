@@ -17,6 +17,31 @@
 
 namespace InventoryItem
 {
+	void GiveAntidote( CBasePlayer@ player, dictionary@ data, float duration = 0.0f )
+	{
+		if( duration <= 0.0f )
+		{
+			// 60 seconds in harder difficulty, 60 additional seconds for every difficulty level down.
+			duration = ( 60.0f * ( Difficulty::__Size__ - Difficulty::Level() ) );
+		}
+
+		HUDSpriteParams hudParams;
+		hudParams.fadeinTime = 0.0;
+		hudParams.fadeoutTime = 0.0;
+		hudParams.holdTime = duration;
+		hudParams.effect = HUD_EFFECT::HUD_EFFECT_NONE;
+		hudParams.channel = 1;
+		hudParams.spritename = "bts_rc/bts_rc_antidote.spr";
+		hudParams.x = 0.002;
+		hudParams.y = 0.88;
+		hudParams.color1 = RGBA_WHITE;
+		hudParams.frame = 0;
+
+		g_PlayerFuncs.HudCustomSprite( player, hudParams );
+
+		data[ "antidote" ] = g_Engine.time + duration;
+	}
+
 	void Activate( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE useType, float value )
 	{
 		CBasePlayer@ player;
@@ -78,24 +103,7 @@ namespace InventoryItem
 						return;
 					}
 
-					// 60 seconds in harder difficulty, 60 additional seconds for every difficulty level down.
-					antidoteTime = ( 60.0f * ( Difficulty::__Size__ - Difficulty::Level() ) );
-
-					HUDSpriteParams hudParams;
-					hudParams.fadeinTime = 0.0;
-					hudParams.fadeoutTime = 0.0;
-					hudParams.holdTime = antidoteTime;
-					hudParams.effect = HUD_EFFECT::HUD_EFFECT_NONE;
-					hudParams.channel = 1;
-					hudParams.spritename = "bts_rc/bts_rc_snapbug.spr";
-					hudParams.x = 0.002;
-					hudParams.y = 0.88;
-					hudParams.color1 = RGBA_WHITE;
-					hudParams.frame = 0;
-
-					g_PlayerFuncs.HudCustomSprite( player, hudParams );
-
-					data[ "antidote" ] = g_Engine.time + antidoteTime;
+					GiveAntidote( player, data );
 				}
 				// Assume ammo/item
 				else

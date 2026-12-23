@@ -207,7 +207,16 @@ namespace Hooks
 		float antidoteTime;
 		if( data.get( "antidote", antidoteTime ) && g_Engine.time > antidoteTime )
 		{
+			Player::ScreenFade::Create()
+				.SetPlayer( player )
+				.SetColor( 30, 255, 30, 150 )
+				.SetDuration( 1.0f, 0.5f, 1.0f )
+				.SetFlag( FFADE::FFADE_INOUT )
+				.SetFlag( FFADE::FFADE_MODULATE )
+			.Send();
+
 			data.delete( "antidote" );
+
 			g_PlayerFuncs.HudToggleElement( player, 1, false );
 		}
 
