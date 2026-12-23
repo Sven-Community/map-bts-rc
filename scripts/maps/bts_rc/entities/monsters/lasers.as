@@ -225,7 +225,7 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 		if( !callback( monster, enemy, vecEnd ) )
 			return EntityOverridenAction::None;
 
-		RGBA beamColor = ( Entity::IsPlayerAlly( monster ) ? this.color : this.color_ally );
+		RGBA beamColor = ( !Entity::IsPlayerAlly( monster ) ? this.color : this.color_ally );
 
 		Vector VecStart;
 
