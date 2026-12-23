@@ -244,13 +244,13 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 		if( ( @spr = sprite( VecStart, beamColor ) ) !is null )
 		{
 			spr.pev.rendermode = kRenderGlow;
-			spr.pev.renderamt = this.color.a;
+			spr.pev.renderamt = beamColor.a;
 		}
 
 		if( ( @spr = sprite( tr.vecEndPos, beamColor ) ) !is null )
 		{
 			spr.pev.rendermode = kRenderTransAdd;
-			spr.pev.renderamt = this.color.a / 2;
+			spr.pev.renderamt = beamColor.a / 2;
 
 			if( enemy !is null && enemy.IsPlayer() && ( enemy.pev.origin - tr.vecEndPos ).Length() < 64 )
 			{
@@ -312,7 +312,7 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 				m.WriteByte( beamColor.r );
 				m.WriteByte( beamColor.g );
 				m.WriteByte( beamColor.b );
-				m.WriteByte( this.color.a );
+				m.WriteByte( beamColor.a );
 				m.WriteByte( 0 );
 			m.End();
 		}
