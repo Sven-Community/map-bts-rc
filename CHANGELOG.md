@@ -1,3 +1,10 @@
+# 23/12/2026
+- Antidote item will recover lost hp by a parasite enemy, only if used before 30 seconds after being hit.
+- HEV automatically does this without the need of an antidote item or manual activation.
+- Parasites are no longer unable to kill entities. they now does usual slash damage plus the aditional poison. meaning a player can be killed if he gets two hits in a row.
+- monster entities will get DMG_POISON instead when they are attacked by a parasite. as they can't use antidotes as players we though that intoxicating them over time plus the slash damage is a good method for the map RNG to preserve more parasite entities.
+- In previous versions parasites were unable to kill any monster/player. they will now be a more challenging and visible monster.
+
 # 21/12/2026
 - Gave weapon spanner, screwdriver and pipewrench the hability to hack and repair turrets.
 - All players can repair turrets in Relaxed or lower. Scientist can repair in Punished or lower. Maintenance can always repair.

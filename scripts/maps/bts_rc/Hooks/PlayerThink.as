@@ -204,6 +204,8 @@ namespace Hooks
 				player.pev.impulse = 0;
 		}
 
+		gpParasite.PlayerPoisoned( player, data, character );
+
 		float antidoteTime;
 		if( data.get( "antidote", antidoteTime ) && g_Engine.time > antidoteTime )
 		{

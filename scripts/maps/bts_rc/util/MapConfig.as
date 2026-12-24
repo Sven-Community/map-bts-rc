@@ -85,7 +85,7 @@ void RegisterContexts()
 	g_MapConfig.Register( ASRoboGruntBoss() ); // Always active
 	g_MapConfig.Register( ASZombieEngineer() ); // Always active
 	g_MapConfig.Register( gpPanthereyeConfig ); // Always active
-	g_MapConfig.Register( ASParasite() ); // Always active
+	g_MapConfig.Register( gpParasite ); // Always active
 	g_MapConfig.Register( gpSnapbug ); // Always active
 	g_MapConfig.Register( gpZombieGunner ); // Always active
 	g_MapConfig.Register( gpZombieGrenadier ); // Always active

@@ -125,30 +125,67 @@ final class ASParasite : IConfigurable, EntityOverriden
 		return EntityOverridenAction::None;
 	}
 
+	void PlayerPoisoned( CBasePlayer@ player, dictionary@ data, CCharacter@ character )
+	{
+		float duration;
+		if( !data.get( "parasite_duration", duration ) || g_Engine.time > duration )
+		{
+			data.delete( "parasite_dmg" );
+			data.delete( "parasite_time" );
+			data.delete( "parasite_duration" );
+		}
+
+		if( float( data[ "parasite_time" ] ) > g_Engine.time )
+			return;
+
+		data[ "parasite_time" ] = g_Engine.time + 1.0f;
+
+		int parasite_dmg;
+
+		if( !data.get( "parasite_dmg", parasite_dmg ) )
+			return;
+
+		if( parasite_dmg <= 0 )
+		{
+			data.delete( "parasite_dmg" );
+			data.delete( "parasite_time" );
+			data.delete( "parasite_duration" );
+			return;
+		}
+
+		if( !data.exists( "antidote" ) && !character.IsHEV )
+			return;
+
+		int give = Math.min( parasite_dmg, 5 );
+
+		player.TakeHealth( float( give ), DMG::DMG_MEDKITHEAL );
+
+		data[ "parasite_dmg" ] = parasite_dmg - give;
+
+	}
+
 	uint DealsDamage( uint index, CBaseMonster@ monster, DamageInfo@ info ) override
 	{
 		CBaseEntity@ victim = info.pVictim;
+		CBasePlayer@ player;
 
-		if( victim !is null )
+		if( victim !is null && victim.IsPlayer() && ( @player = cast<CBasePlayer@>( victim ) ) !is null )
 		{
-			info.bitsDamageType = DMG::DMG_SLASH;
+			dictionary@ data = player.GetUserData();
 
-			int damage = int( victim.pev.health - 1 );
-			info.flDamage = damage;
-
-			CBasePlayer@ player;
-
-			if( victim.IsPlayer() && ( @player = cast<CBasePlayer@>( victim ) ) !is null )
+			if( !data.exists( "antidote" ) )
 			{
-				info.bitsDamageType |= DMG::DMG_DROWN;
-
-				if( damage > player.m_iDrownDmg )
-				{
-					player.m_iDrownDmg = damage;
-					player.m_iDrownRestored = 0;
-				}
+				float damage = Math.max( info.flDamage, victim.pev.health - 1 );
+				data[ "parasite_dmg" ] = int( Math.clamp( 0, player.pev.max_health, damage - info.flDamage ) );
+				data[ "parasite_duration" ] = g_Engine.time + 30.0f; // After 30 seconds the health is unrecoverable.
+				info.flDamage = damage;
+				// Ignore armor.
+				info.bitsDamageType = DMG::DMG_SNIPER;
 			}
+			return EntityOverridenAction::None;
 		}
+
+		info.bitsDamageType |= DMG::DMG_POISON;
 
 		return EntityOverridenAction::None;
 	}
@@ -204,3 +241,5 @@ final class ASParasite : IConfigurable, EntityOverriden
 		return EntityOverridenAction::Remove;
 	}
 }
+
+ASParasite gpParasite;
