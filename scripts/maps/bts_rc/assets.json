@@ -455,8 +455,6 @@
 		"events/muzzle_saw.txt"
 	],
 	"PrecacheModel": [
-		"sprites/bts_rc/gametitle.spr",
-		"sprites/bts_rc/bts_rc_antidote.spr",
 		"models/bshift/barney_helmet.mdl",
 		"models/bshift/barney_vest.mdl",
 		"models/bts_rc/furniture/lambda.mdl",
@@ -575,7 +573,9 @@
 		"sprites/bts_rc/640hudof02.spr",
 		"sprites/bts_rc/ammo_battery.spr",
 		"sprites/bts_rc/ammo_flare.spr",
+		"sprites/bts_rc/bts_rc_antidote.spr",
 		"sprites/bts_rc/flare_selection.spr",
+		"sprites/bts_rc/gametitle.spr",
 		"sprites/bts_rc/inv_card_maint.spr",
 		"sprites/bts_rc/inv_card_research.spr",
 		"sprites/bts_rc/inv_card_security.spr",
