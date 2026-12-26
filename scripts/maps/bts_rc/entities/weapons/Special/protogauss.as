@@ -508,7 +508,7 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
 
 		ASWeaponProtoGaussConfig@ cfg = @gpWeaponProtoGaussConfig;
 
-		bool hev = util::IsHEV( player );
+		bool hev = g_Characters.Get( player ).HasHEV;
 		float damage = float( cfg.explosion_damage ) * ( hev ? cfg.overcharge_hev_multiplier : 1.0f );
 		Vector origin = player.pev.origin + Vector( 0, 0, 16 );
 
@@ -622,7 +622,7 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
 		bool friendly_fire = gpWeaponProtoGaussConfig.overcharge_friendly_fire;
 
 		// HEV holder: he survives it, everything it kills around him is gibbed
-		bool hev = util::IsHEV( holder );
+		bool hev = g_Characters.Get( holder ).HasHEV;
 
 		CBaseEntity@ entity = null;
 
@@ -782,7 +782,8 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
 		player.SetAnimation( PLAYER_ATTACK1 );
 		PlayAnim( ( Math.RandomLong( 0, 1 ) == 0 ) ? WeaponProtoGaussAnim::Fire : WeaponProtoGaussAnim::Fire2 );
 
-		this.SetCooldown( util::IsTrainedPersonal( player ), AttackType::Primary );
+		Character@ character = g_Characters.Get( player );
+		this.SetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Primary );
 		self.m_flTimeWeaponIdle = g_Engine.time + 1.0f;
 
 		// Time until aftershock 'static discharge' sound

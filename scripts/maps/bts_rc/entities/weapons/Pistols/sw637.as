@@ -180,7 +180,8 @@ class weapon_bts_sw637 : BTS_FireWeapon // disable-line W120
 				return;
 		}
 
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		this.SetCooldown( isTrainedPersonal, type );
 

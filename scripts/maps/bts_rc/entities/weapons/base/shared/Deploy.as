@@ -27,7 +27,7 @@ namespace weapons
 
 		player.set_m_szAnimExtension( config.animation_extension );
 
-		weapon.SendWeaponAnim( config.animation_draw, 0, config.WeaponBody( player, weapon, GetCharacter(player) ) );
+		weapon.SendWeaponAnim( config.animation_draw, 0, config.WeaponBody( player, weapon, g_Characters.Get(player) ) );
 
 		SetCooldown( weapon, player, config.deploy_time );
 

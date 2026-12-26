@@ -26,7 +26,7 @@ namespace Hooks
 		if( gpMap == MAP::TEST_CHAMBER )
 		{
 			// Set random class in test maps for my bots to spawn
-			SetRandomClass( player, { Security, Scientist, Maintenance, Operative, HEV, Hazard } );
+			g_Characters.SetRandomClass( player, { Character::Classification::Security, Character::Classification::Scientist, Character::Classification::Maintenance, Character::Classification::Operative, Character::Classification::HEV, Character::Classification::Hazard } );
 		}
 
 		{

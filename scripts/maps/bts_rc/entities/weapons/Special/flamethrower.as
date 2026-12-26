@@ -116,7 +116,8 @@ class weapon_bts_flamethrower : BTS_FireWeapon // disable-line W120
 	{
 		CBasePlayer@ player = this.owner;
 
-		bool is_trained_personal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool is_trained_personal = ( character.IsSecurity || character.IsOperative );
 		this.SetCooldown( is_trained_personal, AttackType::Primary );
 
 		if( player.pev.waterlevel == 3 )

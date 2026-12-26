@@ -21,7 +21,7 @@ namespace HEVVoice
 {
 	void UpdateAmmo( CBasePlayer@ player, CBasePlayerWeapon@ weapon, int currentAmmo, int reserveAmmo, int maxAmmo )
 	{
-		if( player is null || weapon is null || !util::IsHEV( player ) )
+		if( player is null || weapon is null || !g_Characters.Get( player ).HasHEV )
 			return;
 
 		if( currentAmmo <= 0 && reserveAmmo <= 0 )
@@ -115,7 +115,8 @@ final class ASBullet
 		@this.m_Config = weapon.config;
 		@this.m_WeaponEntity = weapon.Entity;
 
-		this.m_PlayerIsTrainedPersonal = util::IsTrainedPersonal( this.m_Player );
+		Character@ character = g_Characters.Get( this.m_Player );
+		this.m_PlayerIsTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		return this;
 	}

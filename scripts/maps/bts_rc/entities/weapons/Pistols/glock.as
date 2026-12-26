@@ -125,7 +125,8 @@ class weapon_bts_glock : BTS_FireWeapon // disable-line W120
 			}
 		}
 
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		this.SetCooldown( isTrainedPersonal, type );
 

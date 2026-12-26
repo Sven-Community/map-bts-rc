@@ -92,6 +92,8 @@ void RegisterContexts()
 	g_MapConfig.Register( g_MapConfig ); // Always active
 	g_MapConfig.Register( g_DataTracker ); // Always active
 
+	g_MapConfig.Register( g_Characters ); // Last
+
 	if( g_Logger.get() !is null && g_Logger.get().debug.active )
 		g_Logger.get().debug( "Map configuration contexts registered." );
 }
@@ -636,7 +638,6 @@ final class ASMapConfig : IConfigurable
 			m_Logger.get().debug( "Map configuration file loaded." );
 
 		RegisterContexts();
-		this.Register( gpCharactersConfig );
 		this.__ValidateMapConfiguration__();
 
 		if( m_Logger.get() !is null && m_Logger.get().debug.active )

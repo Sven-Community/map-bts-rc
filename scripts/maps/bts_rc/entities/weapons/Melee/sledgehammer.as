@@ -175,7 +175,7 @@ final class ASWeaponSledgeHammerConfig : ASWeaponConfig
 	}
 
 	// Called every player think while this weapon is active, even while attacks are on cooldown
-	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::PlayerThink( player, weapon, character );
 
@@ -440,7 +440,8 @@ final class weapon_bts_sledgehammer : BTS_MeleeCharge // disable-line W120
 		TraceResult tr;
 		CBaseEntity@ hit;
 
-		bool is_trained_personal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool is_trained_personal = ( character.IsSecurity || character.IsOperative );
 
 		switch( type )
 		{

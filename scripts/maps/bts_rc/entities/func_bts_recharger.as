@@ -126,9 +126,9 @@ final class func_bts_recharger : ScriptBaseEntity
 		dictionary@ data = activator.GetUserData();
 		float cooldown = float( data[ "recharger_cooldown" ] );
 
-		auto character = GetCharacter(player);
+		Character@ character = g_Characters.Get( player );
 
-		if( self.pev.iuser1 <= 0 || character is null || ( !character.IsHazard && !character.IsHEV ) || player.pev.armorvalue >= player.pev.armortype )
+		if( self.pev.iuser1 <= 0 || ( !character.HasHazard && !character.HasHEV ) || player.pev.armorvalue >= player.pev.armortype )
 		{
 			if( cooldown <= g_Engine.time )
 			{

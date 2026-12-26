@@ -41,6 +41,7 @@ namespace weapons
 
 	float SetCooldown( CBasePlayerWeapon@ weapon, CBasePlayer@ player, AttackType type, ASWeaponConfig@ config )
 	{
-		return weapons::SetCooldown( weapon, player, config.GetCooldown( util::IsTrainedPersonal( player ), type ) );
+		Character@ character = g_Characters.Get( player );
+		return weapons::SetCooldown( weapon, player, config.GetCooldown( ( character.IsSecurity || character.IsOperative ), type ) );
 	}
 }

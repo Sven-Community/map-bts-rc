@@ -36,9 +36,9 @@ namespace Hooks
 
 		string message;
 
-		auto character = GetCharacter(player);
+		Character@ character = g_Characters.Get( player );
 
-		if( character is null )
+		if( !character.IsPlaying )
 		{
 			snprintf( message, "[Spectator] %1: %2\n", player.pev.netname, content );
 			ChatColor::SayAll( player, ChatColor::Color::Blue, message );
@@ -47,12 +47,12 @@ namespace Hooks
 
 		if( player.IsAlive() )
 		{
-			snprintf( message, "[%1] %2: %3\n", Classification::ToString( character.Classify ), player.pev.netname, content );
+			snprintf( message, "[%1] %2: %3\n", Character::Classification::ToString( character.Classify ), player.pev.netname, content );
 			ChatColor::SayAll( player, ChatColor::Color::Green, message );
 		}
 		else
 		{
-			snprintf( message, "[%1] (dead) %2: %3\n", Classification::ToString( character.Classify ), player.pev.netname, content );
+			snprintf( message, "[%1] (dead) %2: %3\n", Character::Classification::ToString( character.Classify ), player.pev.netname, content );
 			ChatColor::SayAll( player, ChatColor::Color::Red, message );
 		}
 

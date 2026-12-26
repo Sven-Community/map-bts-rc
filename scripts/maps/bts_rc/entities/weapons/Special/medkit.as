@@ -58,7 +58,7 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
 		return false;
 	}
 
-	void WeaponEquiped( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponEquiped( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::WeaponEquiped( player, weapon, character );
 
@@ -94,13 +94,13 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
 		}
 	}
 
-	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::WeaponDeploy( player, weapon, character );
 		weapons::Deploy( weapon, player, gpWeaponMedkitConfig );
 	}
 
-	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		weapon.PrimaryAttack();
 
@@ -118,10 +118,10 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
 		if( int( Difficulty::Level() ) <= this.revive_max_difficulty )
 			return true;
 
-		return ( util::GetBaseClass( player ) == Classification::Scientist );
+		return ( g_Characters.Get( player ).ClassifyBase == Character::Classification::Scientist );
 	}
 
-	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		if( !this.CanRevive( player ) )
 		{
@@ -136,7 +136,7 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
 		weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Secondary ) );
 	}
 
-	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Tertiary ) );
 

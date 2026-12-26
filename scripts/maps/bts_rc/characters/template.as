@@ -1,0 +1,133 @@
+
+/*
+Author: Mikk
+*/
+
+namespace Character
+{
+	class T
+	{
+		protected
+			weakref<Logger> m_Logger = Logger::Shared( "Character" );
+
+		protected
+			Classification m_Classify = Classification::Unset;
+
+		const Character::Classification& get_ClassifyBase() const property
+		{
+			return this.m_ClassifyBase;
+		}
+
+		protected
+			Classification m_ClassifyBase = Classification::Unset;
+
+		const Character::Classification& get_Classify() const property
+		{
+			return this.m_Classify;
+		}
+
+		protected
+			ASVoiceProfile@ m_Voices;
+
+		ASVoiceProfile@ get_Voices() property
+		{
+			return @this.m_Voices;
+		}
+
+		protected
+			int m_VoicePitch;
+
+		const int get_VoicePitch() const property
+		{
+			return this.m_VoicePitch;
+		}
+
+		protected
+			Hands m_Hands;
+
+		const Hands& get_HandsGroup() const property
+		{
+			return this.m_Hands;
+		}
+
+		protected
+			string m_Name;
+
+		const string& get_Name() const property
+		{
+			return this.m_Name;
+		}
+
+		virtual void SetClass( const Character::Classification&in classify )
+		{
+			this.m_Classify = classify;
+		}
+
+		T( meta_api::json::v2::json@ config )
+		{
+			this.m_Name = config.Name;
+			this.m_Classify = this.m_ClassifyBase = Classification( int( config[ "classify" ] ) );
+			this.m_Hands = Hands( int( config[ "hands" ] ) );
+			this.m_VoicePitch = config.ValueOrDefault( "pitch", 100, false, false );
+
+			string voiceProfile;
+			if( !config.Get( "voice", voiceProfile ) || ( @this.m_Voices = g_Characters.GetVoiceProfile( voiceProfile ) ) is null )
+			{
+				switch( this.m_Classify )
+				{
+					case Classification::Operative:
+					case Classification::Security:
+					{
+						@this.m_Voices = g_Characters.GetVoiceProfile( "barney" );
+						break;
+					}
+					case Classification::Maintenance:
+					{
+						@this.m_Voices = g_Characters.GetVoiceProfile( "construction" );
+						break;
+					}
+					case Classification::HEV:
+					{
+						@this.m_Voices = g_Characters.GetVoiceProfile( "helmet" );
+						break;
+					}
+					case Classification::Hazard:
+					{
+						@this.m_Voices = g_Characters.GetVoiceProfile( "cleansuit" );
+						break;
+					}
+					case Classification::Scientist:
+					default:
+					{
+						@this.m_Voices = g_Characters.GetVoiceProfile( "scientist" );
+						break;
+					}
+				}
+			}
+
+			string model;
+			snprintf( model, "models/player/%1/%1.mdl", this.m_ModelName, this.m_ModelName );
+			g_Game.PrecacheModel( model );
+
+			string thumbnail;
+			snprintf( thumbnail, "models/player/%1/%1.bmp", this.m_ModelName, this.m_ModelName );
+			g_Game.PrecacheGeneric( thumbnail );
+
+			g_Characters.Templates[ int( this.m_Classify ) ].insertLast( this );
+
+			if( m_Logger.get() !is null && m_Logger.get().debug.active )
+			{
+				m_Logger.get().debug( "Registering character \"{}\"\n\tclassify={} \"{}\"\n\thands={} \"{}\"\n\tvoice=\"{}\"\n\tpitch={}\n\tindex={}", {
+					this.m_ModelName,
+					this.m_Classify,
+					Classification::ToString( this.m_Classify ),
+					this.m_Hands,
+					Hands::ToString( this.m_Hands ),
+					( this.m_Voices is null ? String::EMPTY_STRING : this.m_Voices.Name ),
+					this.m_VoicePitch,
+					( g_Characters.Templates[ int( this.m_Classify ) ].length() - 1 )
+				} );
+			}
+		}
+	}
+}

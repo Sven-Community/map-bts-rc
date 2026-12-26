@@ -152,19 +152,19 @@ final class ASAlliedMachinery : EntityOverriden, IConfigurable
 		bool canHack;
 		bool canRepair;
 
-		const Classification classify = util::GetBaseClass( player );
+		Character@ character = g_Characters.Get( player );
 
-		switch( classify )
+		switch( character.ClassifyBase )
 		{
-			case Classification::Security:
-			case Classification::Operative:
+			case Character::Classification::Security:
+			case Character::Classification::Operative:
 			{
 				// Security can repair in Relaxed or lesser
 				if( Difficulty::Level() <= Difficulty::Relaxed )
 					canRepair = true;
 				break;
 			}
-			case Classification::Maintenance:
+			case Character::Classification::Maintenance:
 			{
 				// Maintenance can not hack in Relaxed or lesser
 				if( Difficulty::Level() <= Difficulty::Medium )
@@ -172,7 +172,7 @@ final class ASAlliedMachinery : EntityOverriden, IConfigurable
 				canRepair = true;
 				break;
 			}
-			case Classification::Scientist:
+			case Character::Classification::Scientist:
 			{
 				// Scientist can not repair in Punished or lesser
 				if( Difficulty::Level() <= Difficulty::Punished )
@@ -199,8 +199,6 @@ final class ASAlliedMachinery : EntityOverriden, IConfigurable
 
 		if( tr.pHit is null || ( @target = g_EntityFuncs.Instance( tr.pHit ) ) is null || !target.IsAlive() )
 			return false;
-
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
 
 		int index;
 

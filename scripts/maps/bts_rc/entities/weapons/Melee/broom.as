@@ -101,7 +101,8 @@ class weapon_bts_broom : BTS_MeleeWeapon // disable-line W120
 
 		bool miss = this.Hit( tr, type, hit, false );
 
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		this.SetCooldown( isTrainedPersonal, miss, type );
 

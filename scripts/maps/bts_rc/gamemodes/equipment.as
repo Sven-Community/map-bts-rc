@@ -183,7 +183,7 @@ final class ASEquipmentCharacter
 	// dictionary constructor
 	ASEquipmentCharacter() {}
 
-	ASEquipmentCharacter( const Classification&in classification, meta_api::json::v2::json@ config )
+	ASEquipmentCharacter( const Character::Classification&in classification, meta_api::json::v2::json@ config )
 	{
 		// Get random sets
 		meta_api::json::v2::json@ sets = config[ "sets" ];
@@ -423,7 +423,7 @@ final class ASEquipmentConfig : IConfigurable
 
 	private array<ASEquipmentCharacter@> m_Characters;
 
-	// Return the list of character equipents where the index ordering equals to Classification enum.
+	// Return the list of character equipents where the index ordering equals to Character::Classification enum.
 	const array<ASEquipmentCharacter@>@ get_Characters()
 	{
 		return this.m_Characters;
@@ -456,7 +456,7 @@ final class ASEquipmentConfig : IConfigurable
 
 	void Equip( CBasePlayer@ player )
 	{
-		ASEquipmentCharacter@ equipmentCharacter = this.m_Characters[ util::GetClass( player ) ];
+		ASEquipmentCharacter@ equipmentCharacter = this.m_Characters[ g_Characters.Get( player ).Classify ];
 		equipmentCharacter.Equip( player );
 	}
 
@@ -485,12 +485,12 @@ final class ASEquipmentConfig : IConfigurable
 			meta_api::json::v2::json@ characters = config[ "characters" ];
 
 			this.m_Characters = {
-				@ASEquipmentCharacter( Classification::Security, characters[0] ),
-				@ASEquipmentCharacter( Classification::Scientist, characters[1] ),
-				@ASEquipmentCharacter( Classification::Maintenance, characters[2] ),
-				@ASEquipmentCharacter( Classification::HEV, characters[3] ),
-				@ASEquipmentCharacter( Classification::Hazard, characters[4] ),
-				@ASEquipmentCharacter( Classification::Operative, characters[5] )
+				@ASEquipmentCharacter( Character::Classification::Security, characters[0] ),
+				@ASEquipmentCharacter( Character::Classification::Scientist, characters[1] ),
+				@ASEquipmentCharacter( Character::Classification::Maintenance, characters[2] ),
+				@ASEquipmentCharacter( Character::Classification::HEV, characters[3] ),
+				@ASEquipmentCharacter( Character::Classification::Hazard, characters[4] ),
+				@ASEquipmentCharacter( Character::Classification::Operative, characters[5] )
 			};
 		}
 

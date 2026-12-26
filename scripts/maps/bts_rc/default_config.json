@@ -71,6 +71,7 @@
 			"bts_barney2": {
 				"classify": 0,
 				"hands": 7,
+				"pitch": 94,
 				"voice": "barney"
 			},
 			"bts_barney3": {
@@ -231,16 +232,19 @@
 			"bts_otis": {
 				"classify": 0,
 				"hands": 0,
+				"pitch": 94,
 				"voice": "barney"
 			},
 			"bts_otis2": {
 				"classify": 0,
 				"hands": 0,
+				"pitch": 94,
 				"voice": "barney"
 			},
 			"bts_otis_blk": {
 				"classify": 0,
 				"hands": 7,
+				"pitch": 94,
 				"voice": "barney"
 			},
 			"bts_scientist": {
@@ -256,6 +260,7 @@
 			"bts_scientist3": {
 				"classify": 1,
 				"hands": 3,
+				"pitch": 94,
 				"voice": "scientist"
 			},
 			"bts_scientist4": {
@@ -2358,26 +2363,6 @@
 		"struggle_max": 100
 	},
 	"monster_snapbug": {
-		"arrs_immune": [
-			"bts_barney",
-			"bts_barney2",
-			"bts_cleansuit",
-			"bts_construction",
-			"bts_construction3",
-			"bts_helmet",
-			"bts_op",
-			"bts_op2",
-			"bts_op_back",
-			"bts_op_free",
-			"bts_op_hgrunt",
-			"bts_op_otis",
-			"bts_op_otis2",
-			"bts_op_vet",
-			"bts_otis",
-			"bts_otis2",
-			"bts_otis_blk",
-			"bts_vet"
-		],
 		"damage_attached": 1.0,
 		"damage_bite": 10.0,
 		"damage_time": [

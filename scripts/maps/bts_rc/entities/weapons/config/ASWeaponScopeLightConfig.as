@@ -99,14 +99,14 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
 		return false;
 	}
 
-	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		this.ToggleZoom( player, weapon );
-		weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Secondary ) + 0.3f );
+		weapons::SetCooldown( weapon, player, this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Secondary ) + 0.3f );
 		ASWeaponConfig::WeaponSecondaryAttack( player, weapon, character );
 	}
 
-	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::PlayerThink( player, weapon, character );
 

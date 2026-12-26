@@ -110,7 +110,8 @@ final class weapon_bts_poolstick : BTS_MeleeWeapon // disable-line W120
 
 		bool miss = this.Hit(tr, type, hit);
 
-		bool is_trained_personal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool is_trained_personal = ( character.IsSecurity || character.IsOperative );
 
 		this.SetCooldown( is_trained_personal, miss, type );
 

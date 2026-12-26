@@ -81,7 +81,7 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
 		return 0;
 	}
 
-	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, this.hands_group + 1, weapon.pev.iuser1 );
 
@@ -122,7 +122,7 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
 	{
 		weapon.pev.iuser1 = ( weapon.pev.iuser1 == 1 ? 0 : 1 );
 		SetCooldown( is_trained_personal, type, weapon, player );
-		weapon.SendWeaponAnim( this.laser_animation, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
+		weapon.SendWeaponAnim( this.laser_animation, 0, this.WeaponBody( player, weapon, g_Characters.Get( player ) ) );
 	}
 
 	void ForceLaserOff( CBasePlayer@ player, CBasePlayerWeapon@ weapon )
@@ -151,7 +151,7 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
 		return cone;
 	}
 
-	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::WeaponHolster( player, weapon, character );
 
@@ -168,14 +168,14 @@ abstract class ASWeaponLaserConfig : ASWeaponConfig
 		}
 	}
 
-	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::WeaponDeploy( player, weapon, character );
 		weapon.pev.iuser1 = 1;
 		weapon.pev.fuser1 = g_Engine.time + this.deploy_time;
 	}
 
-	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::PlayerThink( player, weapon, character );
 

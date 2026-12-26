@@ -62,7 +62,7 @@ final class ASWeaponSpannerConfig : ASWeaponConfig
 		ASWeaponConfig::Precache();
 	}
 
-	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		if( ThrowMelee()
 		.SetPlayer( player )
@@ -73,7 +73,7 @@ final class ASWeaponSpannerConfig : ASWeaponConfig
 		.SetOffset( 10, 6, 20 )
 		.SetDamage( this.tertiary_damage )
 		.SetDelay( 0.3f )
-		.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+		.SetCooldown( this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Tertiary ) )
 		.SetDecal( DECAL_BIGSHOT5 )
 		.SetModel( this.world_model )
 		.SetHitSound( "weapons/cbar_hit1.wav" )
@@ -84,16 +84,16 @@ final class ASWeaponSpannerConfig : ASWeaponConfig
 		}
 	}
 
-	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		this.WeaponTertiaryAttack( player, weapon, character );
 	}
 
-	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		if( gpAlliedMachinery !is null && gpAlliedMachinery.CheckTarget( player, weapon ) )
 		{
-			weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary ) );
+			weapons::SetCooldown( weapon, player, this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Primary ) );
 			weapon.SendWeaponAnim( WeaponSpannerAnim::Attack1, 0, this.WeaponBody( player, weapon, character ) );
 		}
 		else
@@ -137,7 +137,8 @@ class weapon_bts_spanner : BTS_MeleeWeapon // disable-line W120
 
 		bool miss = this.Hit( tr, AttackType::Primary, hit, false );
 
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		this.SetCooldown( isTrainedPersonal, miss, AttackType::Primary );
 

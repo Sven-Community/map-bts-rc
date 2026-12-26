@@ -568,7 +568,7 @@ abstract class ASWeaponConfig : IConfigurable
 	// Called when the weapon wants to send some aniamtion.
 	// This base class calls the WeaponBody overload without int group, int body to set the proper hands.
 	// Override that method and return ASWeaponConfig::WeaponBody( player, weapon, character );
-	const int WeaponBody( int group, int body, CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	const int WeaponBody( int group, int body, CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character )
 	{
 		weapon.pev.body = g_ModelFuncs.SetBodygroup( this.view_model_index, weapon.pev.body, group, body );
 		return this.WeaponBody( player, weapon, character );
@@ -577,9 +577,9 @@ abstract class ASWeaponConfig : IConfigurable
 	// Called when the weapon wants to send some animation.
 	// This base class implements the hand selection body group.
 	// Override this method and return ASWeaponConfig::WeaponBody( player, weapon, character );
-	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character )
 	{
-		Hands handGroup = ( character !is null ? character.HandsGroup : Hands::Gray );
+		Character::Hands handGroup = character.HandsGroup;
 
 		// Set the correct bodygroup for character hands in the given hands_group.
 		// Most of the weapons has it in the bodygroup 1s
@@ -589,7 +589,7 @@ abstract class ASWeaponConfig : IConfigurable
 	}
 
 	// Called when the weapon is deployed. this is too late!
-	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character )
 	{
 		if( g_WeaponsConfig.display_weapon_info )
 		{
@@ -621,15 +621,15 @@ abstract class ASWeaponConfig : IConfigurable
 	}
 
 	// Called at CollectedHook
-	void WeaponEquiped( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+	void WeaponEquiped( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) { }
 
 	// Called just before WeaponDeploy at this class
-	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) { }
 
 	// Pre call of PrimaryAttack
-	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character )
 	{
-		if( character.IsHEV )
+		if( character.HasHEV )
 		{
 			if( this.max_clip != WEAPON_NOCLIP )
 			{
@@ -649,9 +649,9 @@ abstract class ASWeaponConfig : IConfigurable
 	}
 
 	// Pre call of SecondaryAttack
-	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character )
 	{
-		if( character.IsHEV )
+		if( character.HasHEV )
 		{
 			if( weapon.m_iSecondaryAmmoType > 0 )
 			{
@@ -664,12 +664,12 @@ abstract class ASWeaponConfig : IConfigurable
 	}
 
 	// Pre call of TertiaryAttack
-	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character )
 	{
 	}
 
 	// PlayerThink call after Weapon's deploy and attack methods of this class has been called
-	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character )
 	{
 		// 5.27 doesn't force pev->body through SendWeaponAnim so we do this hack in the meanwhile
 		if( gpGameVersion == 526 && !this.IsCustomWeapon() )

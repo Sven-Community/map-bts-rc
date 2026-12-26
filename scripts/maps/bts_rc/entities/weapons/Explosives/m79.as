@@ -80,7 +80,8 @@ class weapon_bts_m79 : BTS_FireWeapon // disable-line W120
 	{
 		CBasePlayer@ player = this.owner;
 
-		this.SetCooldown( util::IsTrainedPersonal( this.owner ), AttackType::Primary );
+		Character@ character = g_Characters.Get( this.owner );
+		this.SetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Primary );
 
 		if( player.pev.waterlevel == WATERLEVEL_HEAD || self.m_iClip <= 0 )
 			return;

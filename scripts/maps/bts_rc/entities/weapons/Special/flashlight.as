@@ -138,7 +138,8 @@ final class weapon_bts_flashlight : BTS_MeleeWeapon // disable-line W120
 
 		bool miss = this.Hit( tr, type, hit );
 
-		this.SetCooldown( util::IsTrainedPersonal( player ), miss, type );
+		Character@ character = g_Characters.Get( player );
+		this.SetCooldown( ( character.IsSecurity || character.IsOperative ), miss, type );
 
 		switch( ( m_iSwing++ ) % 3 )
 		{

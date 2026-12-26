@@ -124,7 +124,8 @@ abstract class BTS_ThrowableWeapon : BTS_Weapon
 			return;
 		}
 
-		weapons::SetCooldown( self, player, config.GetCooldown( util::IsTrainedPersonal( player ), this.m_ThrowType ) );
+		Character@ character = g_Characters.Get( player );
+		weapons::SetCooldown( self, player, config.GetCooldown( ( character.IsSecurity || character.IsOperative ), this.m_ThrowType ) );
 
 		self.m_flTimeWeaponIdle += delay;
 	}

@@ -29,41 +29,13 @@ namespace Hooks
 		if( player is null )
 			return HOOK_CONTINUE;
 
-		auto character = GetCharacter(player);
-
-		if( character is null )
-			return HOOK_CONTINUE;
+		Character@ character = g_Characters.Get( player );
 
 		env_flame::IgniteCheck( info );
 
 		character.TakeDamage( player, info );
 
 		EntityOverriden::CallDealsDamage( info );
-
-		if( info.flDamage > 0 )
-		{
-
-			// CBasePlayer::m_LastHitGroup is always zero in dis stupid game.
-			// if( player.m_LastHitGroup == HITGROUP_CHEST && !player.FInViewCone( info.pAttacker ) )
-
-			dictionary@ data = player.GetUserData();
-
-			if( info.flDamage > 0 && info.pAttacker !is null )
-			{
-				Handle::ScriptEntity@ snapbug;
-
-				if( data.get( "snapbugged", @snapbug ) && snapbug !is null )
-				{
-					CBaseEntity@ snapbugEntity = snapbug.toEntity;
-
-					if( snapbugEntity !is null && !Player::IsFacing( player, info.pAttacker, 0.5 ) )
-					{
-						TraceResult tr = g_Utility.GetGlobalTrace();
-						snapbugEntity.TraceAttack( info.pAttacker.pev, info.flDamage, g_vecZero, tr, info.bitsDamageType );
-					}
-				}
-			}
-		}
 
 		return HOOK_CONTINUE;
 	}

@@ -20,7 +20,8 @@ namespace weapons
 	// Hit ahead. return whatever it was a hit or a miss. automatically damages the target with config data
 	bool Hit( CBasePlayerWeapon@ weapon, CBasePlayer@ player, TraceResult&out tr, AttackType type, CBaseEntity@&out hit, ASWeaponConfig@ config, bool Shove = false )
 	{
-		bool isTrainedPersonal = util::IsTrainedPersonal(player);
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		Math.MakeVectors( player.pev.v_angle );
 		Vector vecSrc = player.GetGunPosition();
