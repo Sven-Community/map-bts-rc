@@ -54,6 +54,8 @@ class item_bts_hevbattery : BTS_Item
 			player.SetSuitUpdate( szcharge, false, 30 );
 		}
 
+		player.pev.armorvalue = Math.min( player.pev.armortype, player.pev.armorvalue + GetEquipmentAmount() );
+
 		g_EntityFuncs.Remove( m_Sprite );
 
 		PickupObject( player, "item_battery" );
