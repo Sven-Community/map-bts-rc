@@ -37,8 +37,6 @@ class item_bts_helmet : BTS_Item
 		if( player is null || character is null || character.IsHEV || character.IsHazard )
 			return false;
 
-		//player.pev.armorvalue = Math.min( player.pev.armortype, player.pev.armorvalue + GetEquipmentAmount() );
-
 		PickupObject( player, "suit_empty" );
 
 		return true;

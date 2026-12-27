@@ -30,8 +30,6 @@ class item_bts_sprayaid : BTS_Item
 		if( !IsValid( other ) || other.pev.health >= other.pev.max_health )
 			return false;
 
-		//other.pev.health = Math.min( other.pev.max_health, other.pev.health + GetEquipmentAmount() );
-
 		PickupObject( cast<CBasePlayer@>(other), "item_healthkit" );
 
 		return true;
