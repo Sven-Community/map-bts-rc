@@ -185,6 +185,7 @@ abstract class BTS_Item : ScriptBasePlayerAmmoEntity
 		self.pev.sequence = seq;
 	}
 
+// Remove this line due to dynamic equipment handles it. there's a PR open that will fix it when 5.27 release -- Mikk
 /*
 	int GetEquipmentAmount()
 	{
