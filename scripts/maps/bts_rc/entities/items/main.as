@@ -185,6 +185,7 @@ abstract class BTS_Item : ScriptBasePlayerAmmoEntity
 		self.pev.sequence = seq;
 	}
 
+/*
 	int GetEquipmentAmount()
 	{
 		const ASDynamicEquipmentData@ data = gpDynamicEquipment.Find( self.GetClassname() );
@@ -194,6 +195,7 @@ abstract class BTS_Item : ScriptBasePlayerAmmoEntity
 
 		return data.get( gpDynamicEquipment.forcenumplayers );
 	}
+*/
 
 	// Whatever player is not null, is a player and is alive
 	bool IsValid( CBaseEntity@ player )
