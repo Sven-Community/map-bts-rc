@@ -2,6 +2,12 @@
 
 Thank you for your interest in contributing to the simulation! This repository contains the maps, custom weapons, entity overriders, and custom game logic for the Sven Co-op mod.
 
+> [!CAUTION]
+> **Strict No-AI Policy for `scripts/`:**
+> Do **not** submit AI-generated or AI-assisted code for anything inside the `scripts/` directory. These AngelScript files may be included in the official Steam release, and we must keep the game completely free of AI-generated content.
+>
+> *Note: AI tools are allowed for auxiliary workspace files such as `src/` (Python tools), `docs/` (website), `wiki/` (documentation), `.github/`, and `.vscode/`.*
+
 To ensure quality and consistency across all community contributions, please follow these guidelines and conventions.
 
 ---
