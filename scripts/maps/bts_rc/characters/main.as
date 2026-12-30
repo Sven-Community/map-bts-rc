@@ -150,7 +150,7 @@ final class ASPlayerCharactersConfig : IConfigurable
 		return player.GetUserData().delete( "character" );
 	}
 
-	bool Set( CBasePlayer@ player, Character::Classification classify )
+	void Set( CBasePlayer@ player, Character::Classification classify )
 	{
 		this.Get( player ).SetClass( classify );
 	}
@@ -236,22 +236,22 @@ final class ASPlayerCharactersConfig : IConfigurable
 
 		g_ClassSelectionMenu.AddOption()
 			.SetCallback( @TextMenu::v1::MenuOptionSelect( function( CBasePlayer@ player, TextMenu::v1::MenuOption@ option ) {
-				SetClass( player, Character::Classification::Scientist );
+				g_Characters.Set( player, Character::Classification::Scientist );
 			} ) ).Text.ColorWhite().Write( "Scientist" ).ColorGreen();
 
 		g_ClassSelectionMenu.AddOption()
 			.SetCallback( @TextMenu::v1::MenuOptionSelect( function( CBasePlayer@ player, TextMenu::v1::MenuOption@ option ) {
-				SetClass( player, Character::Classification::Security );
+				g_Characters.Set( player, Character::Classification::Security );
 			} ) ).Text.ColorCyan().Write( "Security" ).ColorGreen();
 
 		g_ClassSelectionMenu.AddOption()
 			.SetCallback( @TextMenu::v1::MenuOptionSelect( function( CBasePlayer@ player, TextMenu::v1::MenuOption@ option ) {
-				SetClass( player, Character::Classification::Maintenance );
+				g_Characters.Set( player, Character::Classification::Maintenance );
 			} ) ).Text.ColorYellow().Write( "Maintenance" ).ColorGreen();
 
 		g_ClassSelectionMenu.AddOption()
 			.SetCallback( @TextMenu::v1::MenuOptionSelect( function( CBasePlayer@ player, TextMenu::v1::MenuOption@ option ) {
-				SetClass( player, Character::Classification::Operative );
+				g_Characters.Set( player, Character::Classification::Operative );
 			} ) ).Text.ColorRed().Write( "Operative" ).ColorGray();
 
 		return true;

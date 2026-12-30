@@ -12,7 +12,7 @@ final class ASVoice
 	private
 		float m_Cooldown;
 
-	const float get_Cooldown() const property
+	float get_Cooldown() property
 	{
 		return this.m_Cooldown;
 	}
@@ -20,7 +20,7 @@ final class ASVoice
 	private
 		float m_Volume;
 
-	const float get_Volume() const property
+	float get_Volume() property
 	{
 		return this.m_Volume;
 	}
@@ -28,17 +28,9 @@ final class ASVoice
 	private
 		array<string>@ m_Voices;
 
-	const array<string>@ get_Voices() const property
+	const array<string>@ get_Voices() property
 	{
 		return this.m_Voices;
-	}
-
-	private
-		string m_LastUsed;
-
-	const string& get_LastUsed() const property
-	{
-		return this.m_LastUsed;
 	}
 
 	ASVoice( const string&in label, float cooldown, float volume, array<string>@ sounds )
@@ -68,9 +60,17 @@ final class ASVoice
 		if( this.m_Voices.length() <= 0 )
 			return false;
 
-		this.m_LastUsed = this.m_Voices[ Math.RandomLong( 0, this.m_Voices.length() - 1 ) ];
-
-		g_SoundSystem.PlaySound( player.edict(), CHAN_VOICE, this.LastUsed, this.Volume, ATTN_NORM, 0, character.VoicePitch, 0, true, player.GetOrigin() );
+		g_SoundSystem.PlaySound(
+			player.edict(), CHAN_VOICE,
+			this.m_Voices[ Math.RandomLong( 0, this.m_Voices.length() - 1 ) ],
+			this.Volume,
+			ATTN_NORM,
+			0,
+			character.VoicePitch,
+			0,
+			true,
+			player.GetOrigin()
+		);
 
 		data[ this.m_Type ] = g_Engine.time + this.Cooldown;
 
@@ -102,10 +102,16 @@ final class ASVoiceProfile
 		{
 			meta_api::json::v2::json@ voiceSettings = config[ui];
 
-			array<string>@ sounds;
-			meta_api::json::v2::fmt::ToArray( voiceSettings[ "sounds" ], sounds );
+			meta_api::json::v2::json@ soundsObject = voiceSettings[ "sounds" ];
+			const uint soundsLength = soundsObject.Length();
+			array<string>@ sounds = {};
 
-			this.m_Voices[ voiceSettings.Name ] = ASVoice(
+			for( uint ui2 = 0; ui2 < soundsLength; ui2++ )
+			{
+				sounds.insertLast( string( soundsObject[ui2] ) );
+			}
+
+			@this.m_Voices[ voiceSettings.Name ] = ASVoice(
 				voiceSettings.Name,
 				voiceSettings.ValueOrDefault( "cooldown", 0.1f, false, false ),
 				voiceSettings.ValueOrDefault( "volume", 1.0f, false, false ),
@@ -114,12 +120,12 @@ final class ASVoiceProfile
 		}
 	}
 
-	const string& get_Name() const property
+	const string& get_Name() property
 	{
 		return this.m_Name;
 	}
 
-	const ASVoice@ GetVoices( const string&in label ) const
+	ASVoice@ GetVoices( const string&in label )
 	{
 		ASVoice@ voices;
 

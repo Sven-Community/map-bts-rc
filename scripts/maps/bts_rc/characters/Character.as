@@ -40,7 +40,7 @@ void SerPlayerDurability( CBasePlayer@ player, float health, float armor )
 	player.pev.health = Math.min( player.pev.health, player.pev.max_health );
 }
 
-void UpdatePlayerData( CBasePlayer@ player, const Classification&in classify )
+void UpdatePlayerData( CBasePlayer@ player, const Character::Classification&in classify )
 {
 	if( Difficulty::HellBound() )
 	{
@@ -51,10 +51,15 @@ void UpdatePlayerData( CBasePlayer@ player, const Classification&in classify )
 
 	switch( classify )
 	{
-		case Classification::HEV: SerPlayerDurability( player, 100, 100 ); break;
-		case Classification::Hazard: SerPlayerDurability( player, 50, 50 ); break;
+		case Character::Classification::HEV: SerPlayerDurability( player, 100, 100 ); break;
+		case Character::Classification::Hazard: SerPlayerDurability( player, 50, 50 ); break;
 		default: SerPlayerDurability( player, 50, 50 ); break;
 	}
+}
+
+void UpdatePlayerData( CBasePlayer@ player )
+{
+	UpdatePlayerData( player, g_Characters.Get( player ).Classify );
 }
 
 final class Character : Character::T
@@ -62,7 +67,7 @@ final class Character : Character::T
 	private
 		Handle::Player m_Owner;
 
-	CBasePlayer@ get_Player() const property
+	CBasePlayer@ get_Player() property
 	{
 		return this.m_Owner.toPlayer;
 	}
@@ -73,7 +78,7 @@ final class Character : Character::T
 		g_DataTracker.Track( player );
 	}
 
-	const string get_ModelName() const property
+	const string get_ModelName() property
 	{
 		string model;
 		snprintf( model, "models/player/%1/%1.mdl", this.m_Name, this.m_Name );
@@ -136,48 +141,48 @@ final class Character : Character::T
 	}
 
 	/// Is the player wearing a HEV suit?
-	bool get_HasHEV() const property
+	bool get_HasHEV() property
 	{
 		return ( this.Classify == Character::Classification::HEV );
 	}
 
 	/// Is the player wearing a Hazard suit?
-	bool get_HasHazard() const property
+	bool get_HasHazard() property
 	{
 		return ( this.Classify == Character::Classification::Hazard );
 	}
 
-	bool get_IsScientist() const property
+	bool get_IsScientist() property
 	{
 		return ( this.Classify == Character::Classification::Scientist );
 	}
 
-	bool get_IsSecurity() const property
+	bool get_IsSecurity() property
 	{
 		return ( this.Classify == Character::Classification::Security );
 	}
 
-	bool get_IsMaintenance() const property
+	bool get_IsMaintenance() property
 	{
 		return ( this.Classify == Character::Classification::Maintenance );
 	}
 
-	bool get_IsOperative() const property
+	bool get_IsOperative() property
 	{
 		return ( this.Classify == Character::Classification::Operative );
 	}
 
-	bool get_IsPlaying() const property
+	bool get_IsPlaying() property
 	{
 		return ( this.Classify != Character::Classification::Unset );
 	}
 
-	bool get_HasArmorChestplate() const property
+	bool get_HasArmorChestplate() property
 	{
 		return Character::IsArmored( this.m_Name );
 	}
 
-	bool get_HasArmorHelmet() const property
+	bool get_HasArmorHelmet() property
 	{
 		return Character::IsArmored( this.m_Name );
 	}

@@ -74,13 +74,14 @@ final class ASAlliedMachinery : EntityOverriden, IConfigurable
 	private
 		int[] __hitsForHacking__(2);
 
+	// -TODO This is wrong. initialize propertly, once, and not at 3AM.
 	int get_HackHitsRequired() property
 	{
 #if SERVER
 		if( true ) // Allow runtime difficulty changes on testing.
-			return util::ScaleDifficulty( this.__hitsForHacking__[0], this.__hitsForHacking__[1] );
+			return int( util::ScaleDifficulty( this.__hitsForHacking__[0], this.__hitsForHacking__[1] ) );
 #endif
-		this.__hitsForHacking__ = { util::ScaleDifficulty( this.__hitsForHacking__[0], this.__hitsForHacking__[1] ) };
+		this.__hitsForHacking__ = { int( util::ScaleDifficulty( this.__hitsForHacking__[0], this.__hitsForHacking__[1] ) ) };
 		return this.__hitsForHacking__[0];
 	}
 

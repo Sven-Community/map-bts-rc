@@ -7,13 +7,16 @@ namespace Character
 {
 	class T
 	{
+		// Explicit constructor because this language sucks ass and doesn't care of it's child class implementing one.
+		T() {}
+
 		protected
 			weakref<Logger> m_Logger = Logger::Shared( "Character" );
 
 		protected
 			Classification m_Classify = Classification::Unset;
 
-		const Character::Classification& get_ClassifyBase() const property
+		const Character::Classification& get_ClassifyBase() property
 		{
 			return this.m_ClassifyBase;
 		}
@@ -21,7 +24,7 @@ namespace Character
 		protected
 			Classification m_ClassifyBase = Classification::Unset;
 
-		const Character::Classification& get_Classify() const property
+		const Character::Classification& get_Classify() property
 		{
 			return this.m_Classify;
 		}
@@ -37,7 +40,7 @@ namespace Character
 		protected
 			int m_VoicePitch;
 
-		const int get_VoicePitch() const property
+		int get_VoicePitch() property
 		{
 			return this.m_VoicePitch;
 		}
@@ -45,7 +48,7 @@ namespace Character
 		protected
 			Hands m_Hands;
 
-		const Hands& get_HandsGroup() const property
+		Hands& get_HandsGroup() property
 		{
 			return this.m_Hands;
 		}
@@ -53,12 +56,12 @@ namespace Character
 		protected
 			string m_Name;
 
-		const string& get_Name() const property
+		const string& get_Name() property
 		{
 			return this.m_Name;
 		}
 
-		virtual void SetClass( const Character::Classification&in classify )
+		void SetClass( const Character::Classification&in classify )
 		{
 			this.m_Classify = classify;
 		}
@@ -106,11 +109,11 @@ namespace Character
 			}
 
 			string model;
-			snprintf( model, "models/player/%1/%1.mdl", this.m_ModelName, this.m_ModelName );
+			snprintf( model, "models/player/%1/%1.mdl", this.m_Name, this.m_Name );
 			g_Game.PrecacheModel( model );
 
 			string thumbnail;
-			snprintf( thumbnail, "models/player/%1/%1.bmp", this.m_ModelName, this.m_ModelName );
+			snprintf( thumbnail, "models/player/%1/%1.bmp", this.m_Name, this.m_Name );
 			g_Game.PrecacheGeneric( thumbnail );
 
 			g_Characters.Templates[ int( this.m_Classify ) ].insertLast( this );
@@ -118,7 +121,7 @@ namespace Character
 			if( m_Logger.get() !is null && m_Logger.get().debug.active )
 			{
 				m_Logger.get().debug( "Registering character \"{}\"\n\tclassify={} \"{}\"\n\thands={} \"{}\"\n\tvoice=\"{}\"\n\tpitch={}\n\tindex={}", {
-					this.m_ModelName,
+					this.m_Name,
 					this.m_Classify,
 					Classification::ToString( this.m_Classify ),
 					this.m_Hands,
