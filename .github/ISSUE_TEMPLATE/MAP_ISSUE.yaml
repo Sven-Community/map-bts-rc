@@ -2,7 +2,7 @@ name: Map issue
 description: Report a bug or visual issue with the map geometry, triggers, spawns, or lighting.
 title: "[Map Bug] "
 labels: [ "bug", "map" ]
-assignees: []
+assignees: [ RaptorSKA ]
 
 body:
   - type: markdown
