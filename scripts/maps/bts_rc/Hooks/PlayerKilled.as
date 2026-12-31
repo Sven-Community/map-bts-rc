@@ -46,20 +46,16 @@ namespace Hooks
 			}
 		}
 
-		auto character = GetCharacter(player);
-
-		if( character is null )
-			return HOOK_CONTINUE;
+		dictionary@ data = player.GetUserData();
+		Character@ character = g_Characters.Get( player );
 
 		if( gib != GIB_ALWAYS )
 		{
-			CVoices@ voices = character.Voices;
+			ASVoice@ voices = character.Voices.GetVoices( "killed" );
 
-			if( voices !is null && voices.killed !is null )
-				voices.killed.PlaySound( player );
+			if( voices !is null )
+				voices.Play( player, data, character );
 		}
-
-		dictionary@ data = player.GetUserData();
 
 		data.delete( "antidote" );
 

@@ -83,11 +83,11 @@ final class ASWeaponPipeWrenchConfig : ASWeaponConfig
 		ASWeaponConfig::Precache();
 	}
 
-	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		if( gpAlliedMachinery !is null && gpAlliedMachinery.CheckTarget( player, weapon ) )
 		{
-			weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary ) );
+			weapons::SetCooldown( weapon, player, this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Primary ) );
 
 			switch( RandomUint( 2, weapon ) )
 			{
@@ -102,11 +102,11 @@ final class ASWeaponPipeWrenchConfig : ASWeaponConfig
 		}
 	}
 
-	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		if( gpAlliedMachinery !is null && gpAlliedMachinery.CheckTarget( player, weapon ) )
 		{
-			weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary ) );
+			weapons::SetCooldown( weapon, player, this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Primary ) );
 			weapon.SendWeaponAnim( WeaponPipeWrenchAnim::AttackBigHit, 0, this.WeaponBody( player, weapon, character ) );
 		}
 		else
@@ -131,7 +131,8 @@ final class weapon_bts_pipewrench : BTS_MeleeCharge // disable-line W120
 		TraceResult tr;
 		CBaseEntity@ hit;
 
-		bool is_trained_personal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool is_trained_personal = ( character.IsSecurity || character.IsOperative );
 
 		switch( type )
 		{

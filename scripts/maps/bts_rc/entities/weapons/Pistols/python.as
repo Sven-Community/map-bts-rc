@@ -139,7 +139,8 @@ class weapon_bts_python : BTS_FireWeapon // disable-line W120
 		if( self.m_fInReload )
 			return;
 
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		this.SetCooldown( isTrainedPersonal, type );
 
@@ -147,7 +148,7 @@ class weapon_bts_python : BTS_FireWeapon // disable-line W120
 		{
 			case AttackType::Secondary:
 			{
-				gpWeaponPythonConfig.LaserToggle( util::IsTrainedPersonal( player ), type, self, player );
+				gpWeaponPythonConfig.LaserToggle( ( isTrainedPersonal ), type, self, player );
 				return;
 			}
 			case AttackType::Tertiary:

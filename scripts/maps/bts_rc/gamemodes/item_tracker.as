@@ -248,7 +248,7 @@ namespace item_tracker
 			}
 
 			string message;
-			snprintf( message, "[%1] %2: collected %3.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ), displayName );
+			snprintf( message, "[%1] %2: collected %3.\n", Character::Classification::ToString( g_Characters.Get( player ).Classify ), string( player.pev.netname ), displayName );
 			ChatColor::SayAll( player, ChatColor::Color::Yellow, message );
 
 			storedItems.insertLast( name );

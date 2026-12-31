@@ -64,7 +64,7 @@ abstract class BTS_Weapon : ScriptBasePlayerWeaponEntity
 		bool deployed = weapons::Deploy( self, this.owner, this.config );
 
 		if( deployed )
-			this.config.WeaponDeploy( this.owner, self, GetCharacter( this.owner ) );
+			this.config.WeaponDeploy( this.owner, self, g_Characters.Get( this.owner ) );
 
 		return deployed;
 	}
@@ -167,13 +167,13 @@ abstract class BTS_Weapon : ScriptBasePlayerWeaponEntity
 	// Updates pev.body and returns it
 	const int get_body() property
 	{
-		return this.config.WeaponBody( this.owner, self, GetCharacter( this.owner ) );
+		return this.config.WeaponBody( this.owner, self, g_Characters.Get( this.owner ) );
 	}
 
 	// Updates pev.body and returns it
 	const int bodygroup( int group, int ibody )
 	{
-		return this.config.WeaponBody( group, ibody, this.owner, self, GetCharacter( this.owner ) );
+		return this.config.WeaponBody( group, ibody, this.owner, self, g_Characters.Get( this.owner ) );
 	}
 
 	// Play the given animation for this weapon. if player_anim is other than PLAYER_DIE it is set.

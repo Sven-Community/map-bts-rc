@@ -18,6 +18,7 @@
 #include "util/utils"
 #include "entities/main"
 #include "gamemodes/main"
+#include "characters/main"
 #include "Hooks/main"
 
 Server::chrono@ MapLoadedChrono = Server::chrono();

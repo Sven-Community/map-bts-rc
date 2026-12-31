@@ -11,6 +11,7 @@ from Tests.Base import *;
 # Release check first to not waste time on other builders on failure
 import Tests.ReleaseCheck;
 # Include Local builders here
+import Tests.SetupGitHooks;
 import Tests.CleanWorkspace;
 import Tests.UpdateContributors;
 import Tests.UpdateTODOList;

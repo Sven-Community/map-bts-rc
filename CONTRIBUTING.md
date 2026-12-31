@@ -1,8 +1,18 @@
 # Contributing to Black Mesa Training Simulation: Resonance Cascade (bts_rc)
 
-Thank you for your interest in contributing to the simulation! This repository contains the maps, custom weapons, entity overriders, and custom game logic for the Sven Co-op mod.
+Thank you for your interest in contributing to the simulation!
+
+This repository contains the map scripts for the map bts_rc. custom weapons, entities, entity overriders, gamemodes and custom game logic for map relies here.
 
 To ensure quality and consistency across all community contributions, please follow these guidelines and conventions.
+
+---
+
+> [!CAUTION]
+> **Strict No-AI Policy for `scripts/`:**
+> Do **not** submit AI-generated or AI-assisted code for anything inside the `scripts/` directory. These AngelScript files may be included in the official Steam release, and we must keep the game completely free of AI-generated content.
+>
+> *Note: AI tools are allowed for auxiliary workspace files such as `src/` (Python tools), `docs/` (website), `wiki/` (documentation), `.github/`, and `.vscode/`.*
 
 ---
 
@@ -18,7 +28,25 @@ To ensure quality and consistency across all community contributions, please fol
    ```bash
    git submodule update --init --recursive
    ```
-   Open the console on your initialized client and type:
+   Switch to the `develop` branch (or any new branch of your choice.)
+   ```bash
+   git switch develop
+   ```
+2. **Install Dependencies**
+
+   Download assets from [MEGA](https://mega.nz/folder/oYt1VYpB#Hy741Wp8-S7yFoWaeVFB4g) directly or sync your ``svencoop_event_bts`` folder to MEGA.
+
+   Navigate to the `src` folder inside the cloned repository and run the main script
+   ```bash
+   cd svencoop_event_bts/src
+   pip install -r requirements.txt
+   python main.py
+   ```
+   The main script runs the repository checks and other setup tasks.
+   To provide consistency and safety checks, the python script may get fire every time a commit is created. this is automatically done by git hooks if you've run the script at least once.
+
+3. **In-Game check out**
+   Open the console on your initialized game client and type:
    ```
    ev_list
    ```
@@ -34,25 +62,6 @@ To ensure quality and consistency across all community contributions, please fol
    ```
    ev_enable bts
    ```
-3. **Install Dependencies**
-
-   Download assets from [MEGA](https://mega.nz/folder/oYt1VYpB#Hy741Wp8-S7yFoWaeVFB4g) directly or sync your ``svencoop_event_bts`` folder to MEGA.
-
-   Navigate to the `src` folder inside the cloned repository and run the main script
-   ```bash
-   cd svencoop_event_bts/src
-   pip install -r requirements.txt
-   python main.py
-   ```
-   The main script runs the repository checks and other setup tasks.
-
-   Enable the versioned pre-commit hook:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File src/install-git-hooks.ps1
-   ```
-   After it is enabled, every commit runs `python src/main.py --check` and
-   is cancelled when validation returns a non-zero exit code.
-
 ---
 
 ## Repository Structure
@@ -106,32 +115,14 @@ All AngelScript scripts should match the formatting conventions enforced by the 
 
 ---
 
-## Checkers
-
-Every `.as` script must contain the MIT license header. Do not write this manually!
-
-Before committing your changes, run the python utility to run various tests and format the AngelScript files:
-```bash
-python src/main.py
-```
-
-- If the program exit with return code 0 it's ready to go!
-
----
-
 ## Verification & Pull Requests
 
 ### Pre-PR Checklist
 
 Before opening a Pull Request, please follow this sequence of steps to ensure your changes pass our automated checks:
 
-1. **Run Build Validation**: Run the validation script to ensure metadata and JSON files compile:
-   ```bash
-   python src/main.py
-   ```
-2. **Verify Git Status**: Run `git status` to ensure all generated changes (like license headers) are included in your commit and your working tree is clean.
-3. **Manual Test**: Run the map locally in Sven Co-op and confirm that your logic executes without compilation warnings or runtime script errors in the console.
-4. **Change log**: Add a new entry on the top of the [changelog](CHANGELOG.md) file following the format used explained [here](https://github.com/Sven-Community/map-bts-rc/wiki/changelog)
+1. **Manual Test**: Run the map locally in Sven Co-op and confirm that your logic executes without compilation warnings or runtime script errors in the console.
+2. **Change log**: If your change is relevant to regular players. Add a new entry on the top of the [changelog](CHANGELOG.md) file following the format used explained [here](https://github.com/Sven-Community/map-bts-rc/wiki/changelog)
 
 ### Testing
 Refeer to [Testing Guidelines](https://github.com/Sven-Community/map-bts-rc/wiki/testing_guidelines)

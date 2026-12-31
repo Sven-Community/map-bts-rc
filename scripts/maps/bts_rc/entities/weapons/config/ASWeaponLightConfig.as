@@ -240,7 +240,7 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 		return Flashlight::GetAmmoName();
 	}
 
-	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	const int WeaponBody( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		int body = ( weapon.pev.iuser1 == Flashlight::State::Active ? 1 : 0 );
 
@@ -275,7 +275,7 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 			if( player.m_rgAmmo( Flashlight::GetAmmoIndex() ) <= 0)
 			{
 				g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, "hlclassic/weapons/357_cock1.wav", 0.8f, ATTN_NORM, 0, PITCH_NORM );
-				weapon.SendWeaponAnim( this.animation_toggle, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
+				weapon.SendWeaponAnim( this.animation_toggle, 0, this.WeaponBody( player, weapon, g_Characters.Get( player ) ) );
 				weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Secondary ) );
 				return;
 			}
@@ -286,7 +286,7 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 			weapon.m_fInReload = true;
 			player.GetUserData()[ "flashlight_reload" ] = weapons::SetCooldown( weapon, player, flashlight_reload );
 
-			weapon.SendWeaponAnim( this.animation_holster, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
+			weapon.SendWeaponAnim( this.animation_holster, 0, this.WeaponBody( player, weapon, g_Characters.Get( player ) ) );
 		}
 
 		switch( weapon.pev.iuser1 )
@@ -304,19 +304,19 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 		}
 	}
 
-	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		this.FlashlightToggle( player, weapon );
 		ASWeaponConfig::WeaponSecondaryAttack( player, weapon, character );
 	}
 
-	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::WeaponHolster( player, weapon, character );
 		Flashlight::TurnOff( player, weapon, this );
 	}
 
-	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::PlayerThink( player, weapon, character );
 
@@ -360,7 +360,7 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 					break;
 
 				Flashlight::TurnOn( player, weapon, this );
-				weapon.SendWeaponAnim( this.animation_toggle, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
+				weapon.SendWeaponAnim( this.animation_toggle, 0, this.WeaponBody( player, weapon, g_Characters.Get( player ) ) );
 				weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Secondary ) );
 				break;
 			}
@@ -370,7 +370,7 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 					break;
 
 				Flashlight::TurnOff( player, weapon, this );
-				weapon.SendWeaponAnim( this.animation_toggle, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
+				weapon.SendWeaponAnim( this.animation_toggle, 0, this.WeaponBody( player, weapon, g_Characters.Get( player ) ) );
 				weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Secondary ) );
 				break;
 			}
@@ -400,7 +400,7 @@ abstract class ASWeaponLightConfig : ASWeaponConfig
 					{
 						Battery = 0;
 						Flashlight::TurnOff( player, weapon, this );
-						weapon.SendWeaponAnim( player.pev.weaponanim, 0, this.WeaponBody( player, weapon, GetCharacter( player ) ) );
+						weapon.SendWeaponAnim( player.pev.weaponanim, 0, this.WeaponBody( player, weapon, g_Characters.Get( player ) ) );
 						break;
 					}
 				}

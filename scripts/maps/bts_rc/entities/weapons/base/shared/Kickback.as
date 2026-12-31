@@ -38,6 +38,7 @@ namespace weapons
 	// Set the proper player view angle based if is crouching/standing and trained personal
 	void Kickback( CBasePlayer@ player, float[] values )
 	{
-		Kickback( player, values, util::IsTrainedPersonal( player ) );
+		Character@ character = g_Characters.Get( player );
+		Kickback( player, values, ( character.IsSecurity || character.IsOperative ) );
 	}
 }

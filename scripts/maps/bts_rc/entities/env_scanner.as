@@ -73,7 +73,7 @@ final class env_scanner : ScriptBaseAnimating
 
 		if( this.m_iScans >= ( env_scanner_max_scans * 2 ) )
 		{
-			const bool isScientist = ( util::GetBaseClass( player ) == Classification::Scientist );
+			const bool isScientist = ( g_Characters.Get( player ).ClassifyBase == Character::Classification::Scientist );
 			const string target = ( isScientist ? string( self.pev.target ) : string( self.pev.netname ) );
 			const string sound = ( isScientist ? "buttons/button3.wav" : "buttons/button2.wav" );
 

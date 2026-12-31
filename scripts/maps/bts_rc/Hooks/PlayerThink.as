@@ -49,7 +49,7 @@ namespace Hooks
 		// Handle this before any early return so dead players still release whatever they were holding.
 		Pickable::__HandlePickups__( player, data );
 
-		auto character = GetCharacter(player);
+		Character@ character = g_Characters.Get( player );
 
 		auto aiment = g_Utility.FindEntityForward( player );
 
@@ -60,21 +60,15 @@ namespace Hooks
 			if( aiment.IsMonster() && ( @monster = cast<CBaseMonster@>( aiment ) ) !is null )
 			{
 				bool isPlayer = monster.IsPlayer();
-				bool canSeeMonster = ( ( character !is null && character.IsHEV ) || monster.IRelationship( player ) == R_AL );
+				bool canSeeMonster = ( character.HasHEV || monster.IRelationship( player ) == R_AL );
 
 				string displayData;
 
 				if( isPlayer )
 				{
-					auto targetCharacter = GetCharacter(monster);
-
-					if( targetCharacter !is null )
-					{
-						displayData.opAddAssign( "[" );
-						displayData.opAddAssign( Classification::ToString( targetCharacter.Classify ) );
-						displayData.opAddAssign( "] " );
-					}
-
+					displayData.opAddAssign( "[" );
+					displayData.opAddAssign( Character::Classification::ToString( g_Characters.Get( cast<CBasePlayer@>( monster ) ).Classify ) );
+					displayData.opAddAssign( "] " );
 					displayData.opAddAssign( monster.pev.netname );
 				}
 				else if( canSeeMonster )
@@ -152,7 +146,7 @@ namespace Hooks
 			}
 		}
 
-		if( character is null )
+		if( !character.IsPlaying )
 		{
 			auto observer = player.GetObserver();
 
@@ -225,7 +219,7 @@ namespace Hooks
 		if( gpItemsConfig.item_tracking )
 			item_tracker::Think( player );
 
-		if( gpCharactersConfig.ForcePlayerModels )
+		if( g_Characters.ForcePlayerModels )
 			player.SetOverriddenPlayerModel(character.Name);
 		else
 			player.ResetOverriddenPlayerModel( true, false );
@@ -309,7 +303,7 @@ namespace Hooks
 								weaponFlashlightConfig.FlashlightToggle( player, weapon );
 							}
 						}
-						else if( character.IsHEV && player.pev.armorvalue > 0 )
+						else if( character.HasHEV && player.pev.armorvalue > 0 )
 						{
 							// Dummy. night vision code all bellow.
 						}
@@ -379,7 +373,7 @@ namespace Hooks
 			}
 		}
 
-		if( character.IsHEV )
+		if( character.HasHEV )
 		{
 			int state = int( data["helmet_nv_state"] );
 

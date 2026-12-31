@@ -121,7 +121,8 @@ class weapon_bts_flaregun : BTS_FireWeapon
 				return;
 		}
 
-		this.SetCooldown( util::IsTrainedPersonal( this.owner ), type );
+		Character@ character = g_Characters.Get( this.owner );
+		this.SetCooldown( ( character.IsSecurity || character.IsOperative ), type );
 
 		if( player.pev.waterlevel == WATERLEVEL_HEAD || self.m_iClip <= 0 )
 			return;

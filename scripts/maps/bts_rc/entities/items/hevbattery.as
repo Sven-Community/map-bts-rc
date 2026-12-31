@@ -34,12 +34,12 @@ class item_bts_hevbattery : BTS_Item
 
 		CBasePlayer@ player = cast<CBasePlayer@>( other );
 
-		auto character = GetCharacter(player);
+		Character@ character = g_Characters.Get(player);
 
-		if( player is null || character is null || !( character.IsHEV || character.IsHazard ) )
+		if( !character.HasHEV && !character.HasHazard )
 			return false;
 
-		if( character.IsHEV )
+		if( character.HasHEV )
 		{
 			int pct = int( float( player.pev.armorvalue * 100.0 ) * ( 1.0 / 100 ) + 0.5 );
 

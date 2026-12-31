@@ -32,9 +32,9 @@ class item_bts_helmet : BTS_Item
 
 		CBasePlayer@ player = cast<CBasePlayer@>( other );
 
-		auto character = GetCharacter(player);
+		Character@ character = g_Characters.Get(player);
 
-		if( player is null || character is null || character.IsHEV || character.IsHazard )
+		if( character.HasHEV || character.HasHazard )
 			return false;
 
 		PickupObject( player, "suit_empty" );

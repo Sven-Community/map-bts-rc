@@ -175,7 +175,8 @@ class weapon_bts_mp5 : BTS_FireWeapon // disable-line W120
 
 	void Fire()
 	{
-		bool isTrainedPersonal = util::IsTrainedPersonal( this.owner );
+		Character@ character = g_Characters.Get( this.owner );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 		float cone = weapons::Accuracy( this.owner, this.config.primary_accuracy, isTrainedPersonal );
 		if( m_iFireMode == MP5Mode::Burst )
 		{

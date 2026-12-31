@@ -105,7 +105,7 @@ final class ASWeaponXBowConfig : ASWeaponScopeLightConfig
 		ASWeaponScopeLightConfig::ToggleZoom( player, weapon );
 	}
 
-	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponScopeLightConfig::PlayerThink( player, weapon, character );
 
@@ -358,7 +358,8 @@ class weapon_bts_xbow : BTS_FireWeapon // disable-line W120
 		player.m_iWeaponVolume = QUIET_GUN_VOLUME;
 		self.m_iClip--;
 
-		this.SetCooldown( util::IsTrainedPersonal( player ), AttackType::Primary );
+		Character@ character = g_Characters.Get( player );
+		this.SetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Primary );
 
 		gpWeaponXBowConfig.DisableZoom( player, self );
 

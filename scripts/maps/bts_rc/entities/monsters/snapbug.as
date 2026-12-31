@@ -83,15 +83,6 @@ final class ASSnapbug : IConfigurable
 					"maxItems": 4,
 					"description": "Fade screen HUD colour."
 				},
-				"arrs_immune":
-				{
-					"type": "array",
-					"items":
-					{
-						"type": "string"
-					},
-					"description": "Player models that snapbugs cannot attach to."
-				},
 				"hud_icon":
 				{
 					"type": "array",
@@ -116,8 +107,6 @@ final class ASSnapbug : IConfigurable
 	float[] damage_time(2);
 	float[] hud_icon(2);
 
-	array<string> arrs_immune;
-
 	array<ScriptSchedule@> m_Schedules =
 	{
 		ScriptSchedule( ( bits_COND_ENEMY_OCCLUDED | bits_COND_NO_AMMO_LOADED ), 0, "SBRangeAttack1" ),
@@ -140,19 +129,6 @@ final class ASSnapbug : IConfigurable
 		meta_api::json::v2::json@ hudPos = config[ "hud_icon" ];
 		this.hud_icon[0] = float( hudPos[0] );
 		this.hud_icon[1] = float( hudPos[1] );
-
-		meta_api::json::v2::json@ jImmune = config[ "arrs_immune" ];
-
-		if( jImmune !is null )
-		{
-			this.arrs_immune.resize( 0 );
-			uint length = jImmune.Length();
-
-			for( uint ui = 0; ui < length; ui++ )
-			{
-				this.arrs_immune.insertLast( string( jImmune[ ui ] ) );
-			}
-		}
 
 		if( g_MapConfig.MapLoading )
 		{
@@ -488,13 +464,10 @@ class monster_snapbug : ScriptBaseMonsterEntity
 
 		edict_t@ edict = player.edict();
 
-		KeyValueBuffer@ kvb = g_EngineFuncs.GetInfoKeyBuffer( edict );
-		string model = kvb.GetValue( "model" );
+		Character@ character = g_Characters.Get( player );
 
-		if( gpSnapbug.arrs_immune.find( model ) >= 0 )
-		{
+		if( character.HasArmorChestplate )
 			return;
-		}
 
 		Handle::ScriptEntity@ snapbugHandle = Handle::ScriptEntity( self );
 		@data[ "snapbugged" ] = snapbugHandle;

@@ -125,7 +125,7 @@ final class ASParasite : IConfigurable, EntityOverriden
 		return EntityOverridenAction::None;
 	}
 
-	void PlayerPoisoned( CBasePlayer@ player, dictionary@ data, CCharacter@ character )
+	void PlayerPoisoned( CBasePlayer@ player, dictionary@ data, Character@ character )
 	{
 		float duration;
 		if( !data.get( "parasite_duration", duration ) || g_Engine.time > duration )
@@ -153,7 +153,7 @@ final class ASParasite : IConfigurable, EntityOverriden
 			return;
 		}
 
-		if( !data.exists( "antidote" ) && !character.IsHEV )
+		if( !data.exists( "antidote" ) && !character.HasHEV )
 			return;
 
 		int give = Math.min( parasite_dmg, 5 );

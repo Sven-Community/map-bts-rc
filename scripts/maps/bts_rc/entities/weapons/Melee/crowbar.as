@@ -75,14 +75,14 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 		ASWeaponConfig::Precache();
 	}
 
-	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponDeploy( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		ASWeaponConfig::WeaponDeploy( player, weapon, character );
 		g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, "bts_rc/weapons/cbar_draw.wav", 1.0f, ATTN_NORM );
 		weapons::Deploy( weapon, player, this );
 	}
 
-	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		TraceResult tr;
 		float prevCooldown = weapon.m_flNextPrimaryAttack;
@@ -94,10 +94,10 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 		if( !miss )
 			weapons::TraceEffects(tr);
 
-		weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal(player), AttackType::Primary, miss ) );
+		weapons::SetCooldown( weapon, player, this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Primary, miss ) );
 	}
 
-	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		TraceResult tr;
 		float prevCooldown = weapon.m_flNextSecondaryAttack;
@@ -130,10 +130,10 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 			weapons::TraceEffects(tr);
 		}
 
-		weapons::SetCooldown( weapon, player, this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Secondary, miss ) );
+		weapons::SetCooldown( weapon, player, this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Secondary, miss ) );
 	}
 
-	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		if( ThrowMelee()
 		.SetPlayer( player )
@@ -144,7 +144,7 @@ final class ASWeaponCrowbarConfig : ASWeaponConfig
 		.SetOffset( 10, 6, 20 )
 		.SetDamage( this.tertiary_damage )
 		.SetDelay( 0.3f )
-		.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+		.SetCooldown( this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Tertiary ) )
 		.SetDecal( DECAL_BIGSHOT5 )
 		.SetModel( this.world_model )
 		.SetHitSound( "weapons/cbar_hit1.wav" )

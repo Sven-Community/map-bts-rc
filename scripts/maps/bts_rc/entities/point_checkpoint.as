@@ -63,7 +63,7 @@ final class point_checkpoint : ScriptBaseAnimating
 				self.pev.solid = SOLID_NOT;
 
 				string message;
-				snprintf( message, "%1 %2: Reached a checkpoint.\n", Classification::ToString( util::GetClass(player) ), string( player.pev.netname ) );
+				snprintf( message, "%1 %2: Reached a checkpoint.\n", Character::Classification::ToString( g_Characters.Get( player ).Classify ), string( player.pev.netname ) );
 				ChatColor::SayAll( player, ChatColor::Color::Yellow, message );
 
 				g_SoundSystem.EmitSound( self.edict(), CHAN_STATIC, "bts_rc/music/bts_rc_checkpoint.ogg", 1.0f, ATTN_NONE );
@@ -138,8 +138,8 @@ final class point_checkpoint : ScriptBaseAnimating
 						player.SetOrigin( self.pev.origin );
 						player.Revive();
 
-						if( util::GetClass(player) == Classification::Unset )
-							SetRandomClass( player, { Classification::Security, Classification::Scientist, Classification::Maintenance, Classification::Operative } );
+						if( g_Characters.Get( player ).Classify == Character::Classification::Unset )
+							g_Characters.SetRandomClass( player, { Character::Classification::Security, Character::Classification::Scientist, Character::Classification::Maintenance, Character::Classification::Operative } );
 
 						// Congratulations, and celebrations, YOU'RE ALIVE!
 						g_SoundSystem.EmitSound( player.edict(), CHAN_ITEM, "debris/beamstart4.wav", 1.0f, ATTN_NORM );

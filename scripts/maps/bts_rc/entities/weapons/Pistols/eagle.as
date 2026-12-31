@@ -157,7 +157,8 @@ class weapon_bts_eagle : BTS_FireWeapon // disable-line W120
 	void SecondaryAttack() override
 	{
 		auto player = this.owner;
-		gpWeaponEagleConfig.LaserToggle( util::IsTrainedPersonal( player ), AttackType::Secondary, self, player );
+		Character@ character = g_Characters.Get( player );
+		gpWeaponEagleConfig.LaserToggle( ( character.IsSecurity || character.IsOperative ), AttackType::Secondary, self, player );
 	}
 
 	void PrimaryAttack() override

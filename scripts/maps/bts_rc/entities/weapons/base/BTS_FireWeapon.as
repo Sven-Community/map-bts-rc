@@ -21,7 +21,9 @@ abstract class BTS_FireWeapon : BTS_Weapon
 	{
 		auto player = this.owner;
 
-		if( util::IsTrainedPersonal( player ) )
+		Character@ character = g_Characters.Get( player );
+
+		if( character.IsSecurity || character.IsOperative )
 		{
 			if( ( player.pev.button & IN_DUCK ) != 0 )
 			{

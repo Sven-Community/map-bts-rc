@@ -138,7 +138,8 @@ class weapon_bts_sawsd : BTS_FireWeapon // disable-line W120
 
 	void Attack( CBasePlayer@ player, AttackType type ) override
 	{
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 		this.SetCooldown( isTrainedPersonal, type );
 
 		switch( type )

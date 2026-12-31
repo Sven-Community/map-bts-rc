@@ -54,7 +54,6 @@
 #include "PlayerEntityList"
 #include "Logger"
 #include "models"
-#include "PlayerClass"
 #include "Precache"
 #include "test_chamber"
 

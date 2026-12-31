@@ -94,7 +94,7 @@ namespace Difficulty
 
 				if( player !is null )
 				{
-					UpdatePlayerData( player, util::GetClass( player ) );
+					UpdatePlayerData( player, g_Characters.Get( player ).Classify );
 					updatedPlayers++;
 				}
 			}

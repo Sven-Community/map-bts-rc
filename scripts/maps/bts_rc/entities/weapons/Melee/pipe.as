@@ -93,7 +93,8 @@ final class weapon_bts_pipe : BTS_MeleeCharge // disable-line W120
 		TraceResult tr;
 		CBaseEntity@ hit;
 
-		bool is_trained_personal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool is_trained_personal = ( character.IsSecurity || character.IsOperative );
 
 		switch( type )
 		{

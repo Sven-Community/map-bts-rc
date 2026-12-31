@@ -85,7 +85,7 @@ class weapon_bts_handgrenade : BTS_ThrowableWeapon // disable-line W119, W120
 	bool Deploy() override
 	{
 		PlaySound( "bts_rc/weapons/grenade_draw.wav", 0.6f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
-		return BTS_Weapon::Deploy();
+		return BTS_ThrowableWeapon::Deploy();
 	}
 
 	void Attack( CBasePlayer@ player, AttackType type ) override

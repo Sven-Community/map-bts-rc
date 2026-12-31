@@ -64,7 +64,7 @@ namespace Hooks
 			message.End();
 		}
 
-		weaponConfig.WeaponEquiped( player, weapon, GetCharacter( player ) );
+		weaponConfig.WeaponEquiped( player, weapon, g_Characters.Get( player ) );
 
 		return HOOK_CONTINUE;
 	}

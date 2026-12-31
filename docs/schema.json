@@ -12239,13 +12239,6 @@
 					"maxItems": 4,
 					"description": "Fade screen HUD colour."
 				},
-				"arrs_immune": {
-					"type": "array",
-					"items": {
-						"type": "string"
-					},
-					"description": "Player models that snapbugs cannot attach to."
-				},
 				"hud_icon": {
 					"type": "array",
 					"items": {
@@ -12422,48 +12415,25 @@
 					"description": "Named voice profiles referenced by playable characters.",
 					"additionalProperties": {
 						"type": "object",
-						"unevaluatedProperties": false,
-						"properties": {
-							"takedamage": {
-								"type": "object",
-								"unevaluatedProperties": false,
-								"properties": {
-									"sounds": {
-										"type": "array",
-										"items": {
-											"type": "string"
-										}
-									},
-									"cooldown": {
-										"type": "number",
-										"minimum": 0
-									},
-									"pitch": {
-										"type": "number",
-										"minimum": 1,
-										"maximum": 255
+						"unevaluatedProperties": true,
+						"additionalProperties": {
+							"type": "object",
+							"unevaluatedProperties": false,
+							"properties": {
+								"sounds": {
+									"type": "array",
+									"items": {
+										"type": "string"
 									}
-								}
-							},
-							"killed": {
-								"type": "object",
-								"unevaluatedProperties": false,
-								"properties": {
-									"sounds": {
-										"type": "array",
-										"items": {
-											"type": "string"
-										}
-									},
-									"cooldown": {
-										"type": "number",
-										"minimum": 0
-									},
-									"pitch": {
-										"type": "number",
-										"minimum": 1,
-										"maximum": 255
-									}
+								},
+								"cooldown": {
+									"type": "number",
+									"minimum": 0.1
+								},
+								"volume": {
+									"type": "number",
+									"minimum": 0.1,
+									"maximum": 1.0
 								}
 							}
 						}
@@ -12492,6 +12462,11 @@
 							"voice": {
 								"type": "string",
 								"description": "Name of a voice_profiles entry used by this character."
+							},
+							"pitch": {
+								"type": "integer",
+								"minimum": 1,
+								"maximum": 255
 							}
 						}
 					}

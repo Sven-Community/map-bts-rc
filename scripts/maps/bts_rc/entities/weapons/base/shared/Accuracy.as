@@ -32,6 +32,7 @@ namespace weapons
 	// Return the proper accuracy cone based if player is crouching/standing and trained personal
 	float Accuracy( CBasePlayer@ player, float[] values )
 	{
-		return Accuracy( player, values, util::IsTrainedPersonal( player ) );
+		Character@ character = g_Characters.Get( player );
+		return Accuracy( player, values, ( character.IsSecurity || character.IsOperative ) );
 	}
 }

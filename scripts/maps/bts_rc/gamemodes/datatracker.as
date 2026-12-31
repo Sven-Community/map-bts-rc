@@ -120,9 +120,9 @@ final class ASDataTracker : IConfigurable
 			if( player is null || !player.IsConnected() )
 				continue;
 
-			auto character = GetCharacter( player );
+			Character@ character = g_Characters.Get( player );
 
-			if( character is null )
+			if( !character.IsPlaying )
 				continue;
 
 			dictionary@ data = cast<dictionary@>( this.m_Data[ Player::GetUniqueID( player ) ] );
@@ -142,7 +142,7 @@ final class ASDataTracker : IConfigurable
 			int points = int( player.pev.frags );
 			string model = character.Name;
 			int classify_index = int( character.Classify );
-			string classify_name = Classification::ToString( character.Classify );
+			string classify_name = Character::Classification::ToString( character.Classify );
 
 			// After credits message display
 			string buffer;

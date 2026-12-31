@@ -132,7 +132,8 @@ class weapon_bts_sbshotgun : BTS_FireWeapon // disable-line W120
 	{
 		CBasePlayer@ player = this.owner;
 
-		bool isTrainedPersonal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool isTrainedPersonal = ( character.IsSecurity || character.IsOperative );
 
 		this.SetCooldown( isTrainedPersonal, AttackType::Primary );
 

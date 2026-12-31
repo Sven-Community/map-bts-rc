@@ -83,7 +83,7 @@ final class ASWeaponKnifeConfig : ASWeaponConfig
 		ASWeaponConfig::Precache();
 	}
 
-	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
+	void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, Character@ character ) override
 	{
 		if( ThrowMelee()
 		.SetPlayer( player )
@@ -107,7 +107,7 @@ final class ASWeaponKnifeConfig : ASWeaponConfig
 
 			return true;
 		} ) )
-		.SetCooldown( this.GetCooldown( util::IsTrainedPersonal( player ), AttackType::Tertiary ) )
+		.SetCooldown( this.GetCooldown( ( character.IsSecurity || character.IsOperative ), AttackType::Tertiary ) )
 		.SetModel( this.world_model )
 		.SetHitSound( "weapons/knife_hit_wall1.wav" )
 		.SetHitFleshSound( "weapons/knife_hit_flesh1.wav" )
@@ -148,7 +148,8 @@ final class weapon_bts_knife : BTS_MeleeCharge // disable-line W120
 		TraceResult tr;
 		CBaseEntity@ hit;
 
-		bool is_trained_personal = util::IsTrainedPersonal( player );
+		Character@ character = g_Characters.Get( player );
+		bool is_trained_personal = ( character.IsSecurity || character.IsOperative );
 
 		switch( type )
 		{
